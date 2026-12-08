@@ -54,11 +54,9 @@ main{min-width:0}
 .book-plate .plate-image{display:block;text-align:center;cursor:zoom-in}
 .reader .book-plate img{margin:0 auto;width:auto;height:auto;max-width:100%;max-height:38rem;object-fit:contain;background:white}
 .reader #fig-2-1-19 .plate-image,
-.reader #fig-2-1-20 .plate-image,
-.reader #fig-2-6-3 .plate-image{overflow-x:auto;text-align:left;-webkit-overflow-scrolling:touch}
+.reader #fig-2-1-20 .plate-image{overflow-x:auto;text-align:left;-webkit-overflow-scrolling:touch}
 .reader #fig-2-1-19 img,
-.reader #fig-2-1-20 img,
-.reader #fig-2-6-3 img{display:block;width:1200px;min-width:1200px;max-width:none;max-height:none;height:auto;margin:0}
+.reader #fig-2-1-20 img{display:block;width:1200px;min-width:1200px;max-width:none;max-height:none;height:auto;margin:0}
 .reader #fig-2-1-19 img{width:100%;min-width:0;max-width:100%}
 .book-plate figcaption,.frontispiece figcaption{font:.91rem/1.75 var(--sans);color:#4a4841;max-width:47rem;border-bottom:1px solid var(--line);margin:.65rem auto 0;padding:.45rem 0 .65rem}
 .book-plate figcaption b{color:var(--teal);font-weight:650}
