@@ -15,6 +15,19 @@
     "adaptation": "确定性 SVG，所有数值由本节二候选模型计算。原图保留在原资源 URL。"
   },
   {
+    "section": "1.2",
+    "heading": "两 rank、两 microbatch 的全局 token mean",
+    "anchor_id": "fig-0-1-7",
+    "source": "",
+    "author": "",
+    "license": "",
+    "license_url": "",
+    "method": "diagram",
+    "anchor_text": "图里把两种算法并排放",
+    "file": "foundation-token-mean.webp",
+    "caption": "先算两张卡的本地均值再平均，结果是 2。两个副本贡献的标签数不同，按全部 2560 个标签求平均得到 1.8。"
+  },
+  {
     "section": "10.3",
     "heading": "从进程号还原模型坐标",
     "file": "r2-parallel-data-replicas.svg",
@@ -41,6 +54,19 @@
     "anchor_text": "全部加起来是 144",
     "anchor_id": "fig-0-2-6",
     "adaptation": "确定性 SVG：按正文数据重绘"
+  },
+  {
+    "section": "1.2",
+    "heading": "比较重算与稀疏训练的吞吐和利用率",
+    "file": "core-cyber-checkpoint.webp",
+    "caption": "上排从左向右是前向计算，双圈节点保留激活。下排从右往左做反向，缺少的中间值需要从检查点重新执行前向算出。额外执行的工作计入实际 FLOP，计算 MFU 的模型工作量仍按同一口径估计。",
+    "source": "https://github.com/cybertronai/gradient-checkpointing/blob/master/img/checkpoint.png",
+    "author": "Tim Salimans、Yaroslav Bulatov 等，Gradient Checkpointing",
+    "license": "MIT",
+    "license_url": "https://github.com/cybertronai/gradient-checkpointing/blob/master/LICENSE",
+    "method": "source",
+    "anchor_text": "图中的双圈是前向留下的位置",
+    "anchor_id": "fig-0-2-8"
   },
   {
     "section": "7.1",
@@ -1222,6 +1248,32 @@
     "anchor_id": "fig-1-5-2"
   },
   {
+    "section": "1.2",
+    "heading": "问：MBS、number_mbs 和 GBS 各数什么？2×16K 等于 1×32K 吗？",
+    "anchor_id": "fig-0-1-8",
+    "source": "",
+    "author": "",
+    "license": "",
+    "license_url": "",
+    "method": "diagram",
+    "anchor_text": "图里能看的位置组成三角形",
+    "file": "foundation-causal-pairs.webp",
+    "caption": "两条短序列各自只看同一段里的历史，长序列可以读取前半段。图用八格示意位置关系，实际数量按正文公式计算。"
+  },
+  {
+    "section": "1.3",
+    "heading": "从张量的存活时间算显存峰值",
+    "anchor_id": "fig-0-2-3",
+    "source": "",
+    "author": "",
+    "license": "",
+    "license_url": "",
+    "method": "diagram",
+    "anchor_text": "看堆叠图最高的一根柱子",
+    "file": "foundation-memory-peak.webp",
+    "caption": "每根柱子对应账本的一列。第二个小批的反向阶段，常驻状态、梯度、激活和临时空间合计 19.40 GiB。"
+  },
+  {
     "section": "7.2",
     "heading": "ZeRO-2 怎样留下已经归约的梯度分片",
     "file": "core-detail-04.webp",
@@ -1478,17 +1530,82 @@
     "adaptation": "确定性 SVG：按正文数据重绘"
   },
   {
+    "section": "1.1",
+    "heading": "接回完整模型和一句话中的多个位置",
+    "anchor_id": "fig-0-1-1",
+    "source": "",
+    "author": "",
+    "license": "",
+    "license_url": "",
+    "method": "diagram",
+    "anchor_text": "这张流程图同时标出反向还要读哪些前向结果",
+    "file": "foundation-step-tensors.webp",
+    "caption": "上排从 token ID 走到标量损失。下排从损失开始反传，读回部分前向保留的激活。优化器读梯度，写入新权重。"
+  },
+  {
+    "section": "1.2",
+    "heading": "用批量单位核对一次更新",
+    "anchor_id": "fig-0-1-9",
+    "source": "",
+    "author": "",
+    "license": "",
+    "license_url": "",
+    "method": "diagram",
+    "anchor_text": "两边合起来更新一次",
+    "file": "foundation-two-gpu-step.webp",
+    "caption": "两张卡各管四条序列，每次前向送两条。两轮之间保留梯度，整个 Step 对应一次逻辑参数更新。"
+  },
+  {
     "section": "1.3",
     "heading": "从张量的存活时间算显存峰值",
+    "anchor_id": "fig-0-2-1",
+    "source": "",
+    "author": "",
+    "license": "",
+    "license_url": "",
+    "method": "diagram",
+    "anchor_text": "图里只把序列长度翻倍",
+    "file": "foundation-activation-size.webp",
+    "caption": "保持批量、隐藏宽度和 BF16 精度，序列长度从 1024 变到 2048，单份激活从 16 MiB 变到 32 MiB。"
+  },
+  {
+    "section": "1.3",
+    "heading": "计算每张卡的常驻显存",
+    "file": "core-hf-zero_memory.svg",
+    "caption": "Ψ 是参数个数；两个 2Ψ 分别是每参数 2 字节的权重与梯度，kΨ 是优化器相关状态的字节数。本节把 FP32 主权重和两个矩状态一起计入，故 k=12；图中 N_d 等于正文数据并行度 d。ZeRO-1/2/3 依次把优化器状态、梯度、参数均分给这些 rank。",
+    "source": "https://huggingface.co/spaces/nanotron/ultrascale-playbook/blob/c93890dd4b22356ee18ed9b863e6f2d0909729bc/assets/images/zero_memory.svg",
+    "author": "Nouamane Tazi 等，《The Ultra-Scale Playbook》",
+    "license": "Apache-2.0",
+    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "method": "source",
+    "anchor_text": "可以对照下方的分片图",
+    "anchor_id": "fig-0-2-2"
+  },
+  {
+    "section": "1.3",
+    "heading": "用 PyTorch 量一次整步峰值",
     "file": "core-hf-memory_profile.webp",
-    "caption": "显存曲线的上升和下降分别对应张量分配与释放，训练步峰值取决于同一时刻存活的对象。",
+    "caption": "Nanotron 公开示例中的 Llama 1B 前四个训练步。粉色优化器状态在首次更新时分配，紫色激活随前向和反向起落。纵轴沿用原图的 GB。",
     "source": "https://huggingface.co/spaces/nanotron/ultrascale-playbook/blob/c93890dd4b22356ee18ed9b863e6f2d0909729bc/assets/images/memory_profile.svg",
     "author": "Nouamane Tazi 等，《The Ultra-Scale Playbook》",
     "license": "Apache-2.0",
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
-    "anchor_text": "找出峰值时刻还留在显存里的张量",
+    "anchor_text": "看下面 Llama 1B 的实测曲线",
     "anchor_id": "fig-0-2-4"
+  },
+  {
+    "section": "1.2",
+    "heading": "用有效 token 和墙钟时间算吞吐",
+    "file": "core-hf-dp_scaling.svg",
+    "caption": "原书 DP 扩展示例：左图纵轴是每卡吞吐（tokens/sec/GPU），集群总吞吐需再乘实际卡数。只有每卡一份副本的纯 DP 配置，才能直接用横轴 DP 作为卡数。单卡吞吐下降时，总吞吐仍可能增加。右图表示该组实验的每卡显存基本不变；这些曲线不能直接外推另一种模型或拓扑。",
+    "source": "https://huggingface.co/spaces/nanotron/ultrascale-playbook/blob/c93890dd4b22356ee18ed9b863e6f2d0909729bc/assets/images/dp_scaling.svg",
+    "author": "Nouamane Tazi 等，《The Ultra-Scale Playbook》",
+    "license": "Apache-2.0",
+    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "method": "source",
+    "anchor_text": "下图左侧给的是每卡吞吐",
+    "anchor_id": "fig-0-2-5"
   },
   {
     "section": "7.1",
@@ -2320,5 +2437,18 @@
     "method": "svg",
     "anchor_text": "实例 A 从头连续命中 8 块，B 命中 2 块",
     "anchor_id": "fig-2-6-2"
+  },
+  {
+    "section": "1.2",
+    "heading": "从模型计算量推到 MFU 和 HFU",
+    "anchor_id": "fig-0-2-9",
+    "source": "",
+    "author": "",
+    "license": "",
+    "license_url": "",
+    "method": "diagram",
+    "anchor_text": "把它们标到一条 0 到 100 的刻度上",
+    "file": "foundation-mfu-hfu.webp",
+    "caption": "绿色表示 36.864 TFLOP 的模型有效计算，橙色表示本例稠密实现给填充位置多做的计算。两种利用率共用 100 TFLOP 的理论上限。"
   }
 ]
