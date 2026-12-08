@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" role="img" aria-labelledby="title desc">
+  <title id="title">生成新 token 时的 KV Cache 读写与注意力计算</title>
+  <desc id="desc">以 t 等于 3 为例：新 token x₃ 投影出 q₃ 与 k₃、v₃，k₃ 和 v₃ 追加写入 KV Cache；q₃ 与可见历史位置 0 到 3 的键做缩放点积和 softmax 得到权重，再对可见位置的值加权求和得到输出 o₃，未来位置被掩码屏蔽。</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, sans-serif; fill: #173c35; text-anchor: middle }
+    .title { font-size: 21px; font-weight: 700; text-anchor: start }
+    .sec { font-size: 14px; font-weight: 700; fill: #1d725b; text-anchor: start }
+    .box-head { font-size: 13.5px; font-weight: 700 }
+    .math { font-size: 13px }
+    .small { font-size: 11.5px; fill: #4d6b62 }
+    .read-lbl { font-size: 11.5px; fill: #1d725b; font-weight: 600 }
+    .cache-cap { font-size: 11.5px; fill: #173c35; font-weight: 700 }
+    .white { fill: #fff; font-weight: 700; font-size: 13.5px }
+    .white-sub { fill: #d8efe6; font-size: 11px }
+    .amber-txt { fill: #884d14; font-weight: 700 }
+    .amber-sub { font-size: 11.5px; fill: #704a1b }
+    .gray-txt { fill: #697872; font-size: 11.5px }
+    .arrow { fill: none; stroke: #5e7a70; stroke-width: 2; marker-end: url(#tip) }
+    .arrow-q { fill: none; stroke: #1d725b; stroke-width: 2.2; marker-end: url(#tip-q) }
+    .arrow-w { fill: none; stroke: #ad6419; stroke-width: 2; marker-end: url(#tip-w) }
+    .bracket { fill: none; stroke: #1d725b; stroke-width: 1.5 }
+  </style>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="8.5" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#5e7a70"/>
+    </marker>
+    <marker id="tip-q" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="8.5" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#1d725b"/>
+    </marker>
+    <marker id="tip-w" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="8.5" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#ad6419"/>
+    </marker>
+  </defs>
+
+  <!-- Outer canvas -->
+  <rect width="760" height="310" rx="16" fill="#f5f9f7"/>
+  <text class="title" x="24" y="36">生成新 token（t = 3）时的 KV Cache 读写与注意力计算</text>
+
+  <!-- Main panel: Decode attention & KV Cache flow -->
+  <rect x="22" y="52" width="716" height="240" rx="12" fill="#fff" stroke="#d6e4df"/>
+  <text class="sec" x="40" y="76">单头单步计算流程：历史 K/V 只算一次，新 token 只需追加并读取可见范围</text>
+
+  <!-- KV Cache container (drawn behind write arrow) -->
+  <rect x="40" y="149" width="336" height="131" rx="10" fill="#f5f9f7" stroke="#c8dbd4"/>
+  <text class="cache-cap" x="172" y="270">KV Cache（位置 0–2 沿用缓存，不重算）</text>
+
+  <!-- Current input token x_3 -->
+  <rect x="40" y="90" width="114" height="36" rx="8" fill="#1d725b"/>
+  <text class="white" x="97" y="113">新 token x₃</text>
+
+  <!-- Projection arrows from x_3 -->
+  <path class="arrow-q" d="M154 108H298"/>
+  <text class="small" x="206" y="101">线性投影</text>
+
+  <!-- Branch down to append k_3, v_3 -->
+  <circle cx="262" cy="108" r="3.2" fill="#ad6419"/>
+  <path class="arrow-w" d="M262 108v63"/>
+  <rect x="188" y="121" width="66" height="20" rx="4" fill="#fae6ca"/>
+  <text class="amber-txt" x="221" y="135" font-size="11">追加 k₃, v₃</text>
+
+  <!-- Query vector q_3 -->
+  <rect x="302" y="90" width="60" height="36" rx="8" fill="#1d725b"/>
+  <text class="white" x="332" y="113">q₃</text>
+  <path class="arrow-q" d="M362 108H416"/>
+
+  <!-- Row labels K and V -->
+  <text class="box-head" x="58" y="192">K</text>
+  <text class="box-head" x="58" y="225">V</text>
+
+  <!-- Visible top bracket over K (0..3) -->
+  <path class="bracket" d="M76 171v-5h210v5"/>
+
+  <!-- K cache slots -->
+  <rect x="76" y="174" width="48" height="26" rx="5" fill="#deede7" stroke="#9ec0b1"/>
+  <text class="math" x="100" y="192">k₀</text>
+  <rect x="130" y="174" width="48" height="26" rx="5" fill="#deede7" stroke="#9ec0b1"/>
+  <text class="math" x="154" y="192">k₁</text>
+  <rect x="184" y="174" width="48" height="26" rx="5" fill="#deede7" stroke="#9ec0b1"/>
+  <text class="math" x="208" y="192">k₂</text>
+  <rect x="238" y="174" width="48" height="26" rx="5" fill="#fae6ca" stroke="#d49e54"/>
+  <text class="math amber-txt" x="262" y="192">k₃</text>
+
+  <!-- Vertical separator before future -->
+  <line x1="295" y1="172" x2="295" y2="236" stroke="#b9c6c0" stroke-width="1.4" stroke-dasharray="3 3"/>
+
+  <!-- Future K slot -->
+  <rect x="304" y="174" width="58" height="26" rx="5" fill="#e6ebe8" stroke="#bcc7c2" stroke-dasharray="3 2"/>
+  <text class="gray-txt" x="333" y="191">未来 −∞</text>
+
+  <!-- Connector showing v_3 also appended -->
+  <line x1="262" y1="200" x2="262" y2="207" stroke="#ad6419" stroke-width="1.8"/>
+
+  <!-- V cache slots -->
+  <rect x="76" y="207" width="48" height="26" rx="5" fill="#deede7" stroke="#9ec0b1"/>
+  <text class="math" x="100" y="225">v₀</text>
+  <rect x="130" y="207" width="48" height="26" rx="5" fill="#deede7" stroke="#9ec0b1"/>
+  <text class="math" x="154" y="225">v₁</text>
+  <rect x="184" y="207" width="48" height="26" rx="5" fill="#deede7" stroke="#9ec0b1"/>
+  <text class="math" x="208" y="225">v₂</text>
+  <rect x="238" y="207" width="48" height="26" rx="5" fill="#fae6ca" stroke="#d49e54"/>
+  <text class="math amber-txt" x="262" y="225">v₃</text>
+
+  <!-- Future V slot -->
+  <rect x="304" y="207" width="58" height="26" rx="5" fill="#e6ebe8" stroke="#bcc7c2" stroke-dasharray="3 2"/>
+  <text class="gray-txt" x="333" y="224">未来 −∞</text>
+
+  <!-- Visible bottom bracket under V (0..3) -->
+  <path class="bracket" d="M76 239v12h210v-12"/>
+  <text class="gray-txt" x="333" y="270">掩码屏蔽</text>
+
+  <!-- Read arrow for visible K (routes cleanly above future slot) -->
+  <path class="arrow" d="M286 166H394v-18h22"/>
+  <text class="read-lbl" x="333" y="161">读可见 K</text>
+
+  <!-- Read arrow for visible V (routes cleanly below future slot) -->
+  <path class="arrow" d="M286 251H416"/>
+  <text class="read-lbl" x="333" y="246">读可见 V</text>
+
+  <!-- Step 1: Score + Softmax -->
+  <rect x="420" y="92" width="176" height="76" rx="10" fill="#fae6ca" stroke="#d9b27c"/>
+  <text class="box-head amber-txt" x="508" y="114">① 打分与 softmax</text>
+  <text class="math" x="508" y="136">s<tspan dy="3" font-size="10">3,j</tspan><tspan dy="-3"> = (q₃ · k</tspan><tspan dy="3" font-size="10">j</tspan><tspan dy="-3">) / √d</tspan><tspan dy="3" font-size="10">h</tspan></text>
+  <text class="amber-sub" x="508" y="157">归一化得权重 a<tspan dy="2.5" font-size="9.5">3,0</tspan><tspan dy="-2.5"> … a</tspan><tspan dy="2.5" font-size="9.5">3,3</tspan></text>
+
+  <!-- Arrow Step 1 -> Step 2 -->
+  <path class="arrow" d="M508 168v30"/>
+  <text class="small" x="546" y="187">注意力权重</text>
+
+  <!-- Step 2: Weighted sum -->
+  <rect x="420" y="202" width="176" height="68" rx="10" fill="#deede7" stroke="#9ec0b1"/>
+  <text class="box-head" x="508" y="226">② 加权汇总上文</text>
+  <text class="math" x="508" y="250">o₃ = Σ a<tspan dy="3" font-size="10">3,j</tspan><tspan dy="-3"> v</tspan><tspan dy="3" font-size="10">j</tspan><tspan dy="-3">（j = 0…3）</tspan></text>
+
+  <!-- Arrow Step 2 -> Output -->
+  <path class="arrow-q" d="M596 236h32"/>
+
+  <!-- Output o_3 -->
+  <rect x="632" y="210" width="88" height="52" rx="9" fill="#1d725b"/>
+  <text class="white" x="676" y="233">输出 o₃</text>
+  <text class="white-sub" x="676" y="250">当前头结果</text>
+
+  <!-- Small note next to Step 1 -->
+  <line x1="596" y1="130" x2="614" y2="130" stroke="#baccc4" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <rect x="614" y="102" width="106" height="56" rx="8" fill="#f5f9f7" stroke="#d6e4df"/>
+  <text class="cache-cap" x="667" y="122">可见集合</text>
+  <text class="small" x="667" y="138">排除未来、异文档</text>
+  <text class="small" x="667" y="151">及滑窗/稀疏外</text>
+</svg>
