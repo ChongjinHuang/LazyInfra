@@ -61,17 +61,17 @@
   },
   {
     "section": "4.1",
-    "heading": "单步解码怎么用 KV Cache",
+    "heading": "单步解码如何复用 KV Cache",
     "file": "context-kv-cache-decode.svg",
-    "caption": "生成第 4 个 token（t = 3）时的 KV Cache 读写流程。新 token x₃ 经线性投影得到 q₃、k₃、v₃，并将 k₃、v₃ 追加写入缓存；位置 0–2 沿用历史缓存避免重算，q₃ 只读取可见位置 0–3 的 K 与 V 完成打分、softmax 与加权求和，未来位置由掩码屏蔽。",
-    "alt": "生成第 4 个 token（t = 3）时的 KV Cache 读写流程。新 token x₃ 经线性投影得到 q₃、k₃、v₃，并将 k₃、v₃ 追加写入缓存；位置 0–2 沿用历史缓存避免重算，q₃ 只读取可见位置 0–3 的 K 与 V 完成打分、softmax 与加权求和，未来位置由掩码屏蔽。",
+    "caption": "矩阵视角对比连续两步解码（t = 2 与 t = 3）的 KV Cache 复用过程。上方标出单头注意力的三步计算：灰虚线框为已算完的历史行，本步无需重算；绿色块为缓存中直接复用的历史 K、V；橙色块为当前新 token 唯一需要新增计算与追加写入的部分。序列长度增至 S 时，每步矩阵乘从 S × S 收缩为 1 × S，代价是显存必须保存全部 S 个位置的 K、V。",
+    "alt": "矩阵视角对比连续两步解码（t = 2 与 t = 3）的 KV Cache 复用过程。上方标出单头注意力的三步计算：灰虚线框为已算完的历史行，本步无需重算；绿色块为缓存中直接复用的历史 K、V；橙色块为当前新 token 唯一需要新增计算与追加写入的部分。序列长度增至 S 时，每步矩阵乘从 S × S 收缩为 1 × S，代价是显存必须保存全部 S 个位置的 K、V。",
     "method": "svg",
     "source": "",
     "reference": "",
     "author": "AI Infra 知识全解",
     "license": "本书原创插图",
     "license_url": "",
-    "anchor_text": "除以 $\\sqrt{d_h}$ 是为了避免头宽增大后点积幅度过大",
+    "anchor_text": "这正是后续缩小单 token 缓存体积的直接动因",
     "anchor_id": "fig-4-1-11"
   },
   {
@@ -86,7 +86,7 @@
     "author": "AI Infra 知识全解",
     "license": "本书原创插图",
     "license_url": "",
-    "anchor_text": "缩小 KV Cache 只有两条路",
+    "anchor_text": "缩小 KV Cache 有两种方法",
     "anchor_id": "fig-4-1-12"
   },
   {
