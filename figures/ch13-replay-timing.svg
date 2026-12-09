@@ -1,0 +1,168 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:ns2="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" width="1080" height="641" viewBox="0 0 1080 640.8" version="1.1" role="img" aria-labelledby="title desc">
+ <title id="title">历史H100回放中每次内核的平均时间</title><desc id="desc">第6至10步8个rank共40组平均：Magi前向2.731毫秒，旧FA4 SM90前向4.952毫秒，Magi反向5.349毫秒，旧FA4 SM90反向10.149毫秒。不是最终训练验收结果。</desc><metadata>
+  <rdf:RDF>
+   <ns2:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+    <dc:date>2026-12-08T15:04:13.574780</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <ns2:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </ns2:Agent>
+    </dc:creator>
+   </ns2:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 640.8  L 1080 640.8  L 1080 0  L 0 0  z " style="fill: #ffffff" />
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 313.2 499.824  L 1020.6 499.824  L 1020.6 128.16  L 313.2 128.16  z " style="fill: #ffffff" />
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 313.2 499.824  L 313.2 128.16  " clip-path="url(#pd48d7c937f)" style="fill: none; stroke: #eaf0f4; stroke-width: 0.8; stroke-linecap: square" />
+     </g>
+     <g id="line2d_2" />
+     <g id="text_1">
+      <text style="font-size: 20px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #304d63" x="313.2" y="525.74275" transform="rotate(-0 313.2 525.74275)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 431.1 499.824  L 431.1 128.16  " clip-path="url(#pd48d7c937f)" style="fill: none; stroke: #eaf0f4; stroke-width: 0.8; stroke-linecap: square" />
+     </g>
+     <g id="line2d_4" />
+     <g id="text_2">
+      <text style="font-size: 20px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #304d63" x="431.1" y="525.74275" transform="rotate(-0 431.1 525.74275)">2</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 549 499.824  L 549 128.16  " clip-path="url(#pd48d7c937f)" style="fill: none; stroke: #eaf0f4; stroke-width: 0.8; stroke-linecap: square" />
+     </g>
+     <g id="line2d_6" />
+     <g id="text_3">
+      <text style="font-size: 20px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #304d63" x="549" y="525.74275" transform="rotate(-0 549 525.74275)">4</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 666.9 499.824  L 666.9 128.16  " clip-path="url(#pd48d7c937f)" style="fill: none; stroke: #eaf0f4; stroke-width: 0.8; stroke-linecap: square" />
+     </g>
+     <g id="line2d_8" />
+     <g id="text_4">
+      <text style="font-size: 20px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #304d63" x="666.9" y="525.74275" transform="rotate(-0 666.9 525.74275)">6</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 784.8 499.824  L 784.8 128.16  " clip-path="url(#pd48d7c937f)" style="fill: none; stroke: #eaf0f4; stroke-width: 0.8; stroke-linecap: square" />
+     </g>
+     <g id="line2d_10" />
+     <g id="text_5">
+      <text style="font-size: 20px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #304d63" x="784.8" y="525.74275" transform="rotate(-0 784.8 525.74275)">8</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 902.7 499.824  L 902.7 128.16  " clip-path="url(#pd48d7c937f)" style="fill: none; stroke: #eaf0f4; stroke-width: 0.8; stroke-linecap: square" />
+     </g>
+     <g id="line2d_12" />
+     <g id="text_6">
+      <text style="font-size: 20px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #304d63" x="902.7" y="525.74275" transform="rotate(-0 902.7 525.74275)">10</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_13">
+      <path d="M 1020.6 499.824  L 1020.6 128.16  " clip-path="url(#pd48d7c937f)" style="fill: none; stroke: #eaf0f4; stroke-width: 0.8; stroke-linecap: square" />
+     </g>
+     <g id="line2d_14" />
+     <g id="text_7">
+      <text style="font-size: 20px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #304d63" x="1020.6" y="525.74275" transform="rotate(-0 1020.6 525.74275)">12</text>
+     </g>
+    </g>
+    <g id="text_8">
+     <text style="font-size: 20px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #304d63" x="666.9" y="563.24275" transform="rotate(-0 666.9 563.24275)">每次内核的 CUDA 事件时间（ms）</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_15" />
+     <g id="text_9">
+      <text style="font-size: 20px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #304d63" x="299.2" y="190.811" transform="rotate(-0 299.2 190.811)">Magi · 前向</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_16" />
+     <g id="text_10">
+      <text style="font-size: 20px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #304d63" x="299.2" y="267.750375" transform="rotate(-0 299.2 267.750375)">旧 FA4 SM90 · 前向</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_17" />
+     <g id="text_11">
+      <text style="font-size: 20px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #304d63" x="299.2" y="384.356313" transform="rotate(-0 299.2 384.356313)">Magi · 反向</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_18" />
+     <g id="text_12">
+      <text style="font-size: 20px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #304d63" x="299.2" y="461.325375" transform="rotate(-0 299.2 461.325375)">旧 FA4 SM90 · 反向</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 313.2 499.824  L 1020.6 499.824  " style="fill: none; stroke: #cbd9e4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square" />
+   </g>
+   <g id="patch_4">
+    <path d="M 313.2 208.6872  L 474.221881 208.6872  L 474.221881 156.0348  L 313.2 156.0348  z " clip-path="url(#pd48d7c937f)" style="fill: #258c83" />
+   </g>
+   <g id="patch_5">
+    <path d="M 313.2 286.1172  L 605.130862 286.1172  L 605.130862 233.4648  L 313.2 233.4648  z " clip-path="url(#pd48d7c937f)" style="fill: #377bc4" />
+   </g>
+   <g id="patch_6">
+    <path d="M 313.2 402.2622  L 628.498586 402.2622  L 628.498586 349.6098  L 313.2 349.6098  z " clip-path="url(#pd48d7c937f)" style="fill: #258c83" />
+   </g>
+   <g id="patch_7">
+    <path d="M 313.2 479.6922  L 911.504921 479.6922  L 911.504921 427.0398  L 313.2 427.0398  z " clip-path="url(#pd48d7c937f)" style="fill: #377bc4" />
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 21px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #18354d" x="484.243381" y="188.482172" transform="rotate(-0 484.243381 188.482172)">2.731</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 21px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #18354d" x="615.152362" y="265.912172" transform="rotate(-0 615.152362 265.912172)">4.952</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 21px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #18354d" x="638.520086" y="382.057172" transform="rotate(-0 638.520086 382.057172)">5.349</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 21px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #18354d" x="921.526421" y="459.487172" transform="rotate(-0 921.526421 459.487172)">10.149</text>
+   </g>
+  </g>
+  <g id="text_17">
+   <text style="font-weight: 700; font-size: 32px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #18354d" x="43.2" y="38.448" transform="rotate(-0 43.2 38.448)">历史 H100 回放：内核耗时与整步时间分开看</text>
+  </g>
+  <g id="text_18">
+   <text style="font-size: 20px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #304d63" x="43.2" y="80.1" transform="rotate(-0 43.2 80.1)">第 6–10 步 × 8 rank，共 40 组；同 mask，均值，不含 mask 计划构建。</text>
+  </g>
+  <g id="text_19">
+   <text style="font-size: 20px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #b87418" x="43.2" y="592.74" transform="rotate(-0 43.2 592.74)">“旧 FA4”是历史 SM90 内核，不是 Blackwell FA4；未通过严格多步精度验收。</text>
+  </g>
+  <g id="text_20">
+   <text style="font-size: 20px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #304d63" x="43.2" y="621.576" transform="rotate(-0 43.2 621.576)">数据：labs/magi-fa4-replay.csv。本图复核已有记录，未重新运行 GPU 实验。</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pd48d7c937f">
+   <rect x="313.2" y="128.16" width="707.4" height="371.664" />
+  </clipPath>
+ </defs>
+</svg>

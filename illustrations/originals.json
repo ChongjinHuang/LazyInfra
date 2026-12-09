@@ -158,19 +158,6 @@
     "anchor_id": "fig-4-1-4"
   },
   {
-    "section": "13.1",
-    "heading": "",
-    "file": "d2l-qkv.svg",
-    "caption": "对固定 query，先从每个 key 得到兼容分数，再按相应权重读取 value。把 key 和 value 的行号一起追踪，可以区分“选谁”和“取出什么”。",
-    "source": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/img/qkv.svg",
-    "author": "Zhang、Lipton、Li、Smola《动手学深度学习》",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "method": "source",
-    "anchor_text": "每个 token 的隐藏向量都会产生三份投影",
-    "anchor_id": "fig-2-2-2"
-  },
-  {
     "section": "5.2.1",
     "heading": "mHC 的残差流",
     "file": "r2-deepseek-residual-identity.svg",
