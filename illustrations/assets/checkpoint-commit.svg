@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="438" viewBox="0 0 960 438" role="img" aria-labelledby="title desc">
+<title id="title">分片保存完成后才能提交检查点</title><desc id="desc">上排三个进程分片与元数据均完成，版本 k 已提交且可恢复。下排版本 k 加一仍有分片写入中或未完成，因此未提交且不可恢复。</desc>
+<rect width="960" height="438" fill="#FFFFFF"/>
+<text x="230" y="44" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="20" fill="#74818B" text-anchor="middle" font-weight="400">rank 0</text>
+<text x="380" y="44" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="20" fill="#74818B" text-anchor="middle" font-weight="400">rank 1</text>
+<text x="530" y="44" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="20" fill="#74818B" text-anchor="middle" font-weight="400">rank 2</text>
+<text x="680" y="44" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="20" fill="#74818B" text-anchor="middle" font-weight="400">元数据</text>
+<text x="856" y="44" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="20" fill="#74818B" text-anchor="middle" font-weight="400">恢复状态</text>
+<text x="28" y="132" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="25" fill="#263B49" text-anchor="start" font-weight="600">版本 k</text>
+<rect x="172" y="89" width="116" height="85" rx="6" fill="#FFFFFF" stroke="#DCE3E7" stroke-width="1.4"/>
+<path d="M217 119 l9 10 l19 -22" fill="none" stroke="#18847C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="230" y="156" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#18847C" text-anchor="middle" font-weight="400">完成</text>
+<rect x="322" y="89" width="116" height="85" rx="6" fill="#FFFFFF" stroke="#DCE3E7" stroke-width="1.4"/>
+<path d="M367 119 l9 10 l19 -22" fill="none" stroke="#18847C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="380" y="156" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#18847C" text-anchor="middle" font-weight="400">完成</text>
+<rect x="472" y="89" width="116" height="85" rx="6" fill="#FFFFFF" stroke="#DCE3E7" stroke-width="1.4"/>
+<path d="M517 119 l9 10 l19 -22" fill="none" stroke="#18847C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="530" y="156" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#18847C" text-anchor="middle" font-weight="400">完成</text>
+<rect x="622" y="89" width="116" height="85" rx="6" fill="#FFFFFF" stroke="#DCE3E7" stroke-width="1.4"/>
+<path d="M667 119 l9 10 l19 -22" fill="none" stroke="#18847C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="680" y="156" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#18847C" text-anchor="middle" font-weight="400">完成</text>
+<path d="M752 129 L785 129" stroke="#18847C" stroke-width="1.3" fill="none"/>
+<path d="M779 126 L785 129 L779 132" fill="none" stroke="#18847C" stroke-width="1.3"/>
+<text x="856" y="130" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="28" fill="#18847C" text-anchor="middle" font-weight="600">可恢复</text>
+<text x="856" y="162" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#74818B" text-anchor="middle" font-weight="400">已提交</text>
+<text x="28" y="330" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="25" fill="#263B49" text-anchor="start" font-weight="600">版本 k+1</text>
+<rect x="172" y="287" width="116" height="85" rx="6" fill="#FFFFFF" stroke="#DCE3E7" stroke-width="1.4"/>
+<path d="M217 317 l9 10 l19 -22" fill="none" stroke="#18847C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="230" y="354" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#18847C" text-anchor="middle" font-weight="400">完成</text>
+<rect x="322" y="287" width="116" height="85" rx="6" fill="#FFFFFF" stroke="#DCE3E7" stroke-width="1.4"/>
+<circle cx="380" cy="315" r="14" fill="none" stroke="#DCE3E7" stroke-width="2"/><path d="M380 301 A14 14 0 0 1 394 315" fill="none" stroke="#BA702E" stroke-width="2.5"/>
+<text x="380" y="354" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#BA702E" text-anchor="middle" font-weight="400">写入中</text>
+<rect x="472" y="287" width="116" height="85" rx="6" fill="#FFFFFF" stroke="#DCE3E7" stroke-width="1.4"/>
+<path d="M519 315 L541 315" stroke="#74818B" stroke-width="1.3" fill="none"/>
+<text x="530" y="354" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#74818B" text-anchor="middle" font-weight="400">未完成</text>
+<rect x="622" y="287" width="116" height="85" rx="6" fill="#FFFFFF" stroke="#DCE3E7" stroke-width="1.4"/>
+<path d="M669 315 L691 315" stroke="#74818B" stroke-width="1.3" fill="none"/>
+<text x="680" y="354" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#74818B" text-anchor="middle" font-weight="400">待确认</text>
+<path d="M752 327 L785 327" stroke="#74818B" stroke-width="1.3" fill="none"/>
+<path d="M779 324 L785 327 L779 330" fill="none" stroke="#74818B" stroke-width="1.3"/>
+<text x="856" y="328" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="28" fill="#BA702E" text-anchor="middle" font-weight="600">不可恢复</text>
+<text x="856" y="360" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#74818B" text-anchor="middle" font-weight="400">未提交</text>
+<path d="M28 223 L932 223" stroke="#DCE3E7" stroke-width="1.3" fill="none"/>
+</svg>

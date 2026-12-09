@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">文档采样概率与 token 份额</title><desc id="desc">领域平均六百 token，通用平均二百 token。按六成四成抽文档时 token 贡献为三百六十和八十；改为三分之一和三分之二后，为二百和约一百三十三点三，对应六成四成的 token 目标。</desc>
+<rect width="960" height="550" fill="#FFFFFF"/>
+<text x="28" y="35" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="27" fill="#263B49" text-anchor="start" font-weight="600">直接按 60% / 40% 抽文档</text>
+<text x="138" y="83" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="20" fill="#BA702E" text-anchor="middle" font-weight="400">领域</text>
+<text x="138" y="131" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="34" fill="#BA702E" text-anchor="middle" font-weight="600">60%</text>
+<text x="138" y="165" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#74818B" text-anchor="middle" font-weight="400">0.6 × 600 = 360</text>
+<text x="396" y="83" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="20" fill="#18847C" text-anchor="middle" font-weight="400">通用</text>
+<text x="396" y="131" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="34" fill="#18847C" text-anchor="middle" font-weight="600">40%</text>
+<text x="396" y="165" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#74818B" text-anchor="middle" font-weight="400">0.4 × 200 = 80</text>
+<path d="M530 121 L575 121" stroke="#74818B" stroke-width="1.3" fill="none"/>
+<path d="M569 118 L575 121 L569 124" fill="none" stroke="#74818B" stroke-width="1.3"/>
+<text x="762" y="83" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="20" fill="#74818B" text-anchor="middle" font-weight="400">token 份额</text>
+<rect x="600" y="101" width="269.94" height="54" rx="0" fill="#F5D9BA" stroke="none" stroke-width="1.4"/>
+<rect x="869.94" y="101" width="60.06000000000002" height="54" rx="0" fill="#C7E7DF" stroke="none" stroke-width="1.4"/>
+<text x="734.97" y="137" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="26" fill="#BA702E" text-anchor="middle" font-weight="600">81.8%</text>
+<text x="899.97" y="135" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="20" fill="#18847C" text-anchor="middle" font-weight="400">18.2%</text>
+<text x="28" y="222" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="19" fill="#74818B" text-anchor="start" font-weight="400">平均文档长度：领域 600 token · 通用 200 token</text>
+<text x="28" y="310" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="27" fill="#263B49" text-anchor="start" font-weight="600">按 token 预算换算文档概率</text>
+<text x="138" y="358" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="20" fill="#BA702E" text-anchor="middle" font-weight="400">领域</text>
+<text x="138" y="406" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="34" fill="#BA702E" text-anchor="middle" font-weight="600">1/3</text>
+<text x="138" y="440" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#74818B" text-anchor="middle" font-weight="400">(1/3) × 600 = 200</text>
+<text x="396" y="358" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="20" fill="#18847C" text-anchor="middle" font-weight="400">通用</text>
+<text x="396" y="406" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="34" fill="#18847C" text-anchor="middle" font-weight="600">2/3</text>
+<text x="396" y="440" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#74818B" text-anchor="middle" font-weight="400">(2/3) × 200 ≈ 133.3</text>
+<path d="M530 396 L575 396" stroke="#74818B" stroke-width="1.3" fill="none"/>
+<path d="M569 393 L575 396 L569 399" fill="none" stroke="#74818B" stroke-width="1.3"/>
+<text x="762" y="358" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="20" fill="#74818B" text-anchor="middle" font-weight="400">token 份额</text>
+<rect x="600" y="376" width="198.0" height="54" rx="0" fill="#F5D9BA" stroke="none" stroke-width="1.4"/>
+<rect x="798.0" y="376" width="132.0" height="54" rx="0" fill="#C7E7DF" stroke="none" stroke-width="1.4"/>
+<text x="699.0" y="412" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="26" fill="#BA702E" text-anchor="middle" font-weight="600">60%</text>
+<text x="864.0" y="410" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="24" fill="#18847C" text-anchor="middle" font-weight="400">40%</text>
+<path d="M28 260 L932 260" stroke="#DCE3E7" stroke-width="1.3" fill="none"/>
+</svg>

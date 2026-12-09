@@ -67,6 +67,8 @@ class PlateLibrary:
         anchors = set()
         for path in sorted(self.directory.parent.glob("*.json")):
             for row in json.loads(path.read_text(encoding="utf-8")):
+                if row.get("placement", "after") not in {"after", "inside-fold"}:
+                    raise ValueError(f"Invalid illustration placement in {path}: {row['placement']}")
                 name = row["file"]
                 if Path(name).name != name or not (self.directory / name).is_file():
                     raise ValueError(f"Missing or invalid illustration {name!r} in {path}")
@@ -118,11 +120,25 @@ class PlateLibrary:
             matches = [end for start, end in blocks if phrase in markdown[start:end]]
             if len(matches) != 1:
                 raise ValueError(f'{section} {row["file"]}: expected one paragraph containing {phrase!r}, got {len(matches)}')
+            if row.get("placement") == "inside-fold":
+                block = next(markdown[start:end] for start, end in blocks if end == matches[0])
+                if not block.lstrip().startswith(":::flow "):
+                    raise ValueError(f'{section} {row["file"]}: inside-fold requires a flow example')
             positions[matches[0]].append(row)
         output = []
         start = 0
         for end, group in sorted(positions.items()):
             passage = render_prose(markdown[start:end]).rstrip()
+            if any(row.get("placement") == "inside-fold" for row in group):
+                if not all(row.get("placement") == "inside-fold" for row in group):
+                    raise ValueError(f"Mixed illustration placements at {section} {heading}")
+                before, separator, steps = passage.rpartition("</summary>")
+                if not separator or not steps.endswith("</ol></details>"):
+                    raise ValueError(f"Expected a rendered flow example at {section} {heading}")
+                # Keep the native plate and its number inside the collapsed example.
+                output.append(before + separator + "".join(self.plate(row) for row in group) + steps)
+                start = end
+                continue
             links = []
             for row in group:
                 anchor = row["anchor_id"]

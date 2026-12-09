@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+<title id="title">长文档切块与相邻预测目标</title><desc id="desc">每块最多输入八个 token。第一块额外读取 h 作为标签，第二块从 h 开始；两块保留八加三个目标，填充和 EOS 末行不计损失。</desc>
+<rect width="960" height="540" fill="#FFFFFF"/>
+<text x="28" y="40" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="24" fill="#263B49" text-anchor="start" font-weight="600">片段 0</text>
+<text x="28" y="99" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="19" fill="#74818B" text-anchor="start" font-weight="400">输入</text>
+<rect x="88" y="66" width="72" height="52" rx="6" fill="#EDF3FA" stroke="#376DA5" stroke-width="1.4"/>
+<text x="124" y="99" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#376DA5" text-anchor="middle" font-weight="400">BOS</text>
+<rect x="170" y="66" width="72" height="52" rx="6" fill="#EDF3FA" stroke="#376DA5" stroke-width="1.4"/>
+<text x="206" y="99" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#376DA5" text-anchor="middle" font-weight="400">a</text>
+<rect x="252" y="66" width="72" height="52" rx="6" fill="#EDF3FA" stroke="#376DA5" stroke-width="1.4"/>
+<text x="288" y="99" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#376DA5" text-anchor="middle" font-weight="400">b</text>
+<rect x="334" y="66" width="72" height="52" rx="6" fill="#EDF3FA" stroke="#376DA5" stroke-width="1.4"/>
+<text x="370" y="99" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#376DA5" text-anchor="middle" font-weight="400">c</text>
+<rect x="416" y="66" width="72" height="52" rx="6" fill="#EDF3FA" stroke="#376DA5" stroke-width="1.4"/>
+<text x="452" y="99" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#376DA5" text-anchor="middle" font-weight="400">d</text>
+<rect x="498" y="66" width="72" height="52" rx="6" fill="#EDF3FA" stroke="#376DA5" stroke-width="1.4"/>
+<text x="534" y="99" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#376DA5" text-anchor="middle" font-weight="400">e</text>
+<rect x="580" y="66" width="72" height="52" rx="6" fill="#EDF3FA" stroke="#376DA5" stroke-width="1.4"/>
+<text x="616" y="99" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#376DA5" text-anchor="middle" font-weight="400">f</text>
+<rect x="662" y="66" width="72" height="52" rx="6" fill="#EDF3FA" stroke="#376DA5" stroke-width="1.4"/>
+<text x="698" y="99" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#376DA5" text-anchor="middle" font-weight="400">g</text>
+<text x="28" y="167" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="19" fill="#74818B" text-anchor="start" font-weight="400">目标</text>
+<rect x="88" y="134" width="72" height="52" rx="6" fill="#EAF5F2" stroke="#18847C" stroke-width="1.4"/>
+<text x="124" y="167" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#18847C" text-anchor="middle" font-weight="400">a</text>
+<rect x="170" y="134" width="72" height="52" rx="6" fill="#EAF5F2" stroke="#18847C" stroke-width="1.4"/>
+<text x="206" y="167" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#18847C" text-anchor="middle" font-weight="400">b</text>
+<rect x="252" y="134" width="72" height="52" rx="6" fill="#EAF5F2" stroke="#18847C" stroke-width="1.4"/>
+<text x="288" y="167" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#18847C" text-anchor="middle" font-weight="400">c</text>
+<rect x="334" y="134" width="72" height="52" rx="6" fill="#EAF5F2" stroke="#18847C" stroke-width="1.4"/>
+<text x="370" y="167" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#18847C" text-anchor="middle" font-weight="400">d</text>
+<rect x="416" y="134" width="72" height="52" rx="6" fill="#EAF5F2" stroke="#18847C" stroke-width="1.4"/>
+<text x="452" y="167" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#18847C" text-anchor="middle" font-weight="400">e</text>
+<rect x="498" y="134" width="72" height="52" rx="6" fill="#EAF5F2" stroke="#18847C" stroke-width="1.4"/>
+<text x="534" y="167" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#18847C" text-anchor="middle" font-weight="400">f</text>
+<rect x="580" y="134" width="72" height="52" rx="6" fill="#EAF5F2" stroke="#18847C" stroke-width="1.4"/>
+<text x="616" y="167" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#18847C" text-anchor="middle" font-weight="400">g</text>
+<rect x="662" y="134" width="72" height="52" rx="6" fill="#FFF7ED" stroke="#BA702E" stroke-width="1.4"/>
+<text x="698" y="167" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#BA702E" text-anchor="middle" font-weight="400">h</text>
+<text x="830" y="133" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="28" fill="#BA702E" text-anchor="middle" font-weight="400">g → h</text>
+<text x="830" y="165" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#74818B" text-anchor="middle" font-weight="400">跨块目标</text>
+<text x="28" y="294" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="24" fill="#263B49" text-anchor="start" font-weight="600">片段 1</text>
+<text x="28" y="353" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="19" fill="#74818B" text-anchor="start" font-weight="400">输入</text>
+<rect x="88" y="320" width="72" height="52" rx="6" fill="#FFF7ED" stroke="#BA702E" stroke-width="1.4"/>
+<text x="124" y="353" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#BA702E" text-anchor="middle" font-weight="400">h</text>
+<rect x="170" y="320" width="72" height="52" rx="6" fill="#EDF3FA" stroke="#376DA5" stroke-width="1.4"/>
+<text x="206" y="353" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#376DA5" text-anchor="middle" font-weight="400">i</text>
+<rect x="252" y="320" width="72" height="52" rx="6" fill="#EDF3FA" stroke="#376DA5" stroke-width="1.4"/>
+<text x="288" y="353" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#376DA5" text-anchor="middle" font-weight="400">j</text>
+<rect x="334" y="320" width="72" height="52" rx="6" fill="#EDF3FA" stroke="#376DA5" stroke-width="1.4"/>
+<text x="370" y="353" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#376DA5" text-anchor="middle" font-weight="400">EOS</text>
+<rect x="416" y="320" width="72" height="52" rx="6" fill="#F7F8F9" stroke="#DCE3E7" stroke-width="1.4"/>
+<text x="452" y="353" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#74818B" text-anchor="middle" font-weight="400">PAD</text>
+<rect x="498" y="320" width="72" height="52" rx="6" fill="#F7F8F9" stroke="#DCE3E7" stroke-width="1.4"/>
+<text x="534" y="353" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#74818B" text-anchor="middle" font-weight="400">PAD</text>
+<rect x="580" y="320" width="72" height="52" rx="6" fill="#F7F8F9" stroke="#DCE3E7" stroke-width="1.4"/>
+<text x="616" y="353" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#74818B" text-anchor="middle" font-weight="400">PAD</text>
+<rect x="662" y="320" width="72" height="52" rx="6" fill="#F7F8F9" stroke="#DCE3E7" stroke-width="1.4"/>
+<text x="698" y="353" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#74818B" text-anchor="middle" font-weight="400">PAD</text>
+<text x="28" y="421" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="19" fill="#74818B" text-anchor="start" font-weight="400">目标</text>
+<rect x="88" y="388" width="72" height="52" rx="6" fill="#EAF5F2" stroke="#18847C" stroke-width="1.4"/>
+<text x="124" y="421" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#18847C" text-anchor="middle" font-weight="400">i</text>
+<rect x="170" y="388" width="72" height="52" rx="6" fill="#EAF5F2" stroke="#18847C" stroke-width="1.4"/>
+<text x="206" y="421" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#18847C" text-anchor="middle" font-weight="400">j</text>
+<rect x="252" y="388" width="72" height="52" rx="6" fill="#EAF5F2" stroke="#18847C" stroke-width="1.4"/>
+<text x="288" y="421" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#18847C" text-anchor="middle" font-weight="400">EOS</text>
+<rect x="334" y="388" width="72" height="52" rx="6" fill="#F7F8F9" stroke="#DCE3E7" stroke-width="1.4"/>
+<text x="370" y="421" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#74818B" text-anchor="middle" font-weight="400">—</text>
+<rect x="416" y="388" width="72" height="52" rx="6" fill="#F7F8F9" stroke="#DCE3E7" stroke-width="1.4"/>
+<text x="452" y="421" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#74818B" text-anchor="middle" font-weight="400">—</text>
+<rect x="498" y="388" width="72" height="52" rx="6" fill="#F7F8F9" stroke="#DCE3E7" stroke-width="1.4"/>
+<text x="534" y="421" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#74818B" text-anchor="middle" font-weight="400">—</text>
+<rect x="580" y="388" width="72" height="52" rx="6" fill="#F7F8F9" stroke="#DCE3E7" stroke-width="1.4"/>
+<text x="616" y="421" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#74818B" text-anchor="middle" font-weight="400">—</text>
+<rect x="662" y="388" width="72" height="52" rx="6" fill="#F7F8F9" stroke="#DCE3E7" stroke-width="1.4"/>
+<text x="698" y="421" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#74818B" text-anchor="middle" font-weight="400">—</text>
+<text x="830" y="387" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="28" fill="#18847C" text-anchor="middle" font-weight="400">3 个目标</text>
+<text x="830" y="419" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#74818B" text-anchor="middle" font-weight="400">— 不计损失</text>
+<text x="480" y="522" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="26" fill="#263B49" text-anchor="middle" font-weight="400">8 + 3 = 11 个有效目标</text>
+</svg>
