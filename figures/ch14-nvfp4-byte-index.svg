@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="970" viewBox="0 0 1080 970" role="img" aria-labelledby="title desc" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+<title id="title">NVFP4：先找字节，再取半字节与尺度</title><desc id="desc">下标 5 的原值 12 在字节 2 的高四位。位编码 0101 表示 E2M1 数值 3，乘块尺度 4 和全局尺度 1 得 12。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#7890AE"/></marker></defs>
+<rect x="0" y="0" width="1080" height="970" rx="0" fill="#F6F8FC"/>
+<text x="44" y="62" font-size="34" fill="#14304E" font-weight="700" text-anchor="start">NVFP4：先找字节，再取半字节与尺度</text>
+<text x="44" y="106" font-size="23" fill="#52657C" font-weight="400" text-anchor="start">教学顺序：偶数 j 放低 4 位，奇数 j 放高 4 位。</text>
+<text x="44" y="140" font-size="23" fill="#52657C" font-weight="400" text-anchor="start">真实接口的排列、补齐和转置副本须另查。</text>
+<text x="44" y="204" font-size="27" fill="#14304E" font-weight="700" text-anchor="start">同一块：16 个四位码字，j = 0…15</text>
+<text x="157.5" y="238" font-size="23" fill="#14304E" font-weight="700" text-anchor="middle">字节 0</text>
+<rect x="44.0" y="254" width="113.5" height="62" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="100.75" y="294" font-size="26" fill="#0D8076" font-weight="500" text-anchor="middle">q0</text>
+<text x="100.75" y="349" font-size="21" fill="#52657C" font-weight="400" text-anchor="middle">低 4 位</text>
+<rect x="157.5" y="254" width="113.5" height="62" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="214.25" y="294" font-size="26" fill="#0D8076" font-weight="500" text-anchor="middle">q1</text>
+<text x="214.25" y="349" font-size="21" fill="#52657C" font-weight="400" text-anchor="middle">高 4 位</text>
+<text x="412.5" y="238" font-size="23" fill="#14304E" font-weight="700" text-anchor="middle">字节 1</text>
+<rect x="299.0" y="254" width="113.5" height="62" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="355.75" y="294" font-size="26" fill="#0D8076" font-weight="500" text-anchor="middle">q2</text>
+<text x="355.75" y="349" font-size="21" fill="#52657C" font-weight="400" text-anchor="middle">低 4 位</text>
+<rect x="412.5" y="254" width="113.5" height="62" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="469.25" y="294" font-size="26" fill="#0D8076" font-weight="500" text-anchor="middle">q3</text>
+<text x="469.25" y="349" font-size="21" fill="#52657C" font-weight="400" text-anchor="middle">高 4 位</text>
+<text x="667.5" y="238" font-size="23" fill="#14304E" font-weight="700" text-anchor="middle">字节 2</text>
+<rect x="554.0" y="254" width="113.5" height="62" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="610.75" y="294" font-size="26" fill="#0D8076" font-weight="500" text-anchor="middle">q4</text>
+<text x="610.75" y="349" font-size="21" fill="#52657C" font-weight="400" text-anchor="middle">低 4 位</text>
+<rect x="667.5" y="254" width="113.5" height="62" rx="0" fill="#FFF1DF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="724.25" y="294" font-size="26" fill="#BD661B" font-weight="700" text-anchor="middle">0101</text>
+<text x="724.25" y="349" font-size="21" fill="#52657C" font-weight="400" text-anchor="middle">高 4 位</text>
+<text x="922.5" y="238" font-size="23" fill="#14304E" font-weight="700" text-anchor="middle">字节 3</text>
+<rect x="809.0" y="254" width="113.5" height="62" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="865.75" y="294" font-size="26" fill="#0D8076" font-weight="500" text-anchor="middle">q6</text>
+<text x="865.75" y="349" font-size="21" fill="#52657C" font-weight="400" text-anchor="middle">低 4 位</text>
+<rect x="922.5" y="254" width="113.5" height="62" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="979.25" y="294" font-size="26" fill="#0D8076" font-weight="500" text-anchor="middle">q7</text>
+<text x="979.25" y="349" font-size="21" fill="#52657C" font-weight="400" text-anchor="middle">高 4 位</text>
+<text x="157.5" y="385" font-size="23" fill="#14304E" font-weight="700" text-anchor="middle">字节 4</text>
+<rect x="44.0" y="401" width="113.5" height="62" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="100.75" y="441" font-size="26" fill="#0D8076" font-weight="500" text-anchor="middle">q8</text>
+<text x="100.75" y="496" font-size="21" fill="#52657C" font-weight="400" text-anchor="middle">低 4 位</text>
+<rect x="157.5" y="401" width="113.5" height="62" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="214.25" y="441" font-size="26" fill="#0D8076" font-weight="500" text-anchor="middle">q9</text>
+<text x="214.25" y="496" font-size="21" fill="#52657C" font-weight="400" text-anchor="middle">高 4 位</text>
+<text x="412.5" y="385" font-size="23" fill="#14304E" font-weight="700" text-anchor="middle">字节 5</text>
+<rect x="299.0" y="401" width="113.5" height="62" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="355.75" y="441" font-size="26" fill="#0D8076" font-weight="500" text-anchor="middle">q10</text>
+<text x="355.75" y="496" font-size="21" fill="#52657C" font-weight="400" text-anchor="middle">低 4 位</text>
+<rect x="412.5" y="401" width="113.5" height="62" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="469.25" y="441" font-size="26" fill="#0D8076" font-weight="500" text-anchor="middle">q11</text>
+<text x="469.25" y="496" font-size="21" fill="#52657C" font-weight="400" text-anchor="middle">高 4 位</text>
+<text x="667.5" y="385" font-size="23" fill="#14304E" font-weight="700" text-anchor="middle">字节 6</text>
+<rect x="554.0" y="401" width="113.5" height="62" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="610.75" y="441" font-size="26" fill="#0D8076" font-weight="500" text-anchor="middle">q12</text>
+<text x="610.75" y="496" font-size="21" fill="#52657C" font-weight="400" text-anchor="middle">低 4 位</text>
+<rect x="667.5" y="401" width="113.5" height="62" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="724.25" y="441" font-size="26" fill="#0D8076" font-weight="500" text-anchor="middle">q13</text>
+<text x="724.25" y="496" font-size="21" fill="#52657C" font-weight="400" text-anchor="middle">高 4 位</text>
+<text x="922.5" y="385" font-size="23" fill="#14304E" font-weight="700" text-anchor="middle">字节 7</text>
+<rect x="809.0" y="401" width="113.5" height="62" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="865.75" y="441" font-size="26" fill="#0D8076" font-weight="500" text-anchor="middle">q14</text>
+<text x="865.75" y="496" font-size="21" fill="#52657C" font-weight="400" text-anchor="middle">低 4 位</text>
+<rect x="922.5" y="401" width="113.5" height="62" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="979.25" y="441" font-size="26" fill="#0D8076" font-weight="500" text-anchor="middle">q15</text>
+<text x="979.25" y="496" font-size="21" fill="#52657C" font-weight="400" text-anchor="middle">高 4 位</text>
+<rect x="44" y="554" width="992" height="143" rx="12" fill="#fff" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="68" y="596" font-size="26" fill="#14304E" font-weight="700" text-anchor="start">j = 5  →  5 整除 2 得字节下标 2  →  奇数取高四位</text>
+<text x="68" y="644" font-size="24" fill="#0D8076" font-weight="500" text-anchor="start">(payload[2] &gt;&gt; 4) &amp; 0xF → 位编码 0101 → E2M1 数值 3</text>
+<rect x="44" y="729" width="992" height="152" rx="12" fill="#EAF1FE"/>
+<text x="68" y="772" font-size="27" fill="#14304E" font-weight="700" text-anchor="start">还原下标 5 的值：数值 3 × 块尺度 4 × 全局尺度 1 = 12</text>
+<text x="68" y="816" font-size="23" fill="#14304E" font-weight="400" text-anchor="start">一维块：8 B 码字 + 1 B 块尺度，平均 9/16 B/元素。</text>
+<text x="68" y="852" font-size="23" fill="#14304E" font-weight="400" text-anchor="start">整张量另有 4 B FP32 全局尺度；不是每块都有 4 B。</text>
+<text x="44" y="931" font-size="22" fill="#52657C" font-weight="400" text-anchor="start">这里只算逻辑载荷；硬件补齐、额外视图与二维权重量化另计。</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="875" viewBox="0 0 1080 875" role="img" aria-labelledby="title desc" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+<title id="title">Loss Scaling：让小梯度先进入可表示范围</title><desc id="desc">先放大损失可让反传梯度进入FP16范围；累积完成后以高精度反缩放，检查非有限值，之后才能裁剪和更新。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#7890AE"/></marker></defs>
+<rect x="0" y="0" width="1080" height="875" rx="0" fill="#F6F8FC"/>
+<text x="44" y="62" font-size="34" fill="#14304E" font-weight="700" text-anchor="start">Loss Scaling：让小梯度先进入可表示范围</text>
+<text x="44" y="106" font-size="23" fill="#52657C" font-weight="400" text-anchor="start">教学倍率 65,536；放大的是损失，梯度按链式法则一起放大</text>
+<rect x="44" y="145" width="992" height="168" rx="12" fill="#fff" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="68" y="189" font-size="24" fill="#BD661B" font-weight="700" text-anchor="start">不缩放</text>
+<text x="306" y="189" font-size="27" fill="#BD661B" font-weight="700" text-anchor="start">梯度 10⁻⁹</text>
+<line x1="534" y1="181" x2="664" y2="181" stroke="#CCD8E7" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="708" y="189" font-size="27" fill="#BD661B" font-weight="700" text-anchor="start">写成 FP16 → 0</text>
+<text x="68" y="266" font-size="24" fill="#0D8076" font-weight="700" text-anchor="start">先缩放</text>
+<text x="306" y="266" font-size="27" fill="#0D8076" font-weight="700" text-anchor="start">梯度约 6.55×10⁻⁵</text>
+<text x="708" y="266" font-size="25" fill="#0D8076" font-weight="700" text-anchor="start">进入正规数范围</text>
+<text x="44" y="365" font-size="26" fill="#14304E" font-weight="700" text-anchor="start">一轮参数更新的顺序</text>
+<rect x="44" y="404" width="227" height="180" rx="11" fill="#EAF1FE"/>
+<text x="157.5" y="447" font-size="23" fill="#2862D8" font-weight="700" text-anchor="middle">1  放大损失</text>
+<text x="157.5" y="499" font-size="22" fill="#14304E" font-weight="400" text-anchor="middle">L × 倍率</text>
+<rect x="299" y="404" width="227" height="180" rx="11" fill="#EAF1FE"/>
+<text x="412.5" y="447" font-size="23" fill="#2862D8" font-weight="700" text-anchor="middle">2  反传并累积</text>
+<text x="412.5" y="499" font-size="22" fill="#14304E" font-weight="400" text-anchor="middle">同一轮累积</text>
+<text x="412.5" y="535" font-size="22" fill="#14304E" font-weight="400" text-anchor="middle">保持同一倍率</text>
+<rect x="554" y="404" width="227" height="180" rx="11" fill="#E3F3EF"/>
+<text x="667.5" y="447" font-size="23" fill="#0D8076" font-weight="700" text-anchor="middle">3  反缩放</text>
+<text x="667.5" y="499" font-size="22" fill="#14304E" font-weight="400" text-anchor="middle">高精度除回倍率</text>
+<text x="667.5" y="535" font-size="22" fill="#14304E" font-weight="400" text-anchor="middle">检查非有限值</text>
+<rect x="809" y="404" width="227" height="180" rx="11" fill="#EAF1FE"/>
+<text x="922.5" y="447" font-size="23" fill="#2862D8" font-weight="700" text-anchor="middle">4  裁剪与更新</text>
+<text x="922.5" y="499" font-size="22" fill="#14304E" font-weight="400" text-anchor="middle">按原尺度裁剪</text>
+<text x="922.5" y="535" font-size="22" fill="#14304E" font-weight="400" text-anchor="middle">再更新参数</text>
+<line x1="280" y1="493" x2="291" y2="493" stroke="#CCD8E7" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="535" y1="493" x2="546" y2="493" stroke="#CCD8E7" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="790" y1="493" x2="801" y2="493" stroke="#CCD8E7" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="667.5" y1="584" x2="667.5" y2="626" stroke="#BD661B" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="402" y="640" width="568" height="104" rx="10" fill="#FFF1DF"/>
+<text x="426" y="682" font-size="24" fill="#BD661B" font-weight="700" text-anchor="start">若发现 Inf / NaN：跳过本次更新</text>
+<text x="426" y="721" font-size="22" fill="#BD661B" font-weight="400" text-anchor="start">动态 scaler 可降低下一轮倍率</text>
+<text x="44" y="800" font-size="23" fill="#52657C" font-weight="400" text-anchor="start">只改变反传范围；不能修复前向已产生的 NaN，</text>
+<text x="44" y="834" font-size="23" fill="#52657C" font-weight="400" text-anchor="start">也不能恢复量化时已经被裁剪掉的信息。</text>
+</svg>

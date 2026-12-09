@@ -577,33 +577,6 @@
     ]
   },
   {
-    "section": "14.2",
-    "heading": "从一个点积理解 FP8 的缩放与误差",
-    "file": "r4-operators-fp8-dot-product.svg",
-    "caption": "E4M3 教学点积：x=[112,0.03125]、w=[0,32]，反量化尺度 0.25 和 1/14；码值点积为 56，乘尺度积后得到 1。x 的大值决定尺度，却因对应权重为零而不贡献结果。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创示意图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "现在让整个 K 范围的",
-    "anchor_id": "fig-2-4-5",
-    "alt": "E4M3 教学点积：x=[112,0.03125]、w=[0,32]，反量化尺度 0.25 和 1/14；码值点积为 56，乘尺度积后得到 1。x 的大值决定尺度，却因对应权重为零而不贡献结果。"
-  },
-  {
-    "section": "14.1",
-    "heading": "NVFP4 怎样打包，又怎样影响反向传播",
-    "file": "r3-operators-nvfp4-transpose-groups.svg",
-    "caption": "上半图把一维教学块宽设为 2，转置后新行混合旧尺度组，必须重新统计与量化；NVFP4 实际一维块宽为 16。下半图每格代表一个 16×16 权重块，转置保持成员集合，同时转置块坐标和块内坐标。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "邻图把块宽暂缩为 2",
-    "anchor_id": "fig-2-4-6"
-  },
-  {
     "section": "12.4",
     "heading": "参考、真实回放与失败诊断",
     "file": "r1-mo-parity.svg",
@@ -1436,19 +1409,6 @@
     "alt": "32 lane 各读 4 B：对齐连续访问覆盖 4 个 32 B sector，偏移 4 B 后覆盖 5 个；相隔 32 B 时覆盖 32 个。图计触及的 sector，不承诺一次 sector 就是一笔硬件事务。"
   },
   {
-    "section": "14.1",
-    "heading": "NVFP4 怎样打包，又怎样影响反向传播",
-    "file": "r3-operators-nvfp4-byte-index.svg",
-    "caption": "本图定义偶数索引在低半字节、奇数索引在高半字节的教学布局。16 码字占 8 B，加 1 B E4M3 块尺度；全张量另有 4 B 全局尺度。索引 j=5 读取字节 2 的高半字节，实际库仍须核对打包次序。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "为了手算地址，约定**教学打包顺序**",
-    "anchor_id": "fig-2-4-7"
-  },
-  {
     "section": "6.3",
     "heading": "树的依赖深度和分段",
     "file": "communication-r2-tree-chunk-pipeline.svg",
@@ -2136,58 +2096,6 @@
     "alt": "外部向量实验的有效带宽（GB/s）随输入规模 N 变化；它不是本地训练步的毫秒延迟。比较本地候选时，须用同一工作量和读写字节口径另测。"
   },
   {
-    "section": "14.1",
-    "heading": "",
-    "file": "core-commons-float.svg",
-    "caption": "这组 binary32 位域从左到右分别是符号、8 位偏置指数和 23 位显式小数。图示编码代表0.15625，与 1 相邻数的间距还取决于所在的指数区间。",
-    "source": "https://commons.wikimedia.org/wiki/File:Float_example.svg",
-    "author": "Fresheneesz（原图），Stannered（矢量化）",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "method": "source",
-    "anchor_text": "浮点数的符号位给出正负",
-    "anchor_id": "fig-2-4-1"
-  },
-  {
-    "section": "14.1",
-    "heading": "BF16 如何表示权重，为什么更新还需要更高精度",
-    "file": "core-hf-mixedprecision.webp",
-    "caption": "横轴为正数的对数刻度，各条覆盖最小正规格化数到最大有限值；未画出更小的次正规数、零、负数或无穷。范围相近也不表示格点间距相近，能否保留小更新仍要看所在区间的精度。",
-    "source": "https://huggingface.co/spaces/nanotron/ultrascale-playbook/blob/c93890dd4b22356ee18ed9b863e6f2d0909729bc/assets/images/mixedprecision.png",
-    "author": "Nouamane Tazi 等，《The Ultra-Scale Playbook》",
-    "license": "Apache-2.0",
-    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
-    "method": "source",
-    "anchor_text": "BF16 的 16 位分成",
-    "anchor_id": "fig-2-4-2"
-  },
-  {
-    "section": "14.1",
-    "heading": "BF16 如何表示权重，为什么更新还需要更高精度",
-    "file": "core-hf-mixedprecision_2.webp",
-    "caption": "刻线表示各浮点格式在绘图区内可表示的值。横轴按 x − 1 的对数刻度排布，标出的偏移量从 10⁻⁴ 到 1，右端对应 x = 2，端点 x = 1 未显示。请在相同横坐标附近比较刻线密度，各行最左侧可见刻线只代表绘图区内的第一个可见值。",
-    "source": "https://huggingface.co/spaces/nanotron/ultrascale-playbook/blob/c93890dd4b22356ee18ed9b863e6f2d0909729bc/assets/images/mixedprecision_2.png",
-    "author": "Nouamane Tazi 等，《The Ultra-Scale Playbook》",
-    "license": "Apache-2.0",
-    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
-    "method": "source",
-    "anchor_text": "从 1 连续加四次 0.001",
-    "anchor_id": "fig-2-4-3"
-  },
-  {
-    "section": "14.2",
-    "heading": "三条 GEMM 的 FP8 配方与分片尺度",
-    "file": "core-hf-fp8_diagram.webp",
-    "caption": "DeepSeek-V3 报告 Figure 6 的线性层混合精度方案：三条 GEMM 路径使用 FP8 操作数，累加、输出、主权重、梯度和优化器状态另有精度选择。该图不能作为任意 FP8 recipe 或本地 XLM 运行已启用 FP8 的证明。",
-    "source": "https://arxiv.org/html/2412.19437v2#S3.F6",
-    "author": "DeepSeek-AI，《DeepSeek-V3 Technical Report》，Figure 6（经 Ultra-Scale Playbook 转引）",
-    "license": "原图版权归 DeepSeek-AI；论文声明 arXiv 永久非独占许可",
-    "license_url": "https://info.arxiv.org/help/license/index.html",
-    "method": "source",
-    "anchor_text": "有了单点积和分块合并的单位",
-    "anchor_id": "fig-2-4-4"
-  },
-  {
     "section": "14.2",
     "heading": "问：Transformer Engine 如何支持 FP8，XLM 三仓这次实际用上了吗？",
     "file": "core-hf-fp8_training_loss_curves.svg",
@@ -2197,7 +2105,7 @@
     "license": "Apache-2.0",
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
-    "anchor_text": "候选 FP8 路径的数值与速度仍需 GPU 验收",
+    "anchor_text": "横轴对齐优化器更新步",
     "anchor_id": "fig-2-4-8"
   },
   {
