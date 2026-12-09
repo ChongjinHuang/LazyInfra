@@ -2413,7 +2413,7 @@
     "anchor_id": "fig-2-6-3"
   },
   {
-    "section": "15.1",
+    "section": "15.2",
     "heading": "一个位置要存多少字节",
     "file": "pagedattention-block-table-fig6.svg",
     "caption": "vLLM 的 KV 块表。① 七个输入位置先占用两个逻辑块，对应显存中的物理块 7 和 1。② 第一次 Decode 把 fathers 的 KV 填进剩下的一格。③ 第二次 Decode 为 brought 的 KV 分配新块，映射到物理块 3。",

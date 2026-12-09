@@ -31,23 +31,9 @@
 | 调度轮次 | 正在续写的请求 | 其他请求 |
 | --- | --- | --- |
 | 第 1 轮 | A、B 各用 1 个位置。A 发完最后一个 token 后退出 | C 先算 2 个输入位置，还要等首 token |
-| 第 2 轮 | B 再用 1 个位置 | C 算完剩下的 2 个输入位置，发出首 token。若 D 此时到来，只需 1 个位置，在名额和 KV 块都够时也能加入 |
+| 第 2 轮 | B 再用 1 个位置 | C 算完剩下的 2 个输入位置，发出首 token |
 
-第 2 轮里，B 和 C 一共用掉 3 个位置，D 可以用剩下的 1 个。`max_num_batched_tokens` 限每轮算多少个位置，`max_num_seqs` 限一轮最多处理多少条序列，KV 块池则要装得下请求已有的历史和本轮追加的 KV。三个条件都满足，请求才有机会跑。缩小每轮的 token 预算，可能让短的 Decode 更快轮到，长提示却要多等几轮才能发首 token。 [vLLM 的分块 Prefill 调度](https://docs.vllm.ai/en/latest/configuration/optimization/#chunked-prefill)
-
-### 一个位置要存多少字节
-
-设模型有 $N$ 层，每层每个位置有 $h_{kv}$ 个 KV 头。多个查询头如果共用一份 KV，这份 KV 只存一次。每个 KV 头保存 $d$ 个 K 元素和 $d_v$ 个 V 元素，每个元素占 $b$ 字节。已经缓存 $T$ 个位置时，逻辑大小为
-
-$$
-B_{\mathrm{KV}}=N\,T\,h_{kv}(d+d_v)\,b.
-$$
-
-以 32 层、8 个 KV 头、K 和 V 的头宽均为 128、每元素 2 字节为例，一个位置占 $32\times8\times(128+128)\times2=131072$ 字节，即 128 KiB。刚才三个输入位置占 384 KiB，同样的模型存 4096 个位置就是 512 MiB。
-
-如果每块能放 16 个位置，一块就有 2 MiB。4096 个位置正好用满 256 块。再追加一个 token，就要给这条请求分配第 257 块，块容量合计 514 MiB。最后一块只用了 1 个位置，剩余 15 个留给这条请求继续写。这个账只算一份完整历史的 KV 块，不含模型权重等显存开销。多卡时还要看 KV 是怎么切分或复制的。沿历史位置切分（DCP）能减少每张卡存的 KV，注意力计算时要合并各卡的结果。 [注意力与长序列内核](attention.md)
-
-PagedAttention 论文用的是每块 4 个位置的例子。读图时先看中间的块表。左边的逻辑块 0、1、2 是请求按先后顺序看到的三块，右边对应的显存块编号是 7、1、3。模型按块表读历史，物理块不必挨在一起。当最后一块写满，找一块可用的显存块，往表里加一项就能继续写。 [PagedAttention 论文](https://arxiv.org/html/2309.06180v1#S4)
+第 2 轮里，B 和 C 一共用掉 3 个位置。这时来了一条只有 1 个输入 token 的请求 D，如果请求名额和 KV 块都够，它就能用剩下的 1 个位置。`max_num_batched_tokens` 限每轮算多少个位置，`max_num_seqs` 限一轮最多处理多少条序列，KV 块池则要装得下请求已有的历史和本轮追加的 KV。缩小每轮的 token 预算，可能让短的 Decode 更快轮到，长提示却要多等几轮才能发首 token。 [vLLM 的分块 Prefill 调度](https://docs.vllm.ai/en/latest/configuration/optimization/#chunked-prefill)
 
 ### 把单条延迟与全服务吞吐分开量
 
@@ -86,11 +72,27 @@ vllm bench serve --backend openai --base-url http://127.0.0.1:8000 \
 
 等这一轮跑完，只把 `--request-rate` 改成 `8` 再跑。两轮都记录成功数、输出 token/s、TTFT P95 和 ITL P95。要是吞吐涨了、TTFT 却更慢，先查 `/metrics` 里的 `vllm:num_requests_waiting` 和排队时间，判断额外延迟是否主要花在轮到计算之前。压测看到的是流式客户端收到输出的间隔，若一次收到多个 token，还要靠服务端指标判断模型每步的间隔。 [vLLM 服务指标](https://docs.vllm.ai/en/latest/usage/metrics/)
 
+每轮还能接进多少请求，也取决于显存里还能留出多少 KV 块。多卡部署可以把历史沿 token 位置切开（DCP），每张卡少存一部分 KV，做注意力时再合并结果。 [KV 块容量算例](generation.md#一个位置要存多少字节) · [注意力与长序列内核](attention.md)
+
 ## 15.2 KV Cache 的生成、复用与交接
 
-同一条请求里，Decode 接着用自己已经算好的 KV。两条不同的请求也可能共享一段开头，例如同一句系统提示。后一条请求可以接着用那段开头的 KV，后面的新内容照常计算。这叫**前缀缓存复用**。
+### 一个位置要存多少字节
+
+设模型有 $N$ 层，每层每个位置有 $h_{kv}$ 个 KV 头。多个查询头如果共用一份 KV，这份 KV 只存一次。每个 KV 头保存 $d$ 个 K 元素和 $d_v$ 个 V 元素，每个元素占 $b$ 字节。已经缓存 $T$ 个位置时，逻辑大小为
+
+$$
+B_{\mathrm{KV}}=N\,T\,h_{kv}(d+d_v)\,b.
+$$
+
+以 32 层、8 个 KV 头、K 和 V 的头宽均为 128、每元素 2 字节为例，一个位置占 $32\times8\times(128+128)\times2=131072$ 字节，即 128 KiB。刚才三个输入位置占 384 KiB，同样的模型存 4096 个位置就是 512 MiB。
+
+如果每块能放 16 个位置，一块就有 2 MiB。4096 个位置正好用满 256 块。再追加一个 token，就要给这条请求分配第 257 块，块容量合计 514 MiB。最后一块只用了 1 个位置，剩余 15 个留给这条请求继续写。这个账只算一份完整历史的 KV 块，不含模型权重等显存开销。
+
+PagedAttention 论文用的是每块 4 个位置的例子。读图时先看中间的块表。左边的逻辑块 0、1、2 是请求按先后顺序看到的三块，右边对应的显存块编号是 7、1、3。模型按块表读历史，物理块不必挨在一起。当最后一块写满，找一块可用的显存块，往表里加一项就能继续写。 [PagedAttention 论文](https://arxiv.org/html/2309.06180v1#S4)
 
 ### 从头匹配同一条前缀
+
+同一条请求里，Decode 接着用自己已经算好的 KV。两条不同的请求也可能共享一段开头，例如同一句系统提示。后一条请求可以接着用那段开头的 KV，后面的新内容照常计算。这叫**前缀缓存复用**。
 
 假设每块有两个 token，引擎只复用完整块。旧输入是 `[A,B,C,D,E,F]`，新输入是 `[A,B,C,X,E,F]`。从左往右比，前 3 个 token 一样，真正能复用的是第一块 `[A,B]`。第二块里 `D` 换成了 `X`，所以从 `C` 开始重新计算。第三块虽然仍是 `[E,F]`，计算它时看到的前文已经变了，也得重算。
 
@@ -133,12 +135,6 @@ vLLM 会把上一块的标识与当前块的 token 一起用于识别缓存。�
 
 要采样首 token，得先拿到提示词最后一个位置的词表分数。KV Cache 存的是注意力用的 $K,V$，通常还需要把末尾输入再跑一次来得到分数。例如 vLLM 的实现会给最后一个 token 留出重算空间，按完整块复用时可能连同它所在的整块一起算。所以同一段提示再跑一次，仍可能看到少量 prefill。 [vLLM 的缓存命中实现](https://github.com/vllm-project/vllm/blob/main/vllm/v1/core/kv_cache_manager.py)
 
-### 问：KV 交接花了 6 ms，会算到 TTFT 还是 ITL？
-
-假设请求在 0 ms 发出，KV 从 38 ms 开始传，到 44 ms 在接收端装好。客户端在 40 ms 收到首 token。Decode 实例在 44 ms 已拿到首 token，可以立即做第一次 decode，再花 4 ms 算出并交付第 2 个 token。
-
-这样 TTFT 是 40 ms，第一个 ITL 是 $48-40=8$ ms。6 ms 的交接里，前 2 ms 和首 token 交付前的工作重叠，剩下 4 ms 才要在首 token 之后等。若服务选择等 KV 装好再发首 token，就用新的交付时间重算两个指标。 [vLLM 的 Prefill／Decode 分离部署](https://docs.vllm.ai/en/latest/features/disagg_prefill/)
-
 ### 问：首 token 更快了，为什么后面的 token 还是慢？
 
 还是用 4096 个输入 token、生成 3 个 token 的例子。同一实例、相同负载，先从空缓存开始，再让同一请求命中前 3072 个 token 的 KV。下面沿用 15.1 节的到达时间，假设热缓存让 Prefill 省下 10 ms，后续 Decode 用时相同。
@@ -154,3 +150,9 @@ vLLM 会把上一块的标识与当前块的 token 一起用于识别缓存。�
 在这个算例里，三个输出都提前了 10 ms，彼此的间隔一样。使用全局注意力时，Decode 每一步仍要用到全部 4096 个输入位置的 KV。 [vLLM 自动前缀缓存的适用范围](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/)
 
 实测时，两组都先用无关输入预热模型。冷组确认目标前缀尚未缓存，热组提前用一条请求把共享前缀填好，然后再发同一个待测请求。可以用测量前后 `vllm:prefix_cache_hits` 的增量确认命中的 token 数。这个计数在 Prometheus 文本里带 `_total` 后缀。 [vLLM 服务指标](https://docs.vllm.ai/en/latest/usage/metrics/)
+
+### 问：KV 交接花了 6 ms，会算到 TTFT 还是 ITL？
+
+假设请求在 0 ms 发出，KV 从 38 ms 开始传，到 44 ms 在接收端装好。客户端在 40 ms 收到首 token。Decode 实例在 44 ms 已拿到首 token，可以立即做第一次 decode，再花 4 ms 算出并交付第 2 个 token。
+
+这样 TTFT 是 40 ms，第一个 ITL 是 $48-40=8$ ms。6 ms 的交接里，前 2 ms 和首 token 交付前的工作重叠，剩下 4 ms 才要在首 token 之后等。若服务选择等 KV 装好再发首 token，就用新的交付时间重算两个指标。 [vLLM 的 Prefill／Decode 分离部署](https://docs.vllm.ai/en/latest/features/disagg_prefill/)
