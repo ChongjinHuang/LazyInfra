@@ -1222,15 +1222,16 @@
   {
     "section": "R.4",
     "heading": "两台机器各有八卡，为什么要数共享网口",
-    "file": "rl-r-4-02.webp",
-    "caption": "四个 GPU 各发送 64 MiB，共有 256 MiB 数据沿同一方向通过共享 NIC 上联。图中的 256 MiB 表示本次传输的总数据量。估算这批数据通过上联所需的时间，应使用上联在该方向的可用带宽。接收方等最后一个分片到达后继续执行。",
+    "file": "appendix-r-shared-nic.webp",
+    "caption": "四个 rank 各发 64 MiB。共用一个出口时最忙路径有 256 MiB。两两均分和三一偏斜时，最忙路径分别有 128 MiB 和 192 MiB。以每条独立路径单向 20 GB/s 计算，传输下界依次为 13.42、6.71、10.07 ms。",
     "source": "",
     "author": "AI Infra 知识全解",
-    "license": "本书原创 · AI 辅助绘制",
+    "license": "本书原创",
     "license_url": "",
-    "method": "imagegen",
+    "method": "diagram",
     "anchor_text": "共用网口单向负载为 256 MiB",
-    "anchor_id": "fig-R-4-3"
+    "anchor_id": "fig-R-4-3",
+    "alt": "三排对照。共用路径 A 时，rank 0 到 3 都走 A。均分时 rank 0、1 走 A，rank 2、3 走 B。偏斜时前三个 rank 走 A，rank 3 走 B。三种布局最忙路径的载荷分别为 256、128、192 MiB。"
   },
   {
     "section": "R.4",
@@ -1299,7 +1300,7 @@
     "license": "本书原创确定性 SVG",
     "license_url": "",
     "method": "svg",
-    "anchor_text": "核验任务：发布回执是否与实际评分一致。",
+    "anchor_text": "先拿能区分新旧权重的固定动作",
     "anchor_id": "fig-R-6-3",
     "alt": "同一输入三路评分：训练端 v0 的原始概率为 0.5，训练端 v1 与应加载 v1 的服务副本均为 0.52498。新版对数概率约 −0.64440，与旧版 −0.69315 可用容差区分。",
     "adaptation": "依据本节给定输入与独立复算结果绘制，非实测截图"
@@ -1314,7 +1315,7 @@
     "license": "本书原创 · AI 辅助绘制",
     "license_url": "",
     "method": "imagegen",
-    "anchor_text": "按表依次推进六个关口。每关使用同一份可重放输入，保留预期结果与实际结果；偏差从首个未通过关口回查。",
+    "anchor_text": "单卡到多机的校验顺序",
     "anchor_id": "fig-R-6-1"
   }
 ]
