@@ -130,10 +130,18 @@ class Reader:
             reading.append('</div>')
         rendered = "".join(reading)
         # The quick reader reuses the same prose, figures and published figure numbers.
-        anchors = re.findall(r'<figure class="book-plate" id="([^"]+)">', rendered)
+        include_inline = section.startswith("2.")
+        figure_classes = "book-plate|inline-diagram" if include_inline else "book-plate"
+        anchors = re.findall(rf'<figure class="(?:{figure_classes})" id="([^"]+)">', rendered)
         labels = {key: f"图 {section}–{i}" for i, key in enumerate(anchors, 1)}
 
         def number_figures(html):
+            if include_inline:
+                html = re.sub(
+                    r'(<figure class="inline-diagram" id="([^"]+)">.*?<figcaption>)',
+                    lambda match: f'{match[1]}<b>{labels[match[2]]}</b>　',
+                    html, flags=re.S,
+                )
             return re.sub(r"@@PLATE:([^@]+)@@", lambda match: labels[match[1]], html)
 
         for label, content in quick_bodies.items():

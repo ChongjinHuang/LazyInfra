@@ -1,0 +1,28 @@
+[
+  {
+    "section": "2.3",
+    "heading": "预测行与标签对齐",
+    "file": "label-shift.svg",
+    "caption": "每一行输出对齐下一位置的输入 ID，浅蓝折线表示标签来自下一输入位置。第三行预测 EOS，末行没有文档内后继；注意力可见性与损失是否计入分别判断。",
+    "source": "",
+    "author": "AI Infra 知识全解",
+    "license": "本书原创插图",
+    "license_url": "",
+    "method": "svg",
+    "anchor_text": "避免移动两次。",
+    "anchor_id": "fig-ch2-3-3"
+  },
+  {
+    "section": "2.3",
+    "heading": "单卡交叉熵与 logits 梯度",
+    "file": "cross-entropy-gradients.svg",
+    "caption": "三个候选的概率为 [1/6,1/3,1/2]，正确类别是 ID 2。单位置损失为 ln2，概率减去目标指示量得到 [1/6,1/3,-1/2] 的 logits 梯度；平均损失还需除以有效预测数。",
+    "source": "",
+    "author": "AI Infra 知识全解",
+    "license": "本书原创插图",
+    "license_url": "",
+    "method": "svg",
+    "anchor_text": "梯度为 $[1/6,1/3,-1/2]$。",
+    "anchor_id": "fig-ch2-3-1"
+  }
+]
