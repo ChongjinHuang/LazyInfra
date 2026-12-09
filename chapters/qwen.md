@@ -362,14 +362,14 @@ $16\times16$ 和 $4\times64$ 都有 256 个元素。Gram 矩阵由行或列之�
 
 上下文并行（CP）让多个进程共同处理长序列。rank 是进程在通信组内的编号，下面一进程对应一张卡，CP=2 表示两进程组成一组。取贯穿例的前八个 token，rank 0 持位置 0 至 3，rank 1 持位置 4 至 7。先在[两卡因果矩阵的连续布局](model-parallel.md#因果三角为什么让最后一个-rank-变慢)圈出两张卡各自负责的查询行及其可见列，再用同图的镜像布局核对同一行及其可见列的物理所有权。随后看各层选择哪些列、传递哪些状态。为便于手算，本例令 Q/K/V 各有四个本地头、头宽均为 8，实际头数与头宽各按配置读取。连续分段是逻辑例子，Transformer Engine（TE，提供注意力等算子的加速库）的运行位置应从实际分片打印，尤其要核对平衡切分。
 
-内部 mcore-bridge 与后文 NVIDIA 的 Megatron Bridge 是不同仓库。下表保留内部实现的定位线索，固定提交链接尚待补齐。CP group 指本次参与通信的进程组；TP 指张量并行。接入时需核对 CP group 的传入方式、成员与配置是否一致，以及是否限制 TP=1；目前不能把这些限制写成已核实的内部行为。
+内部 mcore-bridge 与后文 NVIDIA 的 Megatron Bridge 是不同仓库。下表给出内部实现的固定提交与代码定位。CP group 指本次参与通信的进程组；TP 指张量并行。接入时需核对 CP group 的传入方式、成员与配置是否一致，以及是否限制 TP=1；目前不能把这些限制写成已核实的内部行为。
 
 | 内部实现 | 固定版本 | 代码定位 | 公司 GitLab 固定提交链接 |
 |---|---|---|---|
-| mcore-bridge：Flash-Next | `64814a361` | 层入口 `qwen4_exp.py`；通信 `qwen38_context.py`；索引器 `qsa_indexer.py` | 待补 |
-| Swift：27B 训练示例 | `fd008278e` | 启动脚本 `qwen3.8_27B_256k_full.sh` | 待补 |
+| mcore-bridge：Flash-Next | `64814a361` | 层入口 `qwen4_exp.py`；通信 `qwen38_context.py`；索引器 `qsa_indexer.py` | [查看提交](https://gitlab.sh.sensetime.com/xlm/mcore-bridge/-/commit/64814a361e775430ba85362f9283467f5373d6d6) |
+| Swift：27B 训练示例 | `fd008278e` | 启动脚本 `qwen3.8_27B_256k_full.sh` | [查看提交](https://gitlab.sh.sensetime.com/xlm/ms-swift/-/commit/fd008278e324ada94c3e16d4df842db0fe389030) |
 
-补齐链接后，逐项核对索引预算的整除约束、索引分数缩放、TP 限制、KV 聚合方式及回退路径。下文的布局和梯度算例说明所选通信方案应满足什么关系，不代表上述内部提交已经逐项通过验收。
+按所引版本逐项核对索引预算的整除约束、索引分数缩放、TP 限制、KV 聚合方式及回退路径。下文的布局和梯度算例说明所选通信方案应满足什么关系，不代表上述内部提交已经逐项通过验收。
 
 **QSA 的 AllGather 让本地查询访问远端原始 KV。** AllGather 将组内各进程的分片收集到每个参与者。rank 1 的位置 7 可选 rank 0 的完整块 0 至 3。各 rank 从本地 hidden（隐藏状态）投影主 Q/K/V，聚合出位置 0 至 7 的主 KV，再计算各自的查询行。
 
