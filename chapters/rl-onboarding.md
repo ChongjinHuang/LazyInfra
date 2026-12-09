@@ -57,15 +57,15 @@
 
 **第一步核对原始概率。** 在同一权重版本下固定前缀及续写的 token ID，逐位置比较原始 log-softmax。按 vLLM 文档，`prompt_logprobs` 对应的提示 token 不经过采样处理器，因此把固定续写放进提示只适用于这一步。
 
-**第二步核对行为概率。** 发起真实生成请求。在支持该模式的 vLLM 版本中，把引擎的 `logprobs_mode` 设为 `processed_logprobs`，并在生成请求中启用 `logprobs` 返回。逐项启用温度和截断，对照实际生成的 token ID，检查返回值是否等于应用采样处理并重新归一化后得到的行为 logprob。若第一步通过而第二步出现偏差，先查返回模式和采样配置。按实际版本核实字段定义，并把采样配置和概率口径记入轨迹。[vLLM 概率字段定义（固定源码版本）](https://github.com/vllm-project/vllm/blob/db8f03fe87c8e7a28b0e019d75fc0bc2f22448d9/vllm/config/model.py#L309-L317)
+**第二步核对行为概率。** 发起正温度的随机采样请求。在支持该模式的 vLLM 版本中，把引擎的 `logprobs_mode` 设为 `processed_logprobs`，并在生成请求中启用 `logprobs` 返回。逐项调整温度和截断参数，对照实际生成的 token ID，检查返回值是否等于应用采样处理并重新归一化后得到的行为 logprob。若第一步通过而第二步出现偏差，先查返回模式和采样配置。按实际版本核实字段定义，并把采样配置和概率口径记入轨迹。[vLLM 概率字段定义（固定源码版本）](https://github.com/vllm-project/vllm/blob/db8f03fe87c8e7a28b0e019d75fc0bc2f22448d9/vllm/config/model.py#L309-L317)
 
 复算时，使用实际生成的 token 及其采样时的前缀，不拿另一次随机生成的回答作逐 token 对照。复算 top-k／top-p 截断后的概率还需还原候选集合；只有被选 token 的 raw logprob，无法确定截断后重新归一化的分母。
 
-**独立概率对照。** 另设一个只有两个候选词的词表，单独演算动作选中第二个词时的概率口径。若 logits 为 $[0,\ln 3]$，原始分布中第二个词的概率为 $3/4$，自然对数约为 $-0.28768$。温度取 2 时，先把 logits 除以 2 再归一化，同一个词的概率变为 $\sqrt{3}/(1+\sqrt{3})$，约为 0.634。若采样器随后只保留概率最高的词，第二个词的行为概率，即采样器实际选中它的概率，变为 1，行为 logprob 为 0，第一个词永远采不到。
+**独立概率对照。** 另设一个只有两个候选词的词表，单独演算动作选中第二个词时的概率口径。若 logits 为 $[0,\ln 3]$，原始分布中第二个词的概率为 $3/4$，自然对数约为 $-0.28768$。温度取 2 时，先把 logits 除以 2 再归一化，同一个词的概率变为 $\sqrt{3}/(1+\sqrt{3})$，约为 0.634。若采样器随后只保留概率最高的词，第二个词的行为概率，即采样器实际选中它的概率，变为 1，行为 logprob 为 0，第一个词永远采不到。若改用温度 0 的贪心解码，第二个词必被选中，行为 logprob 也是 0。此时接口返回的分数仍可能是原始分布的 $\ln(3/4)\approx-0.288$，不能直接用作行为 logprob。
 
 **把每一步的候选词一起存下来。** 上例若设 `top_k=1`，生成端记录的候选集合只有第二个词。重放时，先还原该步的前缀、温度和截断前的其他 logits 处理，再只在留下的词上归一化，就能复算出行为 logprob 为 0。这里有两种 mask：动作 mask 选出轨迹里要评分的位置（A、B）；采样 mask 为每个生成步保存截断后仍可选的 token ID。前者无法恢复后者。若换成更新后的权重，在同一候选集合上算到的是新模型在该集合内的概率，不能把它当作旧行为概率。
 
-在所引 vLLM 版本中，引擎开启 `return_sampling_mask=True` 和 `logprobs_mode="processed_logprobs"`，请求使用正温度和正的 `top_k`，即可读取逐步候选 ID。这个接口不支持仅设 top-p 而不限制 top-k。开启该开关会为整个引擎关闭 FlashInfer 融合采样器，所有请求都走 PyTorch 采样路径。验收时记下实际采样器。用 `top_k=1` 可核对候选 ID；要验证温度与归一化的数值，可沿用上面的双词算例，设温度为 2、`top_k=2`、`top_p=1`，第二个词的概率应约为 0.634。从生成结果的 `sampling_mask.token_ids[i]` 读取第 $i$ 个生成 token 对应的完整候选集合。[vLLM 的候选集合返回示例与限制](https://github.com/vllm-project/vllm/blob/db8f03fe87c8e7a28b0e019d75fc0bc2f22448d9/docs/training/rollout_artifacts/sampling_mask.md)
+在所引 vLLM 版本中，引擎开启 `return_sampling_mask=True` 和 `logprobs_mode="processed_logprobs"`，请求使用正温度和正的 `top_k`，即可读取逐步候选 ID。这个接口不支持仅设 top-p 而不限制 top-k。开启该开关会为整个引擎关闭 FlashInfer 融合采样器，所有请求都走 PyTorch 采样路径。验收时记下实际采样器。用 `top_k=1` 可核对候选 ID；要验证温度与归一化的数值，可沿用上面的双词算例，设温度为 2、`top_k=2`、`top_p=1`，第二个词的概率应约为 0.634。要取第 $j$ 个回答在生成位置 $i$ 的完整候选集合，Python 离线接口对单条提示调用 `outputs = llm.generate(...)` 后，读 `outputs[0].outputs[j].sampling_mask.token_ids[i]`。原生 HTTP 接口 `/inference/v1/generate` 的非流式响应则直接读 `response["choices"][j]["sampling_mask"][i]`。[vLLM 的候选集合返回示例与限制](https://github.com/vllm-project/vllm/blob/db8f03fe87c8e7a28b0e019d75fc0bc2f22448d9/docs/training/rollout_artifacts/sampling_mask.md)
 
 **工具调用前后两次生成的候选集合怎样进入训练样本？** 在 veRL 提交 `7810520` 中，单轮样本转换读取后端返回的 top-k ID 和 logprob，并检查逐位置的覆盖标记 `response_support_complete`。只有覆盖完整的位置才能从这些记录恢复候选集合。这条 top-k 转换路径限定为单轮。多轮工具循环会对齐每轮选中 token 的 logprob 和动作 mask，完整候选 ID 需要接入方另行传递。[单轮样本转换](https://github.com/verl-project/verl/blob/781052063c338cdc911e585a6404e96cfeb04681/verl/experimental/agent_loop/agent_loop.py#L161-L189) · [多轮工具循环](https://github.com/verl-project/verl/blob/781052063c338cdc911e585a6404e96cfeb04681/verl/experimental/agent_loop/tool_agent_loop.py#L263-L286)
 
@@ -176,7 +176,7 @@ v0 采样和评分后，训练器开始第一轮更新。发布后的 v1 接过�
 
 1. **查换版隔离。** 启用前缀缓存、受支持的外部存储和 `external_kv_cache_invalidation=salt`，使缓存键包含作业标识和权重步。用 v0 预热，确认外部存储写入完成，再切到首次使用的 v1。用相同前缀发 v1 的首个请求，预期命中数为 0。异常热路径会读到 v0 的前缀状态，应回查请求携带的版本和缓存键。
 2. **查同版外部命中。** 待 v1 的前缀写入外部存储后，保持作业、权重步和外部数据不变，只清该副本的本地前缀缓存，再发同一请求，预期 `num_cached_tokens > 0`。关闭外部存储，在相同条件下重新预热并清本地缓存，预期为 0。这组对照可区分外部读取与 GPU 本地命中。[veRL 的缓存版本隔离](https://github.com/verl-project/verl/pull/8323) · [固定版本的 GPU 用例](https://github.com/verl-project/verl/blob/c012b10a498d1fa65002fc20f8ece00392a4fc69/tests/workers/rollout/rollout_vllm/test_vllm_prefix_cache_versioning.py#L48-L117)
-3. **查同一目标的评分。** 在支持指定输出 token 评分的接口上，让 v1 冷请求和外部命中的热请求各生成一步。用相同的 `raw_logprobs` 口径读取预先选定的目标 ID 在第一个输出位置的分数，例如用 `logprob_token_ids=[目标 ID]`。两路分数都应落入该真实模型的 v1 区间。若接口只返回命中计数，则在这里记录缓存结果，另用固定动作探针核对版本评分。上游 GPU 用例断言的是缓存命中数。[vLLM 输出 token 评分字段](https://github.com/vllm-project/vllm/blob/db8f03fe87c8e7a28b0e019d75fc0bc2f22448d9/vllm/sampling_params.py#L372-L377)
+3. **查同一目标的评分。** 在支持指定输出 token 评分的接口上，让 v1 冷请求和外部命中的热请求各生成一步。冷、热两路使用同一套引擎配置：`logprobs_mode="raw_logprobs"`、`return_sampling_mask=False`。所引版本只允许在 `processed_logprobs` 模式下开启 §25.1 的采样 mask。读取预先选定的目标 ID 在第一个输出位置的分数，例如用 `logprob_token_ids=[目标 ID]`。两路分数都应落入该真实模型的 v1 区间。若接口只返回命中计数，则在这里记录缓存结果，另用固定动作探针核对版本评分。上游 GPU 用例断言的是缓存命中数。[vLLM 采样 mask 配置校验](https://github.com/vllm-project/vllm/blob/db8f03fe87c8e7a28b0e019d75fc0bc2f22448d9/vllm/config/vllm.py#L1453-L1457) · [vLLM 输出 token 评分字段](https://github.com/vllm-project/vllm/blob/db8f03fe87c8e7a28b0e019d75fc0bc2f22448d9/vllm/sampling_params.py#L372-L377)
 
 如果本次只更新独立的输出头、所有生成 KV 的参数与输入都未变，旧、新 KV 的数值可能恰好相同；两路评分一致就无法证明缓存已刷新。因此，版本绑定与实际命中记录仍要核对。用于发现旧 KV 数值影响的探针，还应选择会改变前缀状态的真实更新和足够敏感的输入。
 
