@@ -700,7 +700,7 @@
   },
   {
     "section": "5.2.2",
-    "heading": "XLM 的三种 CP 实际路径",
+    "heading": "XLM 的三种 CP 路径核对",
     "file": "model-059.webp",
     "caption": "A 持有的 value 送往 B 的查询计算，反向时 B 对这份 value 的梯度沿相反方向回到 A。实际实现可以融合通信，数值依赖始终保留。",
     "alt": "A 持有的 value 送往 B 的查询计算，反向时 B 对这份 value 的梯度沿相反方向回到 A。实际实现可以融合通信，数值依赖始终保留。",
