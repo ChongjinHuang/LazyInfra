@@ -102,6 +102,12 @@ dialog{background:var(--paper);border:1px solid var(--line);color:var(--ink)}
   .book-plate{margin:1.3rem auto 1.6rem}
   .reader .book-plate img{max-height:none}.reader{font-size:1.06rem;line-height:1.85}
   .reader #fig-2-1-19 img{width:900px;min-width:900px;max-width:none}
+  /* Keep §5.1 diagram labels readable without widening the page. */
+  .reader #topic-5-1 .book-plate .plate-image{overflow-x:auto;overscroll-behavior-inline:contain;text-align:left;-webkit-overflow-scrolling:touch}
+  .reader #topic-5-1 .book-plate .plate-image::after{content:"左右滑动查看全图";display:block;position:sticky;left:0;width:100%;padding-top:.35rem;color:var(--muted);font:.75rem/1.6 var(--sans)}
+  .reader #topic-5-1 .book-plate img{width:54rem;max-width:none;max-height:none;margin:0}
+  #topic-5-1 #fig-ch5-1-1 img{width:70rem}
+  #topic-5-1 #fig-ch5-1-3 img,#topic-5-1 #fig-ch5-1-4 img{width:64rem}
 }
 @media print{
   .top,.side,.skip,.pager,.local-outline,.related-chapters,dialog,.backmatter,.begin{display:none}

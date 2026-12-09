@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2137" height="520" viewBox="0 0 2137 520" role="img" aria-labelledby="title desc" version="1.1">
+  <title id="title">视觉占位与特征替换</title>
+  <desc id="desc">IMG 是重复使用的图片占位 ID；E[0]—E[5] 表示六个文本 ID 查得的词嵌入，v[0]—v[3] 表示四行不同的视觉特征，分别填入物理位置 2—5。其余位置保留文本嵌入。</desc>
+  <rect x="0" y="0" width="2137" height="520" fill="#FFFFFF" />
+  <g transform="translate(-23 -26)">
+    <text x="125" y="180" fill="#17324D" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="30" font-weight="600" text-anchor="middle" dominant-baseline="central">输入 ID</text>
+    <text x="125" y="455" fill="#17324D" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="30" font-weight="600" text-anchor="middle" dominant-baseline="central">输入向量</text>
+    <text x="352.5" y="80" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="central">0</text>
+    <rect x="270" y="120" width="165" height="115" rx="15" fill="#E8F1FE" stroke="#2865B0" stroke-width="3" />
+    <text x="352.5" y="177.5" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="32" font-weight="600" text-anchor="middle" dominant-baseline="central">请</text>
+    <polyline points="352.5,245 352.5,380" fill="none" stroke="#2865B0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="352.5,380 346.41,367.394 358.59,367.394" fill="#2865B0" stroke="none" stroke-width="1" />
+    <text x="368.5" y="315" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="central">查表</text>
+    <rect x="270" y="390" width="165" height="130" rx="15" fill="#E8F1FE" stroke="#2865B0" stroke-width="3" />
+    <text x="352.5" y="455" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="30" font-weight="600" text-anchor="middle" dominant-baseline="central">E[0]</text>
+    <text x="539.5" y="80" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="central">1</text>
+    <rect x="457" y="120" width="165" height="115" rx="15" fill="#E8F1FE" stroke="#2865B0" stroke-width="3" />
+    <text x="539.5" y="177.5" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="32" font-weight="600" text-anchor="middle" dominant-baseline="central">看图</text>
+    <polyline points="539.5,245 539.5,380" fill="none" stroke="#2865B0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="539.5,380 533.41,367.394 545.59,367.394" fill="#2865B0" stroke="none" stroke-width="1" />
+    <text x="555.5" y="315" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="central">查表</text>
+    <rect x="457" y="390" width="165" height="130" rx="15" fill="#E8F1FE" stroke="#2865B0" stroke-width="3" />
+    <text x="539.5" y="455" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="30" font-weight="600" text-anchor="middle" dominant-baseline="central">E[1]</text>
+    <text x="726.5" y="80" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="central">2</text>
+    <rect x="644" y="120" width="165" height="115" rx="15" fill="#E2F4EF" stroke="#107F7A" stroke-width="3" />
+    <text x="726.5" y="177.5" fill="#107F7A" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="32" font-weight="600" text-anchor="middle" dominant-baseline="central">IMG</text>
+    <polyline points="726.5,245 726.5,380" fill="none" stroke="#107F7A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="726.5,380 720.41,367.394 732.59,367.394" fill="#107F7A" stroke="none" stroke-width="1" />
+    <text x="742.5" y="315" fill="#107F7A" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="central">特征替换</text>
+    <rect x="644" y="390" width="165" height="130" rx="15" fill="#E2F4EF" stroke="#107F7A" stroke-width="3" />
+    <text x="726.5" y="455" fill="#107F7A" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="30" font-weight="600" text-anchor="middle" dominant-baseline="central">v[0]</text>
+    <text x="913.5" y="80" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="central">3</text>
+    <rect x="831" y="120" width="165" height="115" rx="15" fill="#E8F1FE" stroke="#2865B0" stroke-width="3" />
+    <text x="913.5" y="177.5" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="32" font-weight="600" text-anchor="middle" dominant-baseline="central">IMG</text>
+    <polyline points="913.5,245 913.5,380" fill="none" stroke="#2865B0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="913.5,380 907.41,367.394 919.59,367.394" fill="#2865B0" stroke="none" stroke-width="1" />
+    <text x="929.5" y="315" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="central">特征替换</text>
+    <rect x="831" y="390" width="165" height="130" rx="15" fill="#E8F1FE" stroke="#2865B0" stroke-width="3" />
+    <text x="913.5" y="455" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="30" font-weight="600" text-anchor="middle" dominant-baseline="central">v[1]</text>
+    <text x="1100.5" y="80" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="central">4</text>
+    <rect x="1018" y="120" width="165" height="115" rx="15" fill="#FFF0DF" stroke="#B96420" stroke-width="3" />
+    <text x="1100.5" y="177.5" fill="#B96420" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="32" font-weight="600" text-anchor="middle" dominant-baseline="central">IMG</text>
+    <polyline points="1100.5,245 1100.5,380" fill="none" stroke="#B96420" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="1100.5,380 1094.41,367.394 1106.59,367.394" fill="#B96420" stroke="none" stroke-width="1" />
+    <text x="1116.5" y="315" fill="#B96420" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="central">特征替换</text>
+    <rect x="1018" y="390" width="165" height="130" rx="15" fill="#FFF0DF" stroke="#B96420" stroke-width="3" />
+    <text x="1100.5" y="455" fill="#B96420" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="30" font-weight="600" text-anchor="middle" dominant-baseline="central">v[2]</text>
+    <text x="1287.5" y="80" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="central">5</text>
+    <rect x="1205" y="120" width="165" height="115" rx="15" fill="#F0EAF8" stroke="#7754A2" stroke-width="3" />
+    <text x="1287.5" y="177.5" fill="#7754A2" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="32" font-weight="600" text-anchor="middle" dominant-baseline="central">IMG</text>
+    <polyline points="1287.5,245 1287.5,380" fill="none" stroke="#7754A2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="1287.5,380 1281.41,367.394 1293.59,367.394" fill="#7754A2" stroke="none" stroke-width="1" />
+    <text x="1303.5" y="315" fill="#7754A2" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="central">特征替换</text>
+    <rect x="1205" y="390" width="165" height="130" rx="15" fill="#F0EAF8" stroke="#7754A2" stroke-width="3" />
+    <text x="1287.5" y="455" fill="#7754A2" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="30" font-weight="600" text-anchor="middle" dominant-baseline="central">v[3]</text>
+    <text x="1474.5" y="80" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="central">6</text>
+    <rect x="1392" y="120" width="165" height="115" rx="15" fill="#E8F1FE" stroke="#2865B0" stroke-width="3" />
+    <text x="1474.5" y="177.5" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="32" font-weight="600" text-anchor="middle" dominant-baseline="central">是什么</text>
+    <polyline points="1474.5,245 1474.5,380" fill="none" stroke="#2865B0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="1474.5,380 1468.41,367.394 1480.59,367.394" fill="#2865B0" stroke="none" stroke-width="1" />
+    <text x="1490.5" y="315" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="central">查表</text>
+    <rect x="1392" y="390" width="165" height="130" rx="15" fill="#E8F1FE" stroke="#2865B0" stroke-width="3" />
+    <text x="1474.5" y="455" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="30" font-weight="600" text-anchor="middle" dominant-baseline="central">E[2]</text>
+    <text x="1661.5" y="80" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="central">7</text>
+    <rect x="1579" y="120" width="165" height="115" rx="15" fill="#E8F1FE" stroke="#2865B0" stroke-width="3" />
+    <text x="1661.5" y="177.5" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="32" font-weight="600" text-anchor="middle" dominant-baseline="central">？</text>
+    <polyline points="1661.5,245 1661.5,380" fill="none" stroke="#2865B0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="1661.5,380 1655.41,367.394 1667.59,367.394" fill="#2865B0" stroke="none" stroke-width="1" />
+    <text x="1677.5" y="315" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="central">查表</text>
+    <rect x="1579" y="390" width="165" height="130" rx="15" fill="#E8F1FE" stroke="#2865B0" stroke-width="3" />
+    <text x="1661.5" y="455" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="30" font-weight="600" text-anchor="middle" dominant-baseline="central">E[3]</text>
+    <text x="1848.5" y="80" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="central">8</text>
+    <rect x="1766" y="120" width="165" height="115" rx="15" fill="#E8F1FE" stroke="#2865B0" stroke-width="3" />
+    <text x="1848.5" y="177.5" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="32" font-weight="600" text-anchor="middle" dominant-baseline="central">小猫</text>
+    <polyline points="1848.5,245 1848.5,380" fill="none" stroke="#2865B0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="1848.5,380 1842.41,367.394 1854.59,367.394" fill="#2865B0" stroke="none" stroke-width="1" />
+    <text x="1864.5" y="315" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="central">查表</text>
+    <rect x="1766" y="390" width="165" height="130" rx="15" fill="#E8F1FE" stroke="#2865B0" stroke-width="3" />
+    <text x="1848.5" y="455" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="30" font-weight="600" text-anchor="middle" dominant-baseline="central">E[4]</text>
+    <text x="2035.5" y="80" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="central">9</text>
+    <rect x="1953" y="120" width="165" height="115" rx="15" fill="#E8F1FE" stroke="#2865B0" stroke-width="3" />
+    <text x="2035.5" y="177.5" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="32" font-weight="600" text-anchor="middle" dominant-baseline="central">EOS</text>
+    <polyline points="2035.5,245 2035.5,380" fill="none" stroke="#2865B0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="2035.5,380 2029.41,367.394 2041.59,367.394" fill="#2865B0" stroke="none" stroke-width="1" />
+    <text x="2051.5" y="315" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="central">查表</text>
+    <rect x="1953" y="390" width="165" height="130" rx="15" fill="#E8F1FE" stroke="#2865B0" stroke-width="3" />
+    <text x="2035.5" y="455" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="30" font-weight="600" text-anchor="middle" dominant-baseline="central">E[5]</text>
+  </g>
+</svg>

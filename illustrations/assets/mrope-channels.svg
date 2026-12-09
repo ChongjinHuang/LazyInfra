@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1624" height="700" viewBox="0 0 1624 700" role="img" aria-labelledby="title desc" version="1.1">
+  <title id="title">三轴坐标作用于不同的QK通道对</title>
+  <desc id="desc">以单个查询头的六个通道 q0—q5 为例，三对分别使用时间 τ、高度 h、宽度 w，旋转频率依次记为 ω0、ω1、ω2。Q[0:2] 表示查询的第 0、1 两个通道，其余切片依此类推。等量分配和相邻配对仅用于示意。</desc>
+  <rect x="0" y="0" width="1624" height="700" fill="#FFFFFF" />
+  <g transform="translate(-158 -8)">
+    <rect x="200" y="50" width="400" height="100" rx="15" fill="#E2F4EF" stroke="#107F7A" stroke-width="3" />
+    <text x="400" y="100" fill="#107F7A" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="34" font-weight="600" text-anchor="middle" dominant-baseline="central">时间 τ</text>
+    <polyline points="400,155 400,330" fill="none" stroke="#107F7A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="400,330 393.91,317.394 406.09,317.394" fill="#107F7A" stroke="none" stroke-width="1" />
+    <rect x="200" y="210" width="400" height="95" rx="15" fill="#E2F4EF" stroke="#107F7A" stroke-width="3" />
+    <text x="400" y="257.5" fill="#107F7A" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="34" font-weight="600" text-anchor="middle" dominant-baseline="central">[q0, q1]</text>
+    <rect x="200" y="345" width="400" height="120" rx="15" fill="#E2F4EF" stroke="#107F7A" stroke-width="3" />
+    <text x="400" y="385" fill="#107F7A" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="31" font-weight="600" text-anchor="middle" dominant-baseline="central">二维旋转</text>
+    <text x="400" y="425" fill="#17324D" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="central">τ × ω0</text>
+    <polyline points="400,470 400,545" fill="none" stroke="#107F7A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="400,545 393.91,532.394 406.09,532.394" fill="#107F7A" stroke="none" stroke-width="1" />
+    <rect x="200" y="555" width="400" height="110" rx="15" fill="#E2F4EF" stroke="#107F7A" stroke-width="3" />
+    <text x="400" y="610" fill="#107F7A" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="600" text-anchor="middle" dominant-baseline="central">旋转后 Q[0:2]</text>
+    <rect x="770" y="50" width="400" height="100" rx="15" fill="#E8F1FE" stroke="#2865B0" stroke-width="3" />
+    <text x="970" y="100" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="34" font-weight="600" text-anchor="middle" dominant-baseline="central">高度 h</text>
+    <polyline points="970,155 970,330" fill="none" stroke="#2865B0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="970,330 963.91,317.394 976.09,317.394" fill="#2865B0" stroke="none" stroke-width="1" />
+    <rect x="770" y="210" width="400" height="95" rx="15" fill="#E8F1FE" stroke="#2865B0" stroke-width="3" />
+    <text x="970" y="257.5" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="34" font-weight="600" text-anchor="middle" dominant-baseline="central">[q2, q3]</text>
+    <rect x="770" y="345" width="400" height="120" rx="15" fill="#E8F1FE" stroke="#2865B0" stroke-width="3" />
+    <text x="970" y="385" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="31" font-weight="600" text-anchor="middle" dominant-baseline="central">二维旋转</text>
+    <text x="970" y="425" fill="#17324D" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="central">h × ω1</text>
+    <polyline points="970,470 970,545" fill="none" stroke="#2865B0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="970,545 963.91,532.394 976.09,532.394" fill="#2865B0" stroke="none" stroke-width="1" />
+    <rect x="770" y="555" width="400" height="110" rx="15" fill="#E8F1FE" stroke="#2865B0" stroke-width="3" />
+    <text x="970" y="610" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="600" text-anchor="middle" dominant-baseline="central">旋转后 Q[2:4]</text>
+    <rect x="1340" y="50" width="400" height="100" rx="15" fill="#F0EAF8" stroke="#7754A2" stroke-width="3" />
+    <text x="1540" y="100" fill="#7754A2" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="34" font-weight="600" text-anchor="middle" dominant-baseline="central">宽度 w</text>
+    <polyline points="1540,155 1540,330" fill="none" stroke="#7754A2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="1540,330 1533.91,317.394 1546.09,317.394" fill="#7754A2" stroke="none" stroke-width="1" />
+    <rect x="1340" y="210" width="400" height="95" rx="15" fill="#F0EAF8" stroke="#7754A2" stroke-width="3" />
+    <text x="1540" y="257.5" fill="#7754A2" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="34" font-weight="600" text-anchor="middle" dominant-baseline="central">[q4, q5]</text>
+    <rect x="1340" y="345" width="400" height="120" rx="15" fill="#F0EAF8" stroke="#7754A2" stroke-width="3" />
+    <text x="1540" y="385" fill="#7754A2" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="31" font-weight="600" text-anchor="middle" dominant-baseline="central">二维旋转</text>
+    <text x="1540" y="425" fill="#17324D" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="central">w × ω2</text>
+    <polyline points="1540,470 1540,545" fill="none" stroke="#7754A2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="1540,545 1533.91,532.394 1546.09,532.394" fill="#7754A2" stroke="none" stroke-width="1" />
+    <rect x="1340" y="555" width="400" height="110" rx="15" fill="#F0EAF8" stroke="#7754A2" stroke-width="3" />
+    <text x="1540" y="610" fill="#7754A2" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="600" text-anchor="middle" dominant-baseline="central">旋转后 Q[4:6]</text>
+  </g>
+</svg>
