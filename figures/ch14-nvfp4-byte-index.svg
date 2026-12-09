@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="970" viewBox="0 0 1080 970" role="img" aria-labelledby="title desc" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif">
-<title id="title">NVFP4：先找字节，再取半字节与尺度</title><desc id="desc">下标 5 的原值 12 在字节 2 的高四位。位编码 0101 表示 E2M1 数值 3，乘块尺度 4 和全局尺度 1 得 12。</desc>
+<title id="title">NVFP4：先找字节，再取半字节与尺度</title><desc id="desc">字节 2 为 01010100，低四位 0100 存下标 4 的码值 2，高四位 0101 存下标 5 的码值 3。高四位解码后乘块尺度 4 和全局尺度 1 得 12。</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#7890AE"/></marker></defs>
 <rect x="0" y="0" width="1080" height="970" rx="0" fill="#F6F8FC"/>
 <text x="44" y="62" font-size="34" fill="#14304E" font-weight="700" text-anchor="start">NVFP4：先找字节，再取半字节与尺度</text>
@@ -22,7 +22,7 @@
 <text x="469.25" y="349" font-size="21" fill="#52657C" font-weight="400" text-anchor="middle">高 4 位</text>
 <text x="667.5" y="238" font-size="23" fill="#14304E" font-weight="700" text-anchor="middle">字节 2</text>
 <rect x="554.0" y="254" width="113.5" height="62" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
-<text x="610.75" y="294" font-size="26" fill="#0D8076" font-weight="500" text-anchor="middle">q4</text>
+<text x="610.75" y="294" font-size="26" fill="#0D8076" font-weight="500" text-anchor="middle">0100</text>
 <text x="610.75" y="349" font-size="21" fill="#52657C" font-weight="400" text-anchor="middle">低 4 位</text>
 <rect x="667.5" y="254" width="113.5" height="62" rx="0" fill="#FFF1DF" stroke="#CCD8E7" stroke-width="1.5"/>
 <text x="724.25" y="294" font-size="26" fill="#BD661B" font-weight="700" text-anchor="middle">0101</text>
@@ -63,7 +63,7 @@
 <text x="979.25" y="441" font-size="26" fill="#0D8076" font-weight="500" text-anchor="middle">q15</text>
 <text x="979.25" y="496" font-size="21" fill="#52657C" font-weight="400" text-anchor="middle">高 4 位</text>
 <rect x="44" y="554" width="992" height="143" rx="12" fill="#fff" stroke="#CCD8E7" stroke-width="1.5"/>
-<text x="68" y="596" font-size="26" fill="#14304E" font-weight="700" text-anchor="start">j = 5  →  5 整除 2 得字节下标 2  →  奇数取高四位</text>
+<text x="68" y="596" font-size="26" fill="#14304E" font-weight="700" text-anchor="start">j = 5  →  5 整除 2 得字节下标 2（0x54） →  取高四位</text>
 <text x="68" y="644" font-size="24" fill="#0D8076" font-weight="500" text-anchor="start">(payload[2] &gt;&gt; 4) &amp; 0xF → 位编码 0101 → E2M1 数值 3</text>
 <rect x="44" y="729" width="992" height="152" rx="12" fill="#EAF1FE"/>
 <text x="68" y="772" font-size="27" fill="#14304E" font-weight="700" text-anchor="start">还原下标 5 的值：数值 3 × 块尺度 4 × 全局尺度 1 = 12</text>

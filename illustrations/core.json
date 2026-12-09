@@ -2097,9 +2097,9 @@
   },
   {
     "section": "14.2",
-    "heading": "问：Transformer Engine 如何支持 FP8，XLM 三仓这次实际用上了吗？",
+    "heading": "从量化误差查到整步收益",
     "file": "core-hf-fp8_training_loss_curves.svg",
-    "caption": "原书 FP8 实验的损失曲线给出跨步观察视角；要判断本地后端启用与否，还需核对实际分派和归约精度。",
+    "caption": "Nanotron 外部实验。横轴是训练步，纵轴是损失。用 BF16 曲线作基线，比较两种 FP8 配方在训练过程中的偏离。",
     "source": "https://huggingface.co/spaces/nanotron/ultrascale-playbook/blob/c93890dd4b22356ee18ed9b863e6f2d0909729bc/assets/images/fp8_training_loss_curves.svg",
     "author": "Nouamane Tazi 等，《The Ultra-Scale Playbook》",
     "license": "Apache-2.0",
