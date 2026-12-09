@@ -22,12 +22,13 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "method": "source",
-    "anchor_text": "两篇文档共占 7 个非填充位置，",
     "anchor_id": "fig-0-1-6",
     "alt": "英文字符序列与向后取一位的目标序列，用于说明标签移位。",
     "anchor_aliases": [
       "fig-17-1-1"
-    ]
+    ],
+    "placement": "markdown",
+    "directory": "figures"
   },
   {
     "section": "1.1",
