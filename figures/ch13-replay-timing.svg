@@ -154,10 +154,10 @@
    <text style="font-size: 20px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #304d63" x="43.2" y="80.1" transform="rotate(-0 43.2 80.1)">第 6–10 步 × 8 rank，共 40 组；同 mask，均值，不含 mask 计划构建。</text>
   </g>
   <g id="text_19">
-   <text style="font-size: 20px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #b87418" x="43.2" y="592.74" transform="rotate(-0 43.2 592.74)">“旧 FA4”是历史 SM90 内核，不是 Blackwell FA4；未通过严格多步精度验收。</text>
+   <text style="font-size: 20px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #b87418" x="43.2" y="592.74" transform="rotate(-0 43.2 592.74)">“旧 FA4”指历史 SM90 内核。原章记载多步精度检查未通过。</text>
   </g>
   <g id="text_20">
-   <text style="font-size: 20px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #304d63" x="43.2" y="621.576" transform="rotate(-0 43.2 621.576)">数据：labs/magi-fa4-replay.csv。本图复核已有记录，未重新运行 GPU 实验。</text>
+   <text style="font-size: 20px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #304d63" x="43.2" y="621.576" transform="rotate(-0 43.2 621.576)">公开 CSV 记录内核计时与调用次数。整步计时与误差明细需另查。</text>
   </g>
  </g>
  <defs>
