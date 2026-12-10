@@ -41,6 +41,9 @@ main{min-width:0}
 .reader pre code{background:transparent;color:inherit}
 .reader .table-wrap,.reader .flow,.topic-questions,dialog{font-family:var(--sans)}
 .reader .table-wrap{margin:1.3rem 0}
+.reader #topic-19-2 > h3[id$="-logprob"] ~ .table-wrap table{min-width:0}
+.reader .topic[id^="topic-19-"] mtable[columnalign="right center left"] > mtr > mtd:first-child{text-align:right}
+.reader .topic[id^="topic-19-"] mtable[columnalign="right center left"] > mtr > mtd:last-child{text-align:left}
 .reader table{background:transparent;font-size:.93rem}
 .reader th{background:#eeece4;color:var(--ink)}
 .reader td,.reader th{border-color:var(--line)}

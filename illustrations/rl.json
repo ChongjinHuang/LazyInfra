@@ -275,20 +275,6 @@
     "alt": "这幅结果奖励模型示例把回答的正确性标签广播到多个 token，用二元交叉熵（BCE）训练各位置的预测；也有只在末位置评分的实现。DPO 使用另一种目标：直接比较同题胜负回答在当前策略与参考策略下的序列分数。"
   },
   {
-    "section": "19.1",
-    "heading": "DPO：从偏好概率得到训练目标",
-    "file": "review3-rl-dpo-signed-gaps.svg",
-    "caption": "沿用正文同一对回答的四个序列分数。当前 W=ln(.12) 高于 L=−3，差为 +.87974；参考 W=ln(.04) 低于 L=−2.7，差为 −.51888。DPO 使用有符号差，β=.2 时边际 .27972、损失 .56303。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创 · 确定性 SVG",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "每把尺表示同一策略的 W 与 L 序列分数差，这个差保留正负号",
-    "anchor_id": "fig-7-3-4",
-    "alt": "DPO 当前与参考策略的有符号分数差：参考胜出回答在标尺上低于落败回答，不能把参考差改成绝对距离。"
-  },
-  {
     "section": "19.3",
     "heading": "GRPO 怎样比较同题回答",
     "file": "deepseek-r1-grpo-pipeline.png",
@@ -301,20 +287,6 @@
     "method": "source",
     "anchor_text": "先看论文图的下半部分",
     "anchor_id": "fig-7-3-8"
-  },
-  {
-    "section": "19.3",
-    "heading": "GRPO 怎样比较同题回答",
-    "file": "deepseek-r1-grpo-equation.png",
-    "caption": "论文里的 mean 和 std 分别是同题这组奖励的均值和标准差。本章在分母加了 ε，方便计算下面全组同分的情况。",
-    "alt": "论文式 (3)。第 i 个回答的优势等于它的奖励减去组内平均奖励，再除以组内奖励的标准差。",
-    "source": "https://www.nature.com/articles/s41586-025-09422-z.pdf#page=7",
-    "author": "Guo 等，DeepSeek-R1（Nature 2025，式 (3)，裁自原文）",
-    "license": "CC BY 4.0",
-    "license_url": "https://creativecommons.org/licenses/by/4.0/",
-    "method": "source",
-    "anchor_text": "可以对照论文式 (3) 的写法",
-    "anchor_id": "fig-7-3-9"
   },
   {
     "section": "19.3",
@@ -356,7 +328,7 @@
     "license": "MIT",
     "license_url": "https://github.com/natolambert/rlhf-book/blob/b0926fd5f57c64295a086ebabcd8a04e4c71cce7/LICENSE-CODE",
     "method": "source",
-    "anchor_text": "PPO 用本次在线采样动作以及奖励和价值预测",
+    "anchor_text": "PPO 根据奖励和价值预测估计",
     "anchor_id": "fig-7-3-1"
   },
   {
