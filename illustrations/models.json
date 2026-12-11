@@ -1332,6 +1332,9 @@
     "section": "2.1",
     "heading": "一条序列如何生成一次损失",
     "file": "d2l-multi-head-attention.webp",
+    "file_aliases": [
+      "model-d2l-multi-head-attention.webp"
+    ],
     "caption": "FC（Fully Connected，全连接层）对应线性投影，Concat 表示拼接。各 Attention 分支分别计算 Q/K/V，拼接各头输出后再投影。这是 D2L 的常规多头注意力示意图；Llama 的 GQA 在同组查询头间共享 K/V。",
     "alt": "沿任一 Attention 分支跟踪 Q/K/V 的独立投影，各头计算后拼接输出，再乘输出投影。此图是 D2L 0.17.6 的常规多头注意力图；本节 Llama 的 GQA 另在多个查询头之间共享 K/V 投影结果。",
     "source": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/img/multi-head-attention.svg",
