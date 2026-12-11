@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="490" viewBox="0 0 1100 490" role="img" aria-labelledby="title desc">
+  <title id="title">打包训练中的一步与两步预测</title>
+  <desc id="desc">两篇文档分别为 a b c d 和 e f。主头预测 a 到 b、b 到 c、c 到 d、e 到 f。第一深度 MTP 从 a 读入真实 b 后预测 c，从 b 读入真实 c 后预测 d。c 和 e 有下一输入却没有同文档两步标签，d 和 f 没有下一输入。</desc>
+  <defs>
+    <marker id="green-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#366760"/></marker>
+    <marker id="amber-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#97571a"/></marker>
+    <g id="token"><rect x="-24" y="-21" width="48" height="42" rx="9" fill="#fff" stroke="#93b7ad" stroke-width="1.5"/></g>
+    <g id="sequence" font-family="Menlo, Consolas, monospace" font-size="24" text-anchor="middle" fill="#163e3b">
+      <g transform="translate(310)"><use href="#token"/><text y="8">a</text></g>
+      <g transform="translate(435)"><use href="#token"/><text y="8">b</text></g>
+      <g transform="translate(560)"><use href="#token"/><text y="8">c</text></g>
+      <g transform="translate(685)"><use href="#token"/><text y="8">d</text></g>
+      <g transform="translate(835)"><use href="#token"/><text y="8">e</text></g>
+      <g transform="translate(960)"><use href="#token"/><text y="8">f</text></g>
+    </g>
+  </defs>
+  <rect width="1100" height="490" rx="18" fill="#f4f8f7"/>
+  <g font-family="PingFang SC, Noto Sans CJK SC, Helvetica Neue, sans-serif" fill="#163e3b">
+    <text x="36" y="48" font-size="29" font-weight="700">打包训练中的一步与两步预测</text>
+    <text x="36" y="81" font-size="18" fill="#456760">箭头从基础位置指向监督标签，只连接同一篇文档内的 token。</text>
+    <g font-size="18" font-weight="600" text-anchor="middle">
+      <text x="496" y="125">文档一</text><text x="900" y="125">文档二</text>
+    </g>
+    <rect x="28" y="142" width="1044" height="105" rx="13" fill="#e3f1ed" stroke="#bbd3cb"/>
+    <rect x="28" y="260" width="1044" height="183" rx="13" fill="#fff4e3" stroke="#e3cba8"/>
+    <path d="M758 140V444" fill="none" stroke="#9a8f7f" stroke-width="2" stroke-dasharray="5 6"/>
+    <text x="52" y="187" font-size="23" font-weight="650">主预测头</text>
+    <text x="52" y="216" font-size="17">向后 1 步 · 4 个标签</text>
+    <g fill="none" stroke="#366760" stroke-width="2.5" marker-end="url(#green-arrow)">
+      <path d="M338 195H404"/><path d="M463 195H529"/><path d="M588 195H654"/><path d="M863 195H929"/>
+    </g>
+    <use href="#sequence" y="195"/>
+    <text x="52" y="344" font-size="23" font-weight="650">第一深度 MTP</text>
+    <text x="52" y="374" font-size="17">向后 2 步 · 2 个标签</text>
+    <g fill="none" stroke="#97571a" stroke-width="2.5" marker-end="url(#amber-arrow)">
+      <path d="M310 325V307Q310 301 317 301H553Q560 301 560 308V324"/>
+      <path d="M435 377V395Q435 402 442 402H678Q685 402 685 395V378"/>
+    </g>
+    <g text-anchor="middle" font-size="17" fill="#834819">
+      <text x="435" y="292">读入真实 b，预测 c</text><text x="560" y="427">读入真实 c，预测 d</text>
+    </g>
+    <use href="#sequence" y="351"/>
+    <text x="898" y="398" text-anchor="middle" font-size="17" fill="#795329">无两步标签</text>
+    <text x="758" y="472" text-anchor="middle" font-size="17" fill="#736a60">文档边界</text>
+  </g>
+</svg>

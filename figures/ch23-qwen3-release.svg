@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 338" role="img" aria-labelledby="title description">
+  <title id="title">Qwen3-0.6B 模型发布目录</title>
+  <desc id="description">配置是 config.json，权重是单份 model.safetensors，分词文件包括 tokenizer.json、vocab.json 和 merges.txt，对话模板在 tokenizer_config.json，generation_config.json 提供生成默认值。</desc>
+  <rect x="1" y="1" width="598" height="336" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M17 2h566a15 15 0 0 1 15 15v57H2V17A15 15 0 0 1 17 2Z" fill="#eff6ff"/>
+  <text x="30" y="34" fill="#172554" font-family="ui-monospace, monospace" font-size="23" font-weight="700">Qwen/Qwen3-0.6B</text>
+  <text x="30" y="59" fill="#475569" font-family="ui-monospace, monospace" font-size="17">revision c1899de</text>
+  <path d="M37 91v215m0-198h20m-20 33h20m-20 33h20m-20 33h20m-20 33h20m-20 33h20m-20 33h20" fill="none" stroke="#64748b" stroke-width="2"/>
+  <g fill="#0f172a" font-family="ui-monospace, monospace" font-size="21">
+    <text x="68" y="115">config.json</text>
+    <text x="68" y="148">model.safetensors</text>
+    <text x="68" y="181">tokenizer.json</text>
+    <text x="68" y="214">vocab.json</text>
+    <text x="68" y="247">merges.txt</text>
+    <text x="68" y="280">tokenizer_config.json</text>
+    <text x="68" y="313">generation_config.json</text>
+  </g>
+  <g fill="#1e3a8a" font-family="system-ui, sans-serif" font-size="20">
+    <text x="365" y="115">建模配置</text>
+    <text x="365" y="148">单文件模型权重</text>
+    <text x="365" y="181">分词器序列化</text>
+    <text x="365" y="214">词表</text>
+    <text x="365" y="247">BPE 合并表</text>
+    <text x="365" y="280">分词配置、对话模板</text>
+    <text x="365" y="313">生成默认值</text>
+  </g>
+</svg>

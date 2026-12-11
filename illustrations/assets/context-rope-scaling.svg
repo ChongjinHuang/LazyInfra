@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 363" role="img" aria-labelledby="title desc">
+  <title id="title">线性 RoPE 缩放改变同一对 Q 和 K 的夹角</title>
+  <desc id="desc">查询和键从单位向量出发，键比查询早两个位置。原频率下 K 相对 Q 顺时针旋转二弧度，在 Q 方向的投影约为负 0.416。频率除以四以后顺时针旋转 0.5 弧度，投影约为正 0.878。</desc>
+  <style>
+    text { font: 17px system-ui, sans-serif; fill: #173c35 }
+    .title { font-size: 23px; font-weight: 700 }
+    .head { font-size: 18px; font-weight: 700; text-anchor: middle }
+    .note { text-anchor: middle }
+    .axis { stroke: #baccc4; stroke-width: 1.5 }
+    .q { fill: none; stroke: #1d725b; stroke-width: 3; marker-end: url(#q-tip) }
+    .k { fill: none; stroke: #ad6419; stroke-width: 3; marker-end: url(#k-tip) }
+    .project { fill: none; stroke: #ad6419; stroke-width: 2; stroke-dasharray: 5 4 }
+    .arc { fill: none; stroke: #526b63; stroke-width: 1.7 }
+    .key-label { font-weight: 700; fill: #884d14 }
+    .query-label { font-weight: 700; fill: #1d725b }
+  </style>
+  <defs>
+    <marker id="q-tip" viewBox="0 0 10 10" markerWidth="4" markerHeight="4" refX="9" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#1d725b"/>
+    </marker>
+    <marker id="k-tip" viewBox="0 0 10 10" markerWidth="4" markerHeight="4" refX="9" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#ad6419"/>
+    </marker>
+    <rect id="panel" width="350" height="257" rx="12" fill="#fff" stroke="#d6e4df"/>
+    <g id="plane">
+      <circle r="83" fill="#f5f9f7" stroke="#d9e5df"/>
+      <path class="axis" d="M-108 0H108M0-87V87"/>
+      <path class="q" d="M0 0H83"/>
+      <text class="query-label" x="90" y="-10">Q</text>
+    </g>
+  </defs>
+  <rect width="760" height="363" rx="16" fill="#f5f9f7"/>
+  <text class="title" x="22" y="37">相隔 2 个位置，缩放前后的 Q · K</text>
+  <g transform="translate(22 59)">
+    <use href="#panel"/>
+    <text class="head" x="175" y="28">原始频率 · ω = 1</text>
+    <g transform="translate(175 130)">
+      <use href="#plane"/>
+      <path class="project" d="M-34.54 75.47V0H0"/>
+      <path class="k" d="M0 0L-34.54 75.47"/>
+      <path class="arc" d="M37 0A37 37 0 0 1-15.40 33.64"/>
+      <text x="17" y="51">2 rad</text>
+      <text class="key-label" x="-58" y="79">K</text>
+    </g>
+    <text class="note" x="175" y="237">Q · K = cos(2) ≈ −0.416</text>
+  </g>
+  <g transform="translate(388 59)">
+    <use href="#panel"/>
+    <text class="head" x="175" y="28">线性缩放 4 倍 · ω′ = 0.25</text>
+    <g transform="translate(175 130)">
+      <use href="#plane"/>
+      <path class="project" d="M72.84 39.79V0"/>
+      <path class="k" d="M0 0L72.84 39.79"/>
+      <path class="arc" d="M43 0A43 43 0 0 1 37.74 20.62"/>
+      <text x="16" y="51">0.5 rad</text>
+      <text class="key-label" x="81" y="49">K</text>
+    </g>
+    <text class="note" x="175" y="237">Q · K = cos(0.5) ≈ 0.878</text>
+  </g>
+  <text class="note" x="380" y="344">以 Q 方向为横轴，橙色虚线落到横轴的位置就是 K 在 Q 上的投影。</text>
+</svg>

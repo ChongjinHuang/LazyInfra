@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+<title id="title">预训练与持续预训练的共同流程</title><desc id="desc">PT 随机初始化参数，CPT 加载已有权重；两种起点汇入同一套语料、训练与评估流程。</desc>
+<rect width="960" height="360" fill="#FFFFFF"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L8 5L1 9" fill="none" stroke="context-stroke" stroke-width="1.4"/></marker>
+<symbol id="docs" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H32L39 15V40H13Z"/><path d="M32 8V15H39M8 14V44H30M19 22H32M19 28H32M19 34H27"/></g></symbol>
+<symbol id="file" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H29L38 13V44H10Z"/><path d="M29 4V13H38M17 21H30M17 28H30M17 35H25"/></g></symbol>
+<symbol id="grid" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="13" height="13" rx="3"/><rect x="27" y="7" width="13" height="13" rx="3"/><rect x="7" y="27" width="13" height="13" rx="3"/><rect x="27" y="27" width="13" height="13" rx="3"/></g></symbol>
+<symbol id="chip" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="10" width="28" height="28" rx="5"/><rect x="18" y="18" width="12" height="12" rx="2"/><path d="M17 4V10M24 4V10M31 4V10M17 38V44M24 38V44M31 38V44M4 17H10M4 24H10M4 31H10M38 17H44M38 24H44M38 31H44"/></g></symbol>
+<symbol id="chart" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6V41H43M15 32V25M24 32V19M33 32V12M12 17L23 10L29 14L40 5"/></g></symbol>
+<symbol id="disk" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="36" height="34" rx="5"/><path d="M6 29H42"/><circle cx="24" cy="18" r="6"/><path d="M24 18L30 12M13 35H16M21 35H24"/></g></symbol>
+<symbol id="buffer" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="13" width="38" height="24" rx="4"/><path d="M11 19H17V30H11ZM23 19H29V30H23ZM35 19H37M35 25H37M11 8V13M19 8V13M29 8V13M37 8V13M11 37V42M19 37V42M29 37V42M37 37V42"/></g></symbol>
+<symbol id="check" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 24L19 34L39 13"/></g></symbol>
+<symbol id="clock" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M24 13V24L32 29"/></g></symbol>
+<symbol id="folder" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13V9H19L24 15H43V39H5ZM5 15H43"/></g></symbol>
+<symbol id="lock" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="21" width="30" height="22" rx="4"/><path d="M15 21V13A9 9 0 0 1 33 13V21M24 29V35"/></g></symbol>
+<symbol id="unlock" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="21" width="30" height="22" rx="4"/><path d="M15 21V13A9 9 0 0 1 32 9M24 29V35"/></g></symbol>
+<symbol id="book" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 12C17 7 9 7 4 10V37C10 34 18 35 24 40C30 35 38 34 44 37V10C39 7 31 7 24 12V40M10 16L18 17M10 23L18 24M30 17L38 16M30 24L38 23"/></g></symbol>
+<symbol id="plus" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="29" height="31" rx="4"/><path d="M12 16H24M12 23H21M12 30H19M36 25V41M28 33H44"/></g></symbol>
+<symbol id="expand" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9H32M5 16H24M5 23H35M5 30H27M5 37H32M39 9V39M35 13L39 9L43 13M35 35L39 39L43 35"/></g></symbol>
+<symbol id="shuffle" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12H13C23 12 25 36 35 36H43M37 30L43 36L37 42M5 36H13C17 36 19 32 22 25M27 16C30 12 32 12 36 12H43M37 6L43 12L37 18"/></g></symbol>
+<symbol id="restore" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18A17 17 0 1 1 7 30M8 7V18H19M24 14V24L31 29"/></g></symbol>
+<symbol id="filter" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7H43L29 25V39L19 43V25Z"/></g></symbol>
+<symbol id="sliders" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12H17M27 12H43M5 25H29M39 25H43M5 38H10M20 38H43"/><circle cx="22" cy="12" r="5"/><circle cx="34" cy="25" r="5"/><circle cx="15" cy="38" r="5"/></g></symbol>
+<symbol id="copy" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="16" width="24" height="27" rx="3"/><path d="M31 10V5H7V32H11"/></g></symbol>
+<symbol id="database" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10V36C7 44 41 44 41 36V10M7 23C7 31 41 31 41 23"/></g></symbol>
+</defs>
+<text x="510" y="34" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" font-weight="600" fill="#3C78A4" text-anchor="middle">PT</text>
+<text x="510" y="61" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" font-weight="400" fill="#657787" text-anchor="middle">随机初始化</text>
+<text x="690" y="34" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" font-weight="600" fill="#168A80" text-anchor="middle">CPT</text>
+<text x="690" y="61" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" font-weight="400" fill="#657787" text-anchor="middle">已有权重</text>
+<path d="M510 76V95H690V76" fill="none" stroke="#DEE5EA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M600 95L600 139" fill="none" stroke="#657787" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="120" cy="192" r="43" fill="#F0F5F9" stroke="none" stroke-width="1.3"/>
+<use href="#docs" x="88" y="160" width="64" height="64" color="#3C78A4"/>
+<text x="120" y="278" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="25" font-weight="600" fill="#3C78A4" text-anchor="middle">语料配方</text>
+<text x="120" y="310" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" font-weight="400" fill="#657787" text-anchor="middle">来源 · 比例 · 预算</text>
+<circle cx="360" cy="192" r="43" fill="#F0F5F9" stroke="none" stroke-width="1.3"/>
+<use href="#grid" x="328" y="160" width="64" height="64" color="#3C78A4"/>
+<text x="360" y="278" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="25" font-weight="600" fill="#3C78A4" text-anchor="middle">分词与打包</text>
+<text x="360" y="310" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" font-weight="400" fill="#657787" text-anchor="middle">文本 → 训练批次</text>
+<circle cx="600" cy="192" r="43" fill="#EEF7F5" stroke="none" stroke-width="1.3"/>
+<use href="#chip" x="568" y="160" width="64" height="64" color="#168A80"/>
+<text x="600" y="278" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="25" font-weight="600" fill="#168A80" text-anchor="middle">参数更新</text>
+<text x="600" y="310" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" font-weight="400" fill="#657787" text-anchor="middle">按进度保存检查点</text>
+<circle cx="840" cy="192" r="43" fill="#F5F2F9" stroke="none" stroke-width="1.3"/>
+<use href="#chart" x="808" y="160" width="64" height="64" color="#8066A4"/>
+<text x="840" y="278" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="25" font-weight="600" fill="#8066A4" text-anchor="middle">验证与评估</text>
+<text x="840" y="310" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" font-weight="400" fill="#657787" text-anchor="middle">领域 · 通用表现</text>
+<path d="M175 192L305 192" fill="none" stroke="#657787" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M415 192L545 192" fill="none" stroke="#657787" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M655 192L785 192" fill="none" stroke="#657787" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+</svg>

@@ -1,1 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="496" viewBox="0 0 1200 496" role="img"><title>Decoder 的位置计算：Q、K 各自旋转</title><rect width="1200" height="496" rx="20" fill="#f5faf8"/><text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:32px;font-weight:700"><tspan x="40" y="55">Decoder 的位置计算：Q、K 各自旋转</tspan></text><text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:400"><tspan x="40" y="102">Q、K 分别按自己的逻辑位置旋转；它们不是一对旋转坐标。</tspan></text><rect x="40" y="144" width="395.29411764705884" height="60" fill="#d6eae2" stroke="#a9c4ba"/><text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:600"><tspan x="56" y="182">对象</tspan></text><rect x="435.29411764705884" y="144" width="263.5294117647059" height="60" fill="#d6eae2" stroke="#a9c4ba"/><text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:600"><tspan x="451.29411764705884" y="182">旋转前</tspan></text><rect x="698.8235294117648" y="144" width="197.64705882352942" height="60" fill="#d6eae2" stroke="#a9c4ba"/><text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:600"><tspan x="714.8235294117648" y="182">本次角度</tspan></text><rect x="896.4705882352941" y="144" width="263.5294117647059" height="60" fill="#d6eae2" stroke="#a9c4ba"/><text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:600"><tspan x="912.4705882352941" y="182">旋转后</tspan></text><rect x="40" y="204" width="395.29411764705884" height="60" fill="#ffffff" stroke="#a9c4ba"/><text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:600"><tspan x="56" y="242">Q 的某一通道对</tspan></text><rect x="435.29411764705884" y="204" width="263.5294117647059" height="60" fill="#ffffff" stroke="#a9c4ba"/><text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:400"><tspan x="451.29411764705884" y="242">(2, 1)</tspan></text><rect x="698.8235294117648" y="204" width="197.64705882352942" height="60" fill="#ffffff" stroke="#a9c4ba"/><text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:400"><tspan x="714.8235294117648" y="242">π/2</tspan></text><rect x="896.4705882352941" y="204" width="263.5294117647059" height="60" fill="#ffffff" stroke="#a9c4ba"/><text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:400"><tspan x="912.4705882352941" y="242">(−1, 2)</tspan></text><rect x="40" y="264" width="395.29411764705884" height="60" fill="#edf5f1" stroke="#a9c4ba"/><text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:600"><tspan x="56" y="302">K 的同频率通道对</tspan></text><rect x="435.29411764705884" y="264" width="263.5294117647059" height="60" fill="#edf5f1" stroke="#a9c4ba"/><text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:400"><tspan x="451.29411764705884" y="302">(1, 0)</tspan></text><rect x="698.8235294117648" y="264" width="197.64705882352942" height="60" fill="#edf5f1" stroke="#a9c4ba"/><text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:400"><tspan x="714.8235294117648" y="302">0</tspan></text><rect x="896.4705882352941" y="264" width="263.5294117647059" height="60" fill="#edf5f1" stroke="#a9c4ba"/><text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:400"><tspan x="912.4705882352941" y="302">(1, 0)</tspan></text><rect x="40" y="324" width="395.29411764705884" height="60" fill="#ffffff" stroke="#a9c4ba"/><text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:600"><tspan x="56" y="362">V</tspan></text><rect x="435.29411764705884" y="324" width="263.5294117647059" height="60" fill="#ffffff" stroke="#a9c4ba"/><text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:400"><tspan x="451.29411764705884" y="362">(3, 4)</tspan></text><rect x="698.8235294117648" y="324" width="197.64705882352942" height="60" fill="#ffffff" stroke="#a9c4ba"/><text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:400"><tspan x="714.8235294117648" y="362">不旋转</tspan></text><rect x="896.4705882352941" y="324" width="263.5294117647059" height="60" fill="#ffffff" stroke="#a9c4ba"/><text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:400"><tspan x="912.4705882352941" y="362">(3, 4)</tspan></text><text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:22px;font-weight:400"><tspan x="40" y="431">旋转后 Q·K = −1；打分得到权重，再用权重汇总 V。</tspan><tspan x="40" y="462">实际每个头有多对通道；各对频率和位置表由模型定义。</tspan></text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="280" viewBox="0 0 1160 280" role="img">
+  <title>Decoder 的位置计算：Q、K 各自旋转</title>
+  <rect x="0" y="0" width="1160" height="280" fill="#FFFFFF" />
+  <g transform="translate(-20 -124)">
+    <rect x="40" y="144" width="395.29411764705884" height="60" fill="#d6eae2" stroke="#a9c4ba" />
+    <text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:600">
+      <tspan x="56" y="182">对象</tspan>
+    </text>
+    <rect x="435.29411764705884" y="144" width="263.5294117647059" height="60" fill="#d6eae2" stroke="#a9c4ba" />
+    <text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:600">
+      <tspan x="451.29411764705884" y="182">旋转前</tspan>
+    </text>
+    <rect x="698.8235294117648" y="144" width="197.64705882352942" height="60" fill="#d6eae2" stroke="#a9c4ba" />
+    <text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:600">
+      <tspan x="714.8235294117648" y="182">本次角度</tspan>
+    </text>
+    <rect x="896.4705882352941" y="144" width="263.5294117647059" height="60" fill="#d6eae2" stroke="#a9c4ba" />
+    <text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:600">
+      <tspan x="912.4705882352941" y="182">旋转后</tspan>
+    </text>
+    <rect x="40" y="204" width="395.29411764705884" height="60" fill="#ffffff" stroke="#a9c4ba" />
+    <text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:600">
+      <tspan x="56" y="242">Q 的某一通道对</tspan>
+    </text>
+    <rect x="435.29411764705884" y="204" width="263.5294117647059" height="60" fill="#ffffff" stroke="#a9c4ba" />
+    <text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:400">
+      <tspan x="451.29411764705884" y="242">(2, 1)</tspan>
+    </text>
+    <rect x="698.8235294117648" y="204" width="197.64705882352942" height="60" fill="#ffffff" stroke="#a9c4ba" />
+    <text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:400">
+      <tspan x="714.8235294117648" y="242">π/2</tspan>
+    </text>
+    <rect x="896.4705882352941" y="204" width="263.5294117647059" height="60" fill="#ffffff" stroke="#a9c4ba" />
+    <text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:400">
+      <tspan x="912.4705882352941" y="242">(−1, 2)</tspan>
+    </text>
+    <rect x="40" y="264" width="395.29411764705884" height="60" fill="#edf5f1" stroke="#a9c4ba" />
+    <text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:600">
+      <tspan x="56" y="302">K 的同频率通道对</tspan>
+    </text>
+    <rect x="435.29411764705884" y="264" width="263.5294117647059" height="60" fill="#edf5f1" stroke="#a9c4ba" />
+    <text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:400">
+      <tspan x="451.29411764705884" y="302">(1, 0)</tspan>
+    </text>
+    <rect x="698.8235294117648" y="264" width="197.64705882352942" height="60" fill="#edf5f1" stroke="#a9c4ba" />
+    <text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:400">
+      <tspan x="714.8235294117648" y="302">0</tspan>
+    </text>
+    <rect x="896.4705882352941" y="264" width="263.5294117647059" height="60" fill="#edf5f1" stroke="#a9c4ba" />
+    <text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:400">
+      <tspan x="912.4705882352941" y="302">(1, 0)</tspan>
+    </text>
+    <rect x="40" y="324" width="395.29411764705884" height="60" fill="#ffffff" stroke="#a9c4ba" />
+    <text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:600">
+      <tspan x="56" y="362">V</tspan>
+    </text>
+    <rect x="435.29411764705884" y="324" width="263.5294117647059" height="60" fill="#ffffff" stroke="#a9c4ba" />
+    <text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:400">
+      <tspan x="451.29411764705884" y="362">(3, 4)</tspan>
+    </text>
+    <rect x="698.8235294117648" y="324" width="197.64705882352942" height="60" fill="#ffffff" stroke="#a9c4ba" />
+    <text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:400">
+      <tspan x="714.8235294117648" y="362">不旋转</tspan>
+    </text>
+    <rect x="896.4705882352941" y="324" width="263.5294117647059" height="60" fill="#ffffff" stroke="#a9c4ba" />
+    <text style="font-family:'PingFang SC','Noto Sans CJK SC',Arial,sans-serif;fill:#173f39;font-size:23px;font-weight:400">
+      <tspan x="912.4705882352941" y="362">(3, 4)</tspan>
+    </text>
+  </g>
+</svg>

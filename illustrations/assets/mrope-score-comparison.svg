@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="550" viewBox="0 0 1320 550" role="img" aria-labelledby="title desc">
+<title id="title">宽度坐标旋转前后的向量与注意力分数</title>
+<desc id="desc">三幅图只比较同一六维头的宽度通道对，其余四个通道设为零。蓝色箭头为 V3 的查询，绿色箭头为候选键；同向时两箭头重合。横轴、纵轴分别为这对通道的第一、第二个分量。旋转保持长度，却可改变夹角与点积；实际频率按模型配置确定。</desc>
+<defs>
+<marker id="q" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L11,5.5 L0,11 Z" fill="#2865B0"/></marker>
+<marker id="k" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L11,5.5 L0,11 Z" fill="#107F7A"/></marker>
+</defs>
+<rect width="1320" height="550" fill="#FFFFFF"/>
+<g font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif">
+<text x="220" y="30" text-anchor="middle" dominant-baseline="middle" font-size="27" font-weight="600" fill="#17324D">旋转前：内容相同</text>
+<text x="220" y="82" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#17324D">V3 查询、V2 / V1 的键</text>
+<text x="220" y="115" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#17324D">宽度通道对均为 (1,0)</text>
+<line x1="95" y1="280" x2="345" y2="280" stroke="#B8C5CE" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="220" y1="325" x2="220" y2="155" stroke="#B8C5CE" stroke-width="1.4" stroke-linecap="round"/>
+<text x="330" y="307" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="400" fill="#17324D">第一分量</text>
+<text x="278" y="157" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="400" fill="#17324D">第二分量</text>
+<text x="207" y="301" text-anchor="middle" dominant-baseline="middle" font-size="18" font-weight="400" fill="#17324D">0</text>
+<text x="660" y="30" text-anchor="middle" dominant-baseline="middle" font-size="27" font-weight="600" fill="#17324D">旋转后：比较左邻 V2</text>
+<text x="660" y="82" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#17324D">V3 宽度 3：转 3π/4</text>
+<text x="660" y="115" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#17324D">V2 宽度 2：转 π/2</text>
+<line x1="535" y1="280" x2="785" y2="280" stroke="#B8C5CE" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="660" y1="325" x2="660" y2="155" stroke="#B8C5CE" stroke-width="1.4" stroke-linecap="round"/>
+<text x="770" y="307" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="400" fill="#17324D">第一分量</text>
+<text x="718" y="157" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="400" fill="#17324D">第二分量</text>
+<text x="647" y="301" text-anchor="middle" dominant-baseline="middle" font-size="18" font-weight="400" fill="#17324D">0</text>
+<text x="1100" y="30" text-anchor="middle" dominant-baseline="middle" font-size="27" font-weight="600" fill="#17324D">旋转后：比较上邻 V1</text>
+<text x="1100" y="82" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#17324D">V3 宽度 3：转 3π/4</text>
+<text x="1100" y="115" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#17324D">V1 宽度 3：转 3π/4</text>
+<line x1="975" y1="280" x2="1225" y2="280" stroke="#B8C5CE" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1100" y1="325" x2="1100" y2="155" stroke="#B8C5CE" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1210" y="307" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="400" fill="#17324D">第一分量</text>
+<text x="1158" y="157" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="400" fill="#17324D">第二分量</text>
+<text x="1087" y="301" text-anchor="middle" dominant-baseline="middle" font-size="18" font-weight="400" fill="#17324D">0</text>
+<line x1="220" y1="280" x2="325.0" y2="280.0" stroke="#107F7A" stroke-width="7" stroke-linecap="round" marker-end="url(#k)"/>
+<line x1="220" y1="280" x2="325.0" y2="280.0" stroke="#2865B0" stroke-width="3" stroke-linecap="round" marker-end="url(#q)"/>
+<line x1="660" y1="280" x2="660.0" y2="175.0" stroke="#107F7A" stroke-width="4" stroke-linecap="round" marker-end="url(#k)"/>
+<line x1="660" y1="280" x2="585.7537879754125" y2="205.7537879754125" stroke="#2865B0" stroke-width="4" stroke-linecap="round" marker-end="url(#q)"/>
+<path d="M660,236 A44,44 0 0,0 628.887,248.887" fill="none" stroke="#B96420" stroke-width="2"/>
+<line x1="1100" y1="280" x2="1025.7537879754125" y2="205.7537879754125" stroke="#107F7A" stroke-width="7" stroke-linecap="round" marker-end="url(#k)"/>
+<line x1="1100" y1="280" x2="1025.7537879754125" y2="205.7537879754125" stroke="#2865B0" stroke-width="3" stroke-linecap="round" marker-end="url(#q)"/>
+<text x="220" y="348" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#B96420">夹角 0</text>
+<text x="660" y="348" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#B96420">夹角 π/4</text>
+<text x="1100" y="348" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#B96420">夹角 0</text>
+<text x="220" y="395" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="400" fill="#17324D">查询、键：(1,0)</text>
+<text x="660" y="395" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="400" fill="#17324D">查询：(-√2/2, √2/2)</text>
+<text x="660" y="425" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="400" fill="#17324D">左邻键：(0,1)</text>
+<text x="1100" y="395" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="400" fill="#17324D">查询、上邻键均为</text>
+<text x="1100" y="425" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="400" fill="#17324D">(-√2/2, √2/2)</text>
+<text x="220" y="476" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="600" fill="#17324D">点积 = 1</text>
+<text x="220" y="517" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="400" fill="#17324D">分数 = 1/√6 ≈ 0.4082</text>
+<text x="660" y="476" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="600" fill="#17324D">点积 = √2/2 ≈ 0.7071</text>
+<text x="660" y="517" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="400" fill="#17324D">分数 = (√2/2)/√6 ≈ 0.2887</text>
+<text x="1100" y="476" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="600" fill="#17324D">点积 = 1</text>
+<text x="1100" y="517" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="400" fill="#17324D">分数 = 1/√6 ≈ 0.4082</text>
+</g>
+</svg>

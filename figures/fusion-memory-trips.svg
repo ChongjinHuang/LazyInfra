@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="365" viewBox="0 0 1000 365" role="img" aria-labelledby="title desc">
+  <title id="title">一次乘加，需要读写几份数组？</title>
+  <desc id="desc">计算 y = 2 · x + r。每格代表读或写一份 2 MB 的数组，按执行顺序从左往右读。融合后，乘积留在计算单元内。少写一次、少读一次，逻辑读写量从 10 MB 降到 6 MB。</desc>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="1000" height="365" rx="0" fill="#fbfaf5" stroke="none"/>
+    <rect x="32" y="30" width="6" height="34" rx="2" fill="#9b5217" stroke="none"/>
+    <text x="53" y="57" font-size="32" fill="#173540" text-anchor="start" font-weight="700">一次乘加，需要读写几份数组？</text>
+    <text x="34" y="94" font-size="20" fill="#53666c" text-anchor="start" font-weight="400">计算 y = 2 · x + r。每格代表读或写一份 2 MB 的数组，按执行顺序从左往右读。</text>
+    <text x="34" y="164" font-size="23" fill="#173540" text-anchor="start" font-weight="700">分开做</text>
+    <rect x="165" y="138" width="119" height="40" rx="5" fill="#146c70" stroke="none"/>
+    <text x="224.5" y="165" font-size="18" fill="white" text-anchor="middle" font-weight="600">读 x</text>
+    <rect x="294" y="138" width="119" height="40" rx="5" fill="#9b5217" stroke="none"/>
+    <text x="353.5" y="165" font-size="18" fill="white" text-anchor="middle" font-weight="600">写中间值</text>
+    <rect x="423" y="138" width="119" height="40" rx="5" fill="#9b5217" stroke="none"/>
+    <text x="482.5" y="165" font-size="18" fill="white" text-anchor="middle" font-weight="600">读中间值</text>
+    <rect x="552" y="138" width="119" height="40" rx="5" fill="#146c70" stroke="none"/>
+    <text x="611.5" y="165" font-size="18" fill="white" text-anchor="middle" font-weight="600">读 r</text>
+    <rect x="681" y="138" width="119" height="40" rx="5" fill="#146c70" stroke="none"/>
+    <text x="740.5" y="165" font-size="18" fill="white" text-anchor="middle" font-weight="600">写答案</text>
+    <text x="954" y="165" font-size="24" fill="#173540" text-anchor="end" font-weight="700">10 MB</text>
+    <text x="34" y="248" font-size="23" fill="#173540" text-anchor="start" font-weight="700">融合后</text>
+    <rect x="165" y="222" width="119" height="40" rx="5" fill="#146c70" stroke="none"/>
+    <text x="224.5" y="249" font-size="18" fill="white" text-anchor="middle" font-weight="600">读 x</text>
+    <rect x="294" y="222" width="119" height="40" rx="5" fill="#146c70" stroke="none"/>
+    <text x="353.5" y="249" font-size="18" fill="white" text-anchor="middle" font-weight="600">读 r</text>
+    <rect x="423" y="222" width="119" height="40" rx="5" fill="#146c70" stroke="none"/>
+    <text x="482.5" y="249" font-size="18" fill="white" text-anchor="middle" font-weight="600">写答案</text>
+    <text x="954" y="249" font-size="24" fill="#173540" text-anchor="end" font-weight="700">6 MB</text>
+    <line x1="34" y1="302" x2="966" y2="302" stroke="#bccdca" stroke-width="1.5"/>
+    <text x="34" y="339" font-size="19" fill="#146c70" text-anchor="start" font-weight="600">融合后，乘积留在计算单元内。少写一次、少读一次，逻辑读写量从 10 MB 降到 6 MB。</text>
+  </g>
+</svg>

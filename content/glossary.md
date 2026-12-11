@@ -12,7 +12,7 @@ Token 是分词后的词元。MBS 数每个数据副本的一次微批槽位，G
 
 > 样本打包 | packed sequence
 
-[阅读正文](../chapters/pretraining.md#两条样本怎样组成一个-packed-输入)
+[阅读正文](../chapters/pretraining.md#序列打包与文档边界)
 
 把多篇文本放进同一个序列槽以减少填充；独立文档仍须保留各自的注意力边界、位置和损失掩码。
 
@@ -252,7 +252,7 @@ RMSNorm 用本行均方根缩放；LayerNorm 还先减均值。两者共享行�
 
 > 混合专家 | mixture of experts | 路由 | router
 
-[阅读正文](../chapters/moe.md#同一-token-如何走不同参数)
+[阅读正文](../chapters/moe.md#路由器怎样选专家合并输出)
 
 路由器为每个 token 选少量专家，派发后各专家执行，再按槽位归还并加权合并。总参数量与活跃计算量分别记账。
 
@@ -340,7 +340,7 @@ RMSNorm 用本行均方根缩放；LayerNorm 还先减均值。两者共享行�
 
 > 轨迹 | 工具调用 | 智能体 | trajectory
 
-[阅读正文](../chapters/agent-rollout.md#201-rollout-调度工具日志训练行与动作掩码)
+[阅读正文](../chapters/agent-rollout.md#201-agent-轨迹采集rollout从单次交互到批量调度)
 
 采样模型动作，执行工具并收集环境观察。训练记录须保留真实前缀、动作 token、行为概率、奖励和权重版本。
 

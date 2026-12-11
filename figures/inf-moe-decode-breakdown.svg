@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 348" role="img" aria-labelledby="title desc">
+  <title id="title">60 层 MoE 单步 Decode 耗时拆解与 25 ms TPOT 目标对照</title>
+  <desc id="desc">横向堆叠条形图对照两种 EP 通信路径下的单步 Decode 耗时，以 25 ms 为竖向 TPOT 目标线。两种方案共享 16.0 ms 的非 EP 固定基线。反例误用 Normal 路径每层暴露 0.35 ms，60 层累计 21.0 ms，总步长 37.0 ms 超出 25 ms 目标 12.0 ms。正例改用 Low-Latency IBGDA 与双微批重叠后每层暴露压至 0.10 ms，60 层累计仅 6.0 ms，总步长 22.0 ms，低于 25 ms 目标并保留 3.0 ms 余量。</desc>
+  <style>
+    text { font: 13px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17372f; }
+    .title { font-size: 16px; font-weight: 700; }
+    .head { font-size: 14px; font-weight: 700; }
+    .code { font-family: ui-monospace, Menlo, "PingFang SC", monospace; font-size: 12px; font-weight: 600; }
+    .small { font-size: 12px; fill: #4e6059; }
+    .center { text-anchor: middle; dominant-baseline: central; }
+    .accent { fill: #9a4a3a; font-weight: 700; }
+    .green { fill: #225d4e; font-weight: 700; }
+    .amber { fill: #8c5a1f; font-weight: 700; }
+    .panel { fill: #ffffff; stroke: #c2d4ca; stroke-width: 1.3; }
+    .base-bar { fill: #dce7ee; stroke: #6a8ea3; stroke-width: 1.4; }
+    .bad-comm { fill: #f5cdc3; stroke: #b86655; stroke-width: 1.5; }
+    .good-comm { fill: #f8e8cf; stroke: #ac8151; stroke-width: 1.4; }
+    .margin-bar { fill: #e3f2ea; stroke: #5f9a81; stroke-width: 1.3; stroke-dasharray: 4 3; }
+    .grid { stroke: #d8e2dc; stroke-width: 1.1; }
+    .slo { stroke: #9a4a3a; stroke-width: 2; stroke-dasharray: 5 4; }
+  </style>
+
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="878" height="346" rx="10" fill="#f4f8f3" stroke="#c7d6cc"/>
+  <text class="title" x="24" y="30">60 层 MoE 单步 Decode 耗时拆解与 25 ms 目标</text>
+
+  <!-- Legend -->
+  <rect class="base-bar" x="524" y="15" width="16" height="14" rx="3"/>
+  <text class="small" x="545" y="26">非 EP 基线 (16 ms)</text>
+  <rect class="bad-comm" x="668" y="15" width="16" height="14" rx="3"/>
+  <text class="small" x="689" y="26">Normal 通信</text>
+  <rect class="good-comm" x="774" y="15" width="16" height="14" rx="3"/>
+  <text class="small" x="795" y="26">LL 通信</text>
+
+  <!-- Main Chart Panel -->
+  <rect class="panel" x="20" y="48" width="840" height="236" rx="8"/>
+
+  <!-- Scale: x0 = 176, 1 ms = 14 px -> 0 ms = 176, 25 ms = 526, 40 ms = 736 -->
+  <line class="grid" x1="176" y1="84" x2="176" y2="246"/>
+  <line class="grid" x1="246" y1="84" x2="246" y2="246"/>
+  <line class="grid" x1="316" y1="84" x2="316" y2="246"/>
+  <line class="grid" x1="386" y1="84" x2="386" y2="246"/>
+  <line class="grid" x1="456" y1="84" x2="456" y2="246"/>
+  <line class="grid" x1="596" y1="84" x2="596" y2="246"/>
+  <line class="grid" x1="666" y1="84" x2="666" y2="246"/>
+  <line class="grid" x1="736" y1="84" x2="736" y2="246"/>
+
+  <!-- Axis ticks -->
+  <text class="small center" x="176" y="264">0</text>
+  <text class="small center" x="246" y="264">5</text>
+  <text class="small center" x="316" y="264">10</text>
+  <text class="small center" x="386" y="264">15</text>
+  <text class="small center" x="456" y="264">20</text>
+  <text class="code accent center" x="526" y="264">25 ms</text>
+  <text class="small center" x="596" y="264">30</text>
+  <text class="small center" x="666" y="264">35</text>
+  <text class="small center" x="736" y="264">40 ms</text>
+
+  <!-- Vertical SLO Line at 25 ms (x = 526) drawn behind bars so it never slices through bar labels -->
+  <line class="slo" x1="526" y1="80" x2="526" y2="250"/>
+  <rect x="462" y="56" width="128" height="24" rx="5" fill="#fbece8" stroke="#c9897b"/>
+  <text class="code accent center" x="526" y="68">TPOT 目标 25 ms</text>
+
+  <!-- Row 1: Normal Path (16.0 + 21.0 = 37.0 ms) -->
+  <text class="head accent" x="36" y="122">反例：Normal 路径</text>
+  <text class="small" x="36" y="142">每层暴露 0.35 ms</text>
+
+  <rect class="base-bar" x="176" y="106" width="224" height="44" rx="5"/>
+  <text class="code center" x="288" y="122">固定非 EP 基线</text>
+  <text class="code center" x="288" y="139">16.0 ms</text>
+
+  <rect class="bad-comm" x="400" y="106" width="294" height="44" rx="5"/>
+  <!-- subtle tick markers on top/bottom of Normal bar at x=526 to show 25 ms cut cleanly -->
+  <line stroke="#9a4a3a" stroke-width="2" x1="526" y1="101" x2="526" y2="108"/>
+  <line stroke="#9a4a3a" stroke-width="2" x1="526" y1="148" x2="526" y2="155"/>
+  <text class="code accent center" x="547" y="122">60 层 × 0.35 ms = 21.0 ms</text>
+  <text class="small accent center" x="547" y="139">暴露通信反超计算基线</text>
+
+  <text class="head accent" x="706" y="124">37.0 ms</text>
+  <text class="small accent" x="706" y="142">超目标 +12.0 ms ✗</text>
+
+  <!-- Row 2: Low-Latency Path (16.0 + 6.0 = 22.0 ms) -->
+  <text class="head green" x="36" y="198">正例：Low-Latency</text>
+  <text class="small" x="36" y="218">+ 双微批重叠（≤0.10 ms）</text>
+
+  <rect class="base-bar" x="176" y="182" width="224" height="44" rx="5"/>
+  <text class="code center" x="288" y="198">固定非 EP 基线</text>
+  <text class="code center" x="288" y="215">16.0 ms</text>
+
+  <rect class="good-comm" x="400" y="182" width="84" height="44" rx="5"/>
+  <text class="code amber center" x="442" y="198">60×0.10</text>
+  <text class="code amber center" x="442" y="215">6.0 ms</text>
+
+  <rect class="margin-bar" x="484" y="182" width="42" height="44" rx="4"/>
+  <text class="small green center" x="505" y="204">3 ms</text>
+
+  <text class="head green" x="542" y="200">22.0 ms（达标 · 提速 1.68× ✓）</text>
+  <text class="small" x="542" y="218">留出 3.0 ms 余量，可扩大并发 B_D 抬升 μ_D</text>
+
+  <!-- Bottom Insight Strip -->
+  <rect x="20" y="296" width="840" height="36" rx="6" fill="#edf4f0" stroke="#a7c4b6"/>
+  <text class="code center" x="440" y="314">60 层放大器：每层多暴露 0.25 ms（350 μs vs 100 μs）→ 整步多出 15.0 ms → 整池 TPOT 达标率归零</text>
+</svg>

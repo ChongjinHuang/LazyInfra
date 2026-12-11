@@ -42,8 +42,8 @@ MODEL_GROUPS = [
     ("DeepSeek", "深度求索", ["DeepSeek-V4"], "5.2.1", ["V4："]),
     ("DeepSeek", "深度求索", ["DeepSeek-V4.1"], "5.2.1", ["V4.1："]),
     ("DeepSeek", "深度求索", ["DeepSeek-R1"], "5.2.1", ["问：DeepSeek-R1"]),
-    ("Qwen", "千问 通义千问", ["Qwen1.5", "Qwen2", "Qwen2.5"], "5.2.2", ["Qwen1.5、"]),
-    ("Qwen", "千问 通义千问", ["Qwen3"], "5.2.2", ["Qwen3 的"]),
+    ("Qwen", "千问 通义千问", ["Qwen2", "Qwen2.5"], "5.2.2", ["Qwen2.5 与 Qwen3"]),
+    ("Qwen", "千问 通义千问", ["Qwen3"], "5.2.2", ["Qwen2.5 与 Qwen3", "Qwen3 的", "稀疏 MoE"]),
     ("Qwen", "千问 通义千问", ["Qwen3-Next"], "5.2.2", ["Qwen3-Next"]),
     ("Qwen", "千问 通义千问", ["Qwen2-VL", "Qwen2.5-VL"], "5.2.2", ["Qwen2-VL"]),
     ("Qwen", "千问 通义千问", ["Qwen3-VL-32B"], "5.2.2", ["问：Qwen3-VL-32B"]),
@@ -53,7 +53,7 @@ MODEL_GROUPS = [
     ("GLM", "智谱 Z.ai", ["GLM-5.3", "GLM-5.3-Flash"], "5.2.3", ["GLM-5.3"]),
     ("MiniMax", "稀宇", ["Lightning Attention", "MSA"], "5.2.4", ["MiniMax："]),
     ("Kimi", "月之暗面 Moonshot", ["Kimi-K2", "Kimi Linear"], "5.2.5", ["Kimi："]),
-    ("SenseNova", "商汤 日日新 SenseTime", ["SenseNova-U1-8B-MoT"], "5.2.6", ["U1：", "问：U1-8B", "问：GEN", "问：duplicate"]),
+    ("SenseNova", "商汤 日日新 SenseTime", ["SenseNova-U1-8B-MoT"], "5.2.6", ["U1：", "问：U1-8B", "问：duplicate"]),
 ]
 
 def purpose(title, section):

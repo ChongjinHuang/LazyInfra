@@ -1,1 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="670" viewBox="0 0 1200 670" role="img"><title>压缩请求：先检查入口，再检查会话前缀</title><defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#527875"/></marker></defs><rect width="1200" height="670" fill="#f5faf8"/><g font-family="PingFang SC, Noto Sans CJK SC, sans-serif" fill="#183b39"><text x="44" y="50" font-size="29" fill="#183b39" text-anchor="start" font-weight="600">压缩请求：先检查入口，再检查会话前缀</text><text x="44" y="91" font-size="21" fill="#183b39" text-anchor="start" font-weight="400">这是固定历史适配案例；会话前缀匹配不等于推理引擎的 KV 缓存命中。</text><text x="50" y="151" font-size="25" fill="#b85d18" text-anchor="start" font-weight="600">错误路径</text><rect x="50" y="178" width="290" height="112" rx="12" fill="#e3efec" stroke="#99b4ad" stroke-width="1.5"/><text x="195.0" y="225.0" font-size="24" fill="#183b39" text-anchor="middle" font-weight="600">压缩器子请求</text><text x="195.0" y="259.0" font-size="24" fill="#183b39" text-anchor="middle" font-weight="400">携带摘要任务的前缀</text><rect x="455" y="178" width="290" height="112" rx="12" fill="#fff0db" stroke="#99b4ad" stroke-width="1.5"/><text x="600.0" y="225.0" font-size="24" fill="#183b39" text-anchor="middle" font-weight="600">主模型会话入口</text><text x="600.0" y="259.0" font-size="24" fill="#183b39" text-anchor="middle" font-weight="400">按主 Agent 历史匹配</text><rect x="860" y="178" width="290" height="112" rx="12" fill="#fff0db" stroke="#99b4ad" stroke-width="1.5"/><text x="1005.0" y="225.0" font-size="24" fill="#183b39" text-anchor="middle" font-weight="600">前缀不匹配</text><text x="1005.0" y="259.0" font-size="24" fill="#183b39" text-anchor="middle" font-weight="400">原案例等待至超时</text><path d="M340,232 L455,232" fill="none" stroke="#527875" stroke-width="2.5" marker-end="url(#arrow)"/><path d="M745,232 L860,232" fill="none" stroke="#527875" stroke-width="2.5" marker-end="url(#arrow)"/><text x="50" y="348" font-size="25" fill="#087d76" text-anchor="start" font-weight="600">正确路径</text><rect x="50" y="375" width="290" height="112" rx="12" fill="#e3efec" stroke="#99b4ad" stroke-width="1.5"/><text x="195.0" y="422.0" font-size="24" fill="#183b39" text-anchor="middle" font-weight="600">压缩器子请求</text><text x="195.0" y="456.0" font-size="24" fill="#183b39" text-anchor="middle" font-weight="400">记录用途与请求 ID</text><rect x="455" y="375" width="290" height="112" rx="12" fill="#dfece2" stroke="#99b4ad" stroke-width="1.5"/><text x="600.0" y="422.0" font-size="24" fill="#183b39" text-anchor="middle" font-weight="600">独立 /compression</text><text x="600.0" y="456.0" font-size="24" fill="#183b39" text-anchor="middle" font-weight="400">处理压缩并返回摘要</text><rect x="860" y="375" width="290" height="112" rx="12" fill="#dfece2" stroke="#99b4ad" stroke-width="1.5"/><text x="1005.0" y="422.0" font-size="24" fill="#183b39" text-anchor="middle" font-weight="600">主策略下一次请求</text><text x="1005.0" y="456.0" font-size="24" fill="#183b39" text-anchor="middle" font-weight="400">以真实新前缀继续生成</text><path d="M340,430 L455,430" fill="none" stroke="#527875" stroke-width="2.5" marker-end="url(#arrow)"/><path d="M745,430 L860,430" fill="none" stroke="#527875" stroke-width="2.5" marker-end="url(#arrow)"/><text x="50" y="551" font-size="22" fill="#183b39" text-anchor="start" font-weight="400">验收顺序：压缩入口收到请求 → 摘要返回 → 主策略恢复生成 → 核对新动作和评分</text><text x="50" y="595" font-size="22" fill="#183b39" text-anchor="start" font-weight="400">两端对齐：用途、请求 ID、实际 token 前缀、接收 / 开始 / 结束 / 超时事件。</text><text x="50" y="634" font-size="21" fill="#183b39" text-anchor="start" font-weight="400">若要判断 KV 命中，另外读取该请求的复用 token 数等缓存指标。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="510" viewBox="0 0 1200 510" role="img" aria-labelledby="title desc">
+  <title id="title">主会话在等摘要，时间花在哪一步？</title>
+  <desc id="desc">沿同一个压缩请求跟踪调用方发出、服务端接收与处理、调用方收到摘要，以及主会话带摘要继续生成的四个阶段。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#527875"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="510" fill="#f5faf8"/>
+  <g font-family="PingFang SC, Noto Sans CJK SC, sans-serif" fill="#183b39">
+    <text x="44" y="58" font-size="32" font-weight="600">主会话在等摘要，时间花在哪一步？</text>
+    <text x="44" y="105" font-size="22">用请求 ID 关联压缩调用两端的记录，并找到消费这份摘要的下一次生成请求。</text>
+    <g fill="#e3efec" stroke="#99b4ad" stroke-width="1.5">
+      <rect x="44" y="154" width="230" height="128" rx="12"/>
+      <rect x="310" y="154" width="280" height="128" rx="12" fill="#fff0db"/>
+      <rect x="626" y="154" width="230" height="128" rx="12"/>
+      <rect x="892" y="154" width="264" height="128" rx="12"/>
+    </g>
+    <g stroke="#527875" stroke-width="2.5" marker-end="url(#arrow)">
+      <path d="M276 218 H307"/><path d="M592 218 H623"/><path d="M858 218 H889"/>
+    </g>
+    <g text-anchor="middle" font-size="25" font-weight="600">
+      <text x="159" y="208">调用方发出请求</text>
+      <text x="450" y="208">服务端处理压缩</text>
+      <text x="741" y="208">调用方收到摘要</text>
+      <text x="1024" y="208">主会话继续生成</text>
+    </g>
+    <g text-anchor="middle" font-size="20">
+      <text x="159" y="247">记录请求 ID 和时刻</text>
+      <text x="450" y="247">接收 → 开始处理 → 结束</text>
+      <text x="741" y="247">记录返回或超时</text>
+      <text x="1024" y="247">核对新请求中的摘要</text>
+    </g>
+    <path d="M44 324 H1156" stroke="#b8cfc9"/>
+    <text x="44" y="378" font-size="23" font-weight="600">服务端耗时</text>
+    <text x="220" y="378" font-size="22">开始时刻 − 接收时刻 = 排队时间；结束时刻 − 开始时刻 = 处理时间。</text>
+    <text x="44" y="441" font-size="23" font-weight="600">调用方超时</text>
+    <text x="220" y="441" font-size="22">若服务端已完成，查摘要的响应交付和调用方的等待期限。</text>
+  </g>
+</svg>

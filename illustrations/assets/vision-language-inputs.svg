@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2255" height="674" viewBox="0 0 2255 674" role="img" aria-labelledby="title desc" version="1.1">
+  <title id="title">视觉与文本输入在语言主干前汇合</title>
+  <desc id="desc">图像和文本分别形成四行视觉特征与六行词嵌入，按顺序组成十行语言输入。D 是语言主干隐藏宽度，D_v 是视觉特征宽度，V_vocab 是词表大小；图中省略批量轴。</desc>
+  <rect x="0" y="0" width="2255" height="674" fill="#FFFFFF" />
+  <g transform="translate(-47 -68)">
+    <text x="125" y="185" fill="#107F7A" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="36" font-weight="600" text-anchor="middle" dominant-baseline="central">图像</text>
+    <rect x="230" y="110" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#107F7A" stroke-width="2" />
+    <rect x="266" y="110" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#107F7A" stroke-width="2" />
+    <rect x="302" y="110" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#107F7A" stroke-width="2" />
+    <rect x="338" y="110" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#107F7A" stroke-width="2" />
+    <rect x="230" y="146" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#107F7A" stroke-width="2" />
+    <rect x="266" y="146" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#107F7A" stroke-width="2" />
+    <rect x="302" y="146" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#107F7A" stroke-width="2" />
+    <rect x="338" y="146" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#107F7A" stroke-width="2" />
+    <rect x="230" y="182" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#107F7A" stroke-width="2" />
+    <rect x="266" y="182" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#107F7A" stroke-width="2" />
+    <rect x="302" y="182" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#107F7A" stroke-width="2" />
+    <rect x="338" y="182" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#107F7A" stroke-width="2" />
+    <rect x="230" y="218" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#107F7A" stroke-width="2" />
+    <rect x="266" y="218" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#107F7A" stroke-width="2" />
+    <rect x="302" y="218" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#107F7A" stroke-width="2" />
+    <rect x="338" y="218" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#107F7A" stroke-width="2" />
+    <text x="300" y="295" fill="#107F7A" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="400" text-anchor="middle" dominant-baseline="central">4×4 patches</text>
+    <polyline points="380,185 445,185" fill="none" stroke="#107F7A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="445,185 432.394,191.09 432.394,178.91" fill="#107F7A" stroke="none" stroke-width="1" />
+    <rect x="450" y="110" width="280" height="150" rx="15" fill="#E2F4EF" stroke="#107F7A" stroke-width="3" />
+    <text x="590" y="165" fill="#107F7A" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="30" font-weight="600" text-anchor="middle" dominant-baseline="central">视觉编码器</text>
+    <text x="590" y="205" fill="#17324D" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="central">[16,D_v]</text>
+    <polyline points="735,185 805,185" fill="none" stroke="#107F7A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="805,185 792.394,191.09 792.394,178.91" fill="#107F7A" stroke="none" stroke-width="1" />
+    <rect x="810" y="110" width="280" height="150" rx="15" fill="#E2F4EF" stroke="#107F7A" stroke-width="3" />
+    <text x="950" y="165" fill="#107F7A" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="30" font-weight="600" text-anchor="middle" dominant-baseline="central">合并与投影</text>
+    <text x="950" y="205" fill="#17324D" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="central">[4,D]</text>
+    <polyline points="1095,185 1160,185 1160,405 1240,405" fill="none" stroke="#107F7A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="1240,405 1227.394,411.09 1227.394,398.91" fill="#107F7A" stroke="none" stroke-width="1" />
+    <text x="125" y="625" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="36" font-weight="600" text-anchor="middle" dominant-baseline="central">文本</text>
+    <rect x="230" y="550" width="350" height="150" rx="15" fill="#E8F1FE" stroke="#2865B0" stroke-width="3" />
+    <text x="405" y="585" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="30" font-weight="600" text-anchor="middle" dominant-baseline="central">分词与词嵌入</text>
+    <text x="405" y="625" fill="#17324D" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="central">6 个文本位置</text>
+    <text x="405" y="665" fill="#17324D" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="central">[6,D]</text>
+    <polyline points="585,625 1160,625 1160,475 1240,475" fill="none" stroke="#2865B0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="1240,475 1227.394,481.09 1227.394,468.91" fill="#2865B0" stroke="none" stroke-width="1" />
+    <rect x="1245" y="345" width="300" height="190" rx="15" fill="#F0EAF8" stroke="#7754A2" stroke-width="3" />
+    <text x="1395" y="400" fill="#7754A2" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="30" font-weight="600" text-anchor="middle" dominant-baseline="central">拼接序列</text>
+    <text x="1395" y="440" fill="#17324D" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="central">文本 + 视觉特征</text>
+    <text x="1395" y="480" fill="#17324D" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="central">[10,D]</text>
+    <polyline points="1550,440 1620,440" fill="none" stroke="#7754A2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="1620,440 1607.394,446.09 1607.394,433.91" fill="#7754A2" stroke="none" stroke-width="1" />
+    <rect x="1625" y="345" width="270" height="190" rx="15" fill="#E8F1FE" stroke="#2865B0" stroke-width="3" />
+    <text x="1760" y="400" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="30" font-weight="600" text-anchor="middle" dominant-baseline="central">语言主干</text>
+    <text x="1760" y="440" fill="#17324D" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="central">位置与可见性</text>
+    <text x="1760" y="480" fill="#17324D" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="central">[10,D]</text>
+    <polyline points="1900,440 1960,440" fill="none" stroke="#2865B0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="1960,440 1947.394,446.09 1947.394,433.91" fill="#2865B0" stroke="none" stroke-width="1" />
+    <rect x="1965" y="345" width="295" height="190" rx="15" fill="#FFF0DF" stroke="#B96420" stroke-width="3" />
+    <text x="2112.5" y="420" fill="#B96420" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="30" font-weight="600" text-anchor="middle" dominant-baseline="central">词表输出</text>
+    <text x="2112.5" y="460" fill="#17324D" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="central">[10,V_vocab]</text>
+  </g>
+</svg>
