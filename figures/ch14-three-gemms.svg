@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="990" viewBox="0 0 1080 990" role="img" aria-labelledby="title desc" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+<title id="title">一条线性层，三条矩阵乘</title><desc id="desc">前向计算Y=XW，反向分别计算输入梯度和权重梯度，三条路径的归约维不同；操作数精度、累加、输出和更新必须分别指定。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#7890AE"/></marker></defs>
+<rect x="0" y="0" width="1080" height="990" rx="0" fill="#F6F8FC"/>
+<text x="44" y="62" font-size="34" fill="#14304E" font-weight="700" text-anchor="start">一条线性层，三条矩阵乘</text>
+<text x="44" y="106" font-size="24" fill="#52657C" font-weight="400" text-anchor="start">T：token 数　H：输入宽度　F：输出宽度</text>
+<rect x="44" y="150" width="992" height="164" rx="12" fill="#fff" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="66" y="197" font-size="23" fill="#14304E" font-weight="700" text-anchor="start">前向 Fprop</text>
+<text x="66" y="252" font-size="22" fill="#52657C" font-weight="400" text-anchor="start">沿 H 求和</text>
+<rect x="344" y="175" width="158" height="116" rx="10" fill="#E3F3EF"/>
+<text x="423" y="220" font-size="31" fill="#0D8076" font-weight="700" text-anchor="middle">X</text>
+<text x="423" y="263" font-size="24" fill="#0D8076" font-weight="500" text-anchor="middle">[T,H]</text>
+<rect x="587" y="175" width="158" height="116" rx="10" fill="#EAF1FE"/>
+<text x="666" y="220" font-size="31" fill="#2862D8" font-weight="700" text-anchor="middle">W</text>
+<text x="666" y="263" font-size="24" fill="#2862D8" font-weight="500" text-anchor="middle">[H,F]</text>
+<rect x="830" y="175" width="158" height="116" rx="10" fill="#E3F3EF"/>
+<text x="909" y="220" font-size="31" fill="#0D8076" font-weight="700" text-anchor="middle">Y</text>
+<text x="909" y="263" font-size="24" fill="#0D8076" font-weight="500" text-anchor="middle">[T,F]</text>
+<text x="544" y="244" font-size="30" fill="#14304E" font-weight="600" text-anchor="middle">×</text>
+<text x="787" y="244" font-size="30" fill="#14304E" font-weight="600" text-anchor="middle">=</text>
+<rect x="44" y="345" width="992" height="164" rx="12" fill="#fff" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="66" y="392" font-size="23" fill="#14304E" font-weight="700" text-anchor="start">输入梯度 Dgrad</text>
+<text x="66" y="447" font-size="22" fill="#52657C" font-weight="400" text-anchor="start">沿 F 求和</text>
+<rect x="344" y="370" width="158" height="116" rx="10" fill="#E3F3EF"/>
+<text x="423" y="415" font-size="31" fill="#0D8076" font-weight="700" text-anchor="middle">dY</text>
+<text x="423" y="458" font-size="24" fill="#0D8076" font-weight="500" text-anchor="middle">[T,F]</text>
+<rect x="587" y="370" width="158" height="116" rx="10" fill="#EAF1FE"/>
+<text x="666" y="415" font-size="31" fill="#2862D8" font-weight="700" text-anchor="middle">Wᵀ</text>
+<text x="666" y="458" font-size="24" fill="#2862D8" font-weight="500" text-anchor="middle">[F,H]</text>
+<rect x="830" y="370" width="158" height="116" rx="10" fill="#E3F3EF"/>
+<text x="909" y="415" font-size="31" fill="#0D8076" font-weight="700" text-anchor="middle">dX</text>
+<text x="909" y="458" font-size="24" fill="#0D8076" font-weight="500" text-anchor="middle">[T,H]</text>
+<text x="544" y="439" font-size="30" fill="#14304E" font-weight="600" text-anchor="middle">×</text>
+<text x="787" y="439" font-size="30" fill="#14304E" font-weight="600" text-anchor="middle">=</text>
+<rect x="44" y="540" width="992" height="164" rx="12" fill="#fff" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="66" y="587" font-size="23" fill="#14304E" font-weight="700" text-anchor="start">权重梯度 Wgrad</text>
+<text x="66" y="642" font-size="22" fill="#52657C" font-weight="400" text-anchor="start">沿 T 求和</text>
+<rect x="344" y="565" width="158" height="116" rx="10" fill="#E3F3EF"/>
+<text x="423" y="610" font-size="31" fill="#0D8076" font-weight="700" text-anchor="middle">Xᵀ</text>
+<text x="423" y="653" font-size="24" fill="#0D8076" font-weight="500" text-anchor="middle">[H,T]</text>
+<rect x="587" y="565" width="158" height="116" rx="10" fill="#EAF1FE"/>
+<text x="666" y="610" font-size="31" fill="#2862D8" font-weight="700" text-anchor="middle">dY</text>
+<text x="666" y="653" font-size="24" fill="#2862D8" font-weight="500" text-anchor="middle">[T,F]</text>
+<rect x="830" y="565" width="158" height="116" rx="10" fill="#E3F3EF"/>
+<text x="909" y="610" font-size="31" fill="#0D8076" font-weight="700" text-anchor="middle">dW</text>
+<text x="909" y="653" font-size="24" fill="#0D8076" font-weight="500" text-anchor="middle">[H,F]</text>
+<text x="544" y="634" font-size="30" fill="#14304E" font-weight="600" text-anchor="middle">×</text>
+<text x="787" y="634" font-size="30" fill="#14304E" font-weight="600" text-anchor="middle">=</text>
+<rect x="44" y="754" width="992" height="171" rx="12" fill="#EAF1FE"/>
+<text x="68" y="800" font-size="27" fill="#14304E" font-weight="700" text-anchor="start">每一条 GEMM 都要分开约定：</text>
+<text x="68" y="845" font-size="23" fill="#14304E" font-weight="400" text-anchor="start">操作数怎么存 → 乘法与累加用什么精度 → 输出怎样写回</text>
+<text x="68" y="883" font-size="23" fill="#14304E" font-weight="400" text-anchor="start">主权重、梯度累积、优化器状态还要另外指定。</text>
+<text x="44" y="966" font-size="22" fill="#52657C" font-weight="400" text-anchor="start">“FP8 训练”并不表示整个训练过程的所有张量都变成 FP8。</text>
+</svg>

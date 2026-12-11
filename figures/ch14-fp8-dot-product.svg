@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="830" viewBox="0 0 1080 830" role="img" aria-labelledby="title desc" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+<title id="title">FP8 点积：大值决定尺度，却可能不贡献结果</title><desc id="desc">对x和w各用一个E4M3尺度，展示码值点积56乘两侧尺度后得到1；本例忽略尺度存储舍入。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#7890AE"/></marker></defs>
+<rect x="0" y="0" width="1080" height="830" rx="0" fill="#F6F8FC"/>
+<text x="44" y="62" font-size="34" fill="#14304E" font-weight="700" text-anchor="start">FP8 点积：大值决定尺度，却可能不贡献结果</text>
+<text x="44" y="106" font-size="23" fill="#52657C" font-weight="400" text-anchor="start">E4M3 当前峰值缩放；本例码值恰可表示，</text>
+<text x="44" y="140" font-size="23" fill="#52657C" font-weight="400" text-anchor="start">先忽略尺度的存储舍入。</text>
+<rect x="44" y="178" width="992" height="262" rx="12" fill="#fff" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="80" y="221" font-size="22" fill="#52657C" font-weight="600" text-anchor="middle">索引 i</text>
+<text x="207" y="221" font-size="22" fill="#52657C" font-weight="600" text-anchor="middle">原值 xᵢ</text>
+<text x="383" y="221" font-size="22" fill="#52657C" font-weight="600" text-anchor="middle">原值 wᵢ</text>
+<text x="558" y="221" font-size="22" fill="#52657C" font-weight="600" text-anchor="middle">码值 q_x</text>
+<text x="723" y="221" font-size="22" fill="#52657C" font-weight="600" text-anchor="middle">码值 q_w</text>
+<text x="890" y="221" font-size="22" fill="#52657C" font-weight="600" text-anchor="middle">编码乘积</text>
+<line x1="68" y1="240" x2="1012" y2="240" stroke="#CCD8E7" stroke-width="2"/>
+<text x="80" y="293" font-size="27" fill="#0D8076" font-weight="600" text-anchor="middle">0</text>
+<text x="207" y="293" font-size="27" fill="#0D8076" font-weight="600" text-anchor="middle">112</text>
+<text x="383" y="293" font-size="27" fill="#0D8076" font-weight="600" text-anchor="middle">0</text>
+<text x="558" y="293" font-size="27" fill="#0D8076" font-weight="600" text-anchor="middle">448</text>
+<text x="723" y="293" font-size="27" fill="#0D8076" font-weight="600" text-anchor="middle">0</text>
+<text x="890" y="293" font-size="27" fill="#0D8076" font-weight="600" text-anchor="middle">0</text>
+<text x="80" y="385" font-size="27" fill="#0D8076" font-weight="600" text-anchor="middle">1</text>
+<text x="207" y="385" font-size="27" fill="#0D8076" font-weight="600" text-anchor="middle">0.03125</text>
+<text x="383" y="385" font-size="27" fill="#0D8076" font-weight="600" text-anchor="middle">32</text>
+<text x="558" y="385" font-size="27" fill="#0D8076" font-weight="600" text-anchor="middle">0.125</text>
+<text x="723" y="385" font-size="27" fill="#0D8076" font-weight="600" text-anchor="middle">448</text>
+<text x="890" y="385" font-size="27" fill="#0D8076" font-weight="600" text-anchor="middle">56</text>
+<line x1="68" y1="329" x2="1012" y2="329" stroke="#CCD8E7" stroke-width="2"/>
+<rect x="44" y="472" width="992" height="211" rx="12" fill="#EAF1FE"/>
+<text x="68" y="514" font-size="26" fill="#14304E" font-weight="700" text-anchor="start">两侧分别选尺度：</text>
+<text x="68" y="557" font-size="24" fill="#14304E" font-weight="400" text-anchor="start">s_x = 112/448 = 0.25</text>
+<text x="580" y="557" font-size="24" fill="#14304E" font-weight="400" text-anchor="start">s_w = 32/448 = 1/14</text>
+<text x="68" y="614" font-size="25" fill="#0D8076" font-weight="600" text-anchor="start">码值点积：0 + 56 = 56</text>
+<text x="580" y="614" font-size="24" fill="#0D8076" font-weight="600" text-anchor="start">还原：56 × 0.25 × 1/14 = 1</text>
+<rect x="44" y="716" width="992" height="80" rx="10" fill="#FFF1DF"/>
+<text x="68" y="752" font-size="23" fill="#BD661B" font-weight="600" text-anchor="start">原始点积：112×0 + 0.03125×32 = 1。</text>
+<text x="68" y="785" font-size="22" fill="#BD661B" font-weight="400" text-anchor="start">不同 K 块若尺度积不同，须先各自还原，再合并部分积。</text>
+</svg>
