@@ -32,7 +32,7 @@ GLM-5.3 主版本采用 78 层的 `GlmMoeDsaForCausalLM`。索引器有 32 个 1
 
 **Flash 的层表。** GLM-5.3-Flash-BF16 的 `text_config` 列出 45 层，其中 34 层为 `linear_attention`，11 层为 `deepseek_sparse_attention`。构建时按层号查表，选择 Kimi Delta Attention（KDA）或带池化索引的 DeepSeek Sparse Attention（DSA）。
 
-KDA 是一种线性注意力：它把历史压入固定大小的矩阵，并让键的不同通道分别遗忘旧内容；GDN 则在一个头内使用同一衰减系数。[Kimi 小节的读—改—写算例](kimi.md#kimik2-与-kimi-linear)展开每一步。KDA 为每个头维护递推矩阵和短卷积历史。DSA 保存索引和 KV，池化索引器先聚合历史 token，再确定主注意力读取哪些位置。按层号选定分支后，两条路径都将输出交回同一残差流接口，由 mHC 混合后传给下一层。
+KDA 是一种线性注意力：它把历史压入固定大小的矩阵，并让键的不同通道分别遗忘旧内容；GDN 则在一个头内使用同一衰减系数。[Kimi 小节的读—改—写算例](kimi.md#kda-怎样改写状态矩阵)展开每一步。KDA 为每个头维护递推矩阵和短卷积历史。DSA 保存索引和 KV，池化索引器先聚合历史 token，再确定主注意力读取哪些位置。按层号选定分支后，两条路径都将输出交回同一残差流接口，由 mHC 混合后传给下一层。
 
 :::flow GLM-5.3-Flash 的层型与状态
 查询层号｜读取配置中的层型 > 选择一个注意力分支｜KDA 更新卷积与矩阵状态，pooled DSA 选择可见历史并读取 KV > 返回本层残差流｜按 mHC 的混合系数合并 > 前进一个层号｜再次依据层表选分支

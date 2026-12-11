@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 282" role="img" aria-labelledby="t d">
+<title id="t">在策略蒸馏（OPD）原理：冻结教师对着学生草稿逐字批改</title>
+<desc id="d">学生在线采样产出连续延长前缀的序列 U、A1、O、A2，整段送入冻结教师做一次并行前向。U 与 O 作为条件输入，mask 为 0 只跳过直接监督；A1 处老师概率 0.8 高于学生 0.5，鼓励拉高；A2 处老师概率 0.1 低于学生 0.6，纠偏压低。梯度只更新学生模型。</desc>
+<style>
+  text{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;fill:#173d35;text-anchor:middle}
+  text.left-label{text-anchor:end}
+  text.right-label{text-anchor:start}
+  text.muted{fill:#47665e}
+  text.dim{fill:#6b7570}
+  text.green{fill:#266859}
+  text.amber{fill:#7c4f13}
+</style>
+<defs>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+    <path d="M0 0.5L6 3.5L0 6.5" fill="none" stroke="#266859" stroke-width="1.8"/>
+  </marker>
+</defs>
+<rect width="760" height="282" rx="8" fill="#f7faf6"/>
+
+<!-- Left Labels -->
+<text class="left-label" x="128" y="54" font-size="14" font-weight="700">学生草稿</text>
+<text class="left-label muted" x="128" y="72" font-size="11">在线采样</text>
+
+<text class="left-label green" x="128" y="194" font-size="14" font-weight="700">教师批改</text>
+<text class="left-label green" x="128" y="212" font-size="11">只更新学生</text>
+
+<!-- Row 1: Student trajectory (x = 150, 300, 450, 600; width = 136) -->
+<rect x="150" y="28" width="136" height="58" rx="7" fill="#fff" stroke="#9bb4a9" stroke-width="1.4"/>
+<text x="218" y="54" font-size="16" font-weight="700">U</text>
+<text class="muted" x="218" y="74" font-size="12">题面</text>
+
+<rect x="300" y="28" width="136" height="58" rx="7" fill="#e2f0d6" stroke="#266859" stroke-width="1.5"/>
+<text x="368" y="54" font-size="16" font-weight="700">A₁</text>
+<text class="green" x="368" y="74" font-size="12">学生动作</text>
+
+<rect x="450" y="28" width="136" height="58" rx="7" fill="#fff" stroke="#9bb4a9" stroke-width="1.4"/>
+<text x="518" y="54" font-size="16" font-weight="700">O</text>
+<text class="muted" x="518" y="74" font-size="12">工具返回</text>
+
+<rect x="600" y="28" width="136" height="58" rx="7" fill="#e2f0d6" stroke="#266859" stroke-width="1.5"/>
+<text x="668" y="54" font-size="16" font-weight="700">A₂</text>
+<text class="green" x="668" y="74" font-size="12">学生动作</text>
+
+<!-- Middle connector: clean 2-line label (zero clipping) -->
+<line x1="443" y1="92" x2="443" y2="140" stroke="#266859" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text class="right-label green" x="458" y="112" font-size="12" font-weight="650">整段送入冻结教师（一次并行前向）</text>
+<text class="right-label muted" x="458" y="130" font-size="11">前提：前缀连续延长（摘要/分支须拆序列）</text>
+
+<!-- Row 2: Teacher feedback per token -->
+<!-- Col 1: Skip -->
+<rect x="150" y="148" width="136" height="106" rx="7" fill="#eeeae0" stroke="#c5bfb1" stroke-width="1.3"/>
+<text class="dim" x="218" y="191" font-size="14" font-weight="650">跳过监督</text>
+<text class="dim" x="218" y="212" font-size="11">条件输入 · mask = 0</text>
+
+<!-- Col 2: A1 -> Push up -->
+<rect x="300" y="148" width="136" height="106" rx="7" fill="#fff" stroke="#266859" stroke-width="1.6"/>
+<text class="muted" x="368" y="174" font-size="12">学生概率 0.5</text>
+<text class="green" x="368" y="194" font-size="12" font-weight="700">老师概率 0.8</text>
+<rect x="322" y="210" width="92" height="28" rx="5" fill="#e2f0d6" stroke="#266859" stroke-width="1.2"/>
+<text class="green" x="368" y="229" font-size="13" font-weight="700">↑ 鼓励拉高</text>
+
+<!-- Col 3: Skip -->
+<rect x="450" y="148" width="136" height="106" rx="7" fill="#eeeae0" stroke="#c5bfb1" stroke-width="1.3"/>
+<text class="dim" x="518" y="191" font-size="14" font-weight="650">跳过监督</text>
+<text class="dim" x="518" y="212" font-size="11">条件输入 · mask = 0</text>
+
+<!-- Col 4: A2 -> Push down -->
+<rect x="600" y="148" width="136" height="106" rx="7" fill="#fff" stroke="#c7954a" stroke-width="1.6"/>
+<text class="muted" x="668" y="174" font-size="12">学生概率 0.6</text>
+<text class="amber" x="668" y="194" font-size="12" font-weight="700">老师概率 0.1</text>
+<rect x="622" y="210" width="92" height="28" rx="5" fill="#f9ebd2" stroke="#c7954a" stroke-width="1.2"/>
+<text class="amber" x="668" y="229" font-size="13" font-weight="700">↓ 纠偏压低</text>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="390" viewBox="0 0 1160 390" role="img">
+  <title>逻辑位置经块表映射到非连续物理缓存页</title>
+  <defs>
+    <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#163e3b"/>
+    </marker>
+    <style>
+      .t-title { font-family: 'PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #163e3b; font-size: 24px; font-weight: 700; }
+      .t-sub { font-family: 'PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #3b5e59; font-size: 14.5px; }
+      .t-h { font-family: 'PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #163e3b; font-size: 15px; font-weight: 700; }
+      .t-b { font-family: 'PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #234742; font-size: 13px; }
+      .t-code { font-family: 'SFMono-Regular',Menlo,Consolas,monospace; fill: #163e3b; font-size: 13px; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect width="1160" height="390" rx="18" fill="#f4f8f7"/>
+  <text x="36" y="44" class="t-title">从逻辑位置到物理显存页：主 Attention 如何真正取数</text>
+  <text x="36" y="68" class="t-sub">逻辑上相邻的入选历史，在显存分页池中往往分散在不同物理页；测访存收益要数“实际读了多少不同页”。</text>
+
+  <!-- Step 1 -->
+  <rect x="36" y="102" width="236" height="222" rx="12" fill="#ffffff" stroke="#b8d4cc" stroke-width="1.5"/>
+  <text x="54" y="130" class="t-h">1. 逻辑入选位置</text>
+  <text x="54" y="156" class="t-b">假设每页存 4 个条目</text>
+  <rect x="54" y="174" width="200" height="36" rx="7" fill="#e3f1ed"/>
+  <text x="66" y="197" class="t-code">逻辑位置 2 → 块0, 偏2</text>
+  <rect x="54" y="220" width="200" height="36" rx="7" fill="#e3f1ed"/>
+  <text x="66" y="243" class="t-code">逻辑位置 5 → 块1, 偏1</text>
+  <rect x="54" y="266" width="200" height="36" rx="7" fill="#fff0d9"/>
+  <text x="66" y="289" class="t-code">逻辑位置 9 → 块2, 偏1</text>
+
+  <line x1="272" y1="213" x2="314" y2="213" stroke="#163e3b" stroke-width="2" marker-end="url(#arr4)"/>
+
+  <!-- Step 2 -->
+  <rect x="320" y="102" width="236" height="222" rx="12" fill="#ffffff" stroke="#b8d4cc" stroke-width="1.5"/>
+  <text x="338" y="130" class="t-h">2. 请求块表 (Block Table)</text>
+  <text x="338" y="156" class="t-b">逻辑块号 → 物理页号</text>
+  <rect x="338" y="174" width="200" height="36" rx="7" fill="#f4f8f7" stroke="#b8d4cc"/>
+  <text x="352" y="197" class="t-code">逻辑块 0  →  物理页 #7</text>
+  <rect x="338" y="220" width="200" height="36" rx="7" fill="#f4f8f7" stroke="#b8d4cc"/>
+  <text x="352" y="243" class="t-code">逻辑块 1  →  物理页 #2</text>
+  <rect x="338" y="266" width="200" height="36" rx="7" fill="#f4f8f7" stroke="#b8d4cc"/>
+  <text x="352" y="289" class="t-code">逻辑块 2  →  物理页 #11</text>
+
+  <line x1="556" y1="213" x2="598" y2="213" stroke="#163e3b" stroke-width="2" marker-end="url(#arr4)"/>
+
+  <!-- Step 3 -->
+  <rect x="604" y="102" width="260" height="222" rx="12" fill="#e3f1ed" stroke="#8eb9ad" stroke-width="1.5"/>
+  <text x="622" y="130" class="t-h">3. 显存物理页池 (非连续)</text>
+  <text x="622" y="156" class="t-b">不同请求的页混排在统一池中</text>
+  <rect x="622" y="174" width="224" height="36" rx="7" fill="#ffffff" stroke="#8eb9ad"/>
+  <text x="634" y="197" class="t-code">页 #2  [ · , KV5, · , · ]</text>
+  <rect x="622" y="220" width="224" height="36" rx="7" fill="#ffffff" stroke="#8eb9ad"/>
+  <text x="634" y="243" class="t-code">页 #7  [ · , · , KV2, · ]</text>
+  <rect x="622" y="266" width="224" height="36" rx="7" fill="#fff0d9" stroke="#d9a86c"/>
+  <text x="634" y="289" class="t-code">页 #11 [ · , KV9, · , · ]</text>
+
+  <line x1="864" y1="213" x2="906" y2="213" stroke="#163e3b" stroke-width="2" marker-end="url(#arr4)"/>
+
+  <!-- Step 4 -->
+  <rect x="912" y="102" width="212" height="222" rx="12" fill="#ffffff" stroke="#163e3b" stroke-width="1.6"/>
+  <text x="930" y="130" class="t-h">4. 主核收集与验收</text>
+  <text x="930" y="164" class="t-b">• 按 (页号, 偏移) 取值</text>
+  <text x="930" y="192" class="t-b">• 打乱页号后逻辑输出</text>
+  <text x="930" y="212" class="t-b">  必须与连续内存一致</text>
+  <text x="930" y="244" class="t-b">• 统计实际读到的不同</text>
+  <text x="930" y="264" class="t-b">  页数与页尾空闲碎片</text>
+  <text x="930" y="298" class="t-code">3 条目 → 读 3 个页</text>
+
+  <text x="36" y="362" class="t-sub">验收要点：把每个历史位置的 Value 填成自己的逻辑位置号，打乱块表物理页映射后重跑，输出必须完全不变。</text>
+</svg>

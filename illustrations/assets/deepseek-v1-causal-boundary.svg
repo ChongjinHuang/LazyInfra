@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="440" viewBox="0 0 1160 440" role="img">
+  <title>因果顺序与多文档边界的双重筛选示意</title>
+  <defs>
+    <style>
+      .t-title { font-family: 'PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #163e3b; font-size: 24px; font-weight: 700; }
+      .t-sub { font-family: 'PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #3b5e59; font-size: 14.5px; }
+      .t-h { font-family: 'PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #163e3b; font-size: 15px; font-weight: 700; }
+      .t-b { font-family: 'PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #234742; font-size: 13.5px; }
+      .t-ok { font-family: 'PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #163e3b; font-size: 13.5px; font-weight: 700; }
+      .t-mask { font-family: 'PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #8a4b08; font-size: 13.5px; font-weight: 700; }
+      .t-code { font-family: 'SFMono-Regular',Menlo,Consolas,monospace; fill: #163e3b; font-size: 13.5px; font-weight: 600; }
+      .t-small { font-family: 'PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #4a6b66; font-size: 12.5px; }
+    </style>
+  </defs>
+
+  <rect width="1160" height="440" rx="18" fill="#f4f8f7"/>
+  <text x="36" y="44" class="t-title">因果顺序与多文档边界：当前 Q（位置 3）到底能看到哪些历史？</text>
+  <text x="36" y="68" class="t-sub">假设合法位置的打分（logit）均为 0（均匀加权）；未来位置 4 的 V 故意设为 1000，用来检测是否泄露未来信息。</text>
+
+  <!-- Header Row: Positions & V -->
+  <text x="40" y="114" class="t-h">物理位置 &amp; V</text>
+
+  <rect x="210" y="88" width="116" height="48" rx="8" fill="#ffffff" stroke="#b8d4cc" stroke-width="1.4"/>
+  <text x="268" y="108" text-anchor="middle" class="t-h">位置 0</text>
+  <text x="268" y="127" text-anchor="middle" class="t-code">V = 0</text>
+
+  <rect x="338" y="88" width="116" height="48" rx="8" fill="#ffffff" stroke="#b8d4cc" stroke-width="1.4"/>
+  <text x="396" y="108" text-anchor="middle" class="t-h">位置 1</text>
+  <text x="396" y="127" text-anchor="middle" class="t-code">V = 2</text>
+
+  <rect x="466" y="88" width="116" height="48" rx="8" fill="#ffffff" stroke="#b8d4cc" stroke-width="1.4"/>
+  <text x="524" y="108" text-anchor="middle" class="t-h">位置 2</text>
+  <text x="524" y="127" text-anchor="middle" class="t-code">V = 4</text>
+
+  <rect x="594" y="88" width="128" height="48" rx="8" fill="#e3f1ed" stroke="#163e3b" stroke-width="2"/>
+  <text x="658" y="108" text-anchor="middle" class="t-h">位置 3（当前 Q）</text>
+  <text x="658" y="127" text-anchor="middle" class="t-code">V = 6</text>
+
+  <rect x="734" y="88" width="116" height="48" rx="8" fill="#fff0d9" stroke="#d9a86c" stroke-width="1.4"/>
+  <text x="792" y="108" text-anchor="middle" class="t-mask">位置 4（未来）</text>
+  <text x="792" y="127" text-anchor="middle" class="t-code">V = 1000</text>
+
+  <text x="1002" y="114" text-anchor="middle" class="t-h">位置 3 的加权输出</text>
+
+  <!-- Scenario 1 -->
+  <rect x="36" y="156" width="1088" height="104" rx="12" fill="#ffffff" stroke="#c5ddd6" stroke-width="1.4"/>
+  <text x="54" y="196" class="t-h">场景 1：全在同一文档</text>
+  <text x="54" y="220" class="t-small">检验“因果顺序”边界</text>
+
+  <rect x="210" y="176" width="116" height="64" rx="8" fill="#e3f1ed" stroke="#8eb9ad" stroke-width="1.4"/>
+  <text x="268" y="203" text-anchor="middle" class="t-ok">可见</text>
+  <text x="268" y="224" text-anchor="middle" class="t-small">权重 1/4</text>
+
+  <rect x="338" y="176" width="116" height="64" rx="8" fill="#e3f1ed" stroke="#8eb9ad" stroke-width="1.4"/>
+  <text x="396" y="203" text-anchor="middle" class="t-ok">可见</text>
+  <text x="396" y="224" text-anchor="middle" class="t-small">权重 1/4</text>
+
+  <rect x="466" y="176" width="116" height="64" rx="8" fill="#e3f1ed" stroke="#8eb9ad" stroke-width="1.4"/>
+  <text x="524" y="203" text-anchor="middle" class="t-ok">可见</text>
+  <text x="524" y="224" text-anchor="middle" class="t-small">权重 1/4</text>
+
+  <rect x="594" y="176" width="128" height="64" rx="8" fill="#e3f1ed" stroke="#163e3b" stroke-width="1.6"/>
+  <text x="658" y="203" text-anchor="middle" class="t-ok">可见（自身）</text>
+  <text x="658" y="224" text-anchor="middle" class="t-small">权重 1/4</text>
+
+  <rect x="734" y="176" width="116" height="64" rx="8" fill="#fff0d9" stroke="#d9a86c" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="792" y="203" text-anchor="middle" class="t-mask">屏蔽</text>
+  <text x="792" y="224" text-anchor="middle" class="t-small">未来不可见</text>
+
+  <rect x="876" y="176" width="230" height="64" rx="8" fill="#f4f8f7" stroke="#b8d4cc"/>
+  <text x="991" y="202" text-anchor="middle" class="t-code">(0 + 2 + 4 + 6) / 4 = 3</text>
+  <text x="991" y="225" text-anchor="middle" class="t-small">未来 V 改为 1000 输出仍为 3</text>
+
+  <!-- Scenario 2 -->
+  <rect x="36" y="276" width="1088" height="104" rx="12" fill="#ffffff" stroke="#c5ddd6" stroke-width="1.4"/>
+  <text x="54" y="316" class="t-h">场景 2：位置 0 属前文档</text>
+  <text x="54" y="340" class="t-small">检验“文档归属”边界</text>
+
+  <rect x="210" y="296" width="116" height="64" rx="8" fill="#fff0d9" stroke="#d9a86c" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="268" y="323" text-anchor="middle" class="t-mask">屏蔽</text>
+  <text x="268" y="344" text-anchor="middle" class="t-small">跨文档隔离</text>
+
+  <rect x="338" y="296" width="116" height="64" rx="8" fill="#e3f1ed" stroke="#8eb9ad" stroke-width="1.4"/>
+  <text x="396" y="323" text-anchor="middle" class="t-ok">可见</text>
+  <text x="396" y="344" text-anchor="middle" class="t-small">权重 1/3</text>
+
+  <rect x="466" y="296" width="116" height="64" rx="8" fill="#e3f1ed" stroke="#8eb9ad" stroke-width="1.4"/>
+  <text x="524" y="323" text-anchor="middle" class="t-ok">可见</text>
+  <text x="524" y="344" text-anchor="middle" class="t-small">权重 1/3</text>
+
+  <rect x="594" y="296" width="128" height="64" rx="8" fill="#e3f1ed" stroke="#163e3b" stroke-width="1.6"/>
+  <text x="658" y="323" text-anchor="middle" class="t-ok">可见（自身）</text>
+  <text x="658" y="344" text-anchor="middle" class="t-small">权重 1/3</text>
+
+  <rect x="734" y="296" width="116" height="64" rx="8" fill="#fff0d9" stroke="#d9a86c" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="792" y="323" text-anchor="middle" class="t-mask">屏蔽</text>
+  <text x="792" y="344" text-anchor="middle" class="t-small">未来不可见</text>
+
+  <rect x="876" y="296" width="230" height="64" rx="8" fill="#f4f8f7" stroke="#b8d4cc"/>
+  <text x="991" y="322" text-anchor="middle" class="t-code">(2 + 4 + 6) / 3 = 4</text>
+  <text x="991" y="345" text-anchor="middle" class="t-small">合法集合缩为 {1, 2, 3}</text>
+
+  <text x="36" y="414" class="t-sub">图例：绿底实线框 = 当前 Q 可见并参与 Softmax 归一化；橙底虚线框 = 被掩码屏蔽（不参与加权，也不占分母）。</text>
+</svg>

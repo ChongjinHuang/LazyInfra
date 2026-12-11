@@ -73,6 +73,12 @@ class PlateLibrary:
                 if name in files:
                     raise ValueError(f"Repeated illustration in chapter manifests: {name}")
                 files.add(name)
+                for alias in row.get("file_aliases", []):
+                    if alias in {"", ".", ".."} or Path(alias).name != alias:
+                        raise ValueError(f"Invalid illustration file alias {alias!r} in {path}")
+                    if alias in files:
+                        raise ValueError(f"Repeated illustration filename: {alias}")
+                    files.add(alias)
                 for anchor in [row["anchor_id"], *row.get("anchor_aliases", [])]:
                     if anchor in anchors or not re.fullmatch(r"fig-[A-Za-z0-9]+-\d+-\d+", anchor):
                         raise ValueError(f"Repeated or invalid published figure link: {anchor}")
@@ -102,6 +108,12 @@ class PlateLibrary:
         for file in sorted(files):
             copy_asset(file, output_path(dest, Path("plates") / file.name))
         expected = {file.name for file in files}
+        # Preserve published image URLs using the current illustration's content.
+        for group in self.groups.values():
+            for row in group:
+                for alias in row.get("file_aliases", []):
+                    copy_asset(self.directory / row["file"], output_path(dest, Path("plates") / alias))
+                    expected.add(alias)
         for old in target.iterdir():
             if old.is_file() and old.name not in expected:
                 old.unlink()

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="351" viewBox="0 0 1000 351" role="img" aria-labelledby="title desc">
+  <title id="title">4 ms 的通信，更新真正等了多久？</title>
+  <desc id="desc">教学示意　·　两行共用一把时间尺（毫秒）。先找计算终点，再找通信终点。。从 3 到 6 ms，两件事一起做。只有 6 到 7 ms 的最后一段单独挡住更新。</desc>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="1000" height="351" rx="0" fill="#fbfaf5" stroke="none"/>
+    <rect x="32" y="30" width="6" height="34" rx="2" fill="#9b5217" stroke="none"/>
+    <text x="53" y="57" font-size="32" fill="#173540" text-anchor="start" font-weight="700">4 ms 的通信，更新真正等了多久？</text>
+    <text x="34" y="94" font-size="20" fill="#53666c" text-anchor="start" font-weight="400">教学示意　·　两行共用一把时间尺（毫秒）。先找计算终点，再找通信终点。</text>
+    <text x="148" y="143" font-size="18" fill="#53666c" text-anchor="middle" font-weight="400">0</text>
+    <line x1="148" y1="150" x2="148" y2="269" stroke="#bccdca" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="481" y="143" font-size="18" fill="#53666c" text-anchor="middle" font-weight="400">3</text>
+    <line x1="481" y1="150" x2="481" y2="269" stroke="#bccdca" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="814" y="143" font-size="18" fill="#53666c" text-anchor="middle" font-weight="400">6</text>
+    <line x1="814" y1="150" x2="814" y2="269" stroke="#bccdca" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="925" y="143" font-size="18" fill="#53666c" text-anchor="middle" font-weight="400">7</text>
+    <line x1="925" y1="150" x2="925" y2="269" stroke="#bccdca" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="32" y="187" font-size="19" fill="#173540" text-anchor="start" font-weight="600">反向计算</text>
+    <rect x="148" y="161" width="666" height="40" rx="5" fill="#146c70" stroke="none"/>
+    <text x="481.0" y="188" font-size="17" fill="white" text-anchor="middle" font-weight="600">反向计算持续到 6 ms</text>
+    <rect x="814" y="161" width="111" height="40" rx="5" fill="#9b5217" stroke="none"/>
+    <text x="869.5" y="188" font-size="17" fill="white" text-anchor="middle" font-weight="600">等结果</text>
+    <text x="32" y="246" font-size="19" fill="#173540" text-anchor="start" font-weight="600">合并梯度</text>
+    <rect x="481" y="220" width="333" height="40" rx="5" fill="#316486" stroke="none"/>
+    <text x="647.5" y="247" font-size="17" fill="white" text-anchor="middle" font-weight="600">与计算同时执行 · 3 ms</text>
+    <rect x="814" y="220" width="111" height="40" rx="5" fill="#9b5217" stroke="none"/>
+    <text x="869.5" y="247" font-size="17" fill="white" text-anchor="middle" font-weight="600">余 1 ms</text>
+    <line x1="34" y1="288" x2="966" y2="288" stroke="#bccdca" stroke-width="1.5"/>
+    <text x="34" y="325" font-size="19" fill="#146c70" text-anchor="start" font-weight="600">从 3 到 6 ms，两件事一起做。只有 6 到 7 ms 的最后一段单独挡住更新。</text>
+  </g>
+</svg>

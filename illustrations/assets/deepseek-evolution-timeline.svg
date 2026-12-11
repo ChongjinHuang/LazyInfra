@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img">
+  <title>DeepSeek V1 到 V4.1 架构演进总览</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#163e3b"/>
+    </marker>
+    <style>
+      .t-title { font-family: 'PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #163e3b; font-size: 26px; font-weight: 700; }
+      .t-sub { font-family: 'PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #3b5e59; font-size: 15px; font-weight: 400; }
+      .t-ver { font-family: 'PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #163e3b; font-size: 16px; font-weight: 700; }
+      .t-tag { font-family: 'PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #163e3b; font-size: 13px; font-weight: 600; }
+      .t-body { font-family: 'PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #2b4c47; font-size: 12.5px; font-weight: 400; }
+      .t-axis { font-family: 'PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #163e3b; font-size: 14px; font-weight: 700; }
+      .t-note { font-family: 'PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #4a6b66; font-size: 13px; font-weight: 400; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="560" rx="18" fill="#f4f8f7"/>
+  <text x="36" y="46" class="t-title">DeepSeek V1 → V4.1：沿四条工程主线的架构演进</text>
+  <text x="36" y="72" class="t-sub">每一代并非推倒重来，而是针对“长上下文显存/算力、MoE 负载均衡、深层残差稳定、推理吞吐”精准动刀。</text>
+
+  <!-- Row 1: 4 core attention/KV turning points -->
+  <rect x="36" y="96" width="1128" height="222" rx="14" fill="#ffffff" stroke="#c5ddd6" stroke-width="1.5"/>
+  <text x="56" y="124" class="t-axis">主线 A：长上下文历史缓存与注意力（四个关键拐点）</text>
+
+  <!-- Card 1: V1 / GQA -->
+  <rect x="56" y="142" width="196" height="156" rx="10" fill="#f4f8f7" stroke="#b8d4cc" stroke-width="1.2"/>
+  <text x="70" y="168" class="t-ver">V1 (基准对照)</text>
+  <rect x="70" y="178" width="90" height="24" rx="6" fill="#e3f1ed"/>
+  <text x="80" y="195" class="t-tag">Dense + GQA</text>
+  <text x="70" y="222" class="t-body">同组 Q 头共享 KV 头</text>
+  <text x="70" y="242" class="t-body">32K 教学例单层:</text>
+  <text x="70" y="262" class="t-tag">128 MiB / 序列</text>
+  <text x="70" y="284" class="t-note">全量扫描所有历史</text>
+
+  <line x1="252" y1="220" x2="274" y2="220" stroke="#163e3b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Card 2: V2 MLA -->
+  <rect x="278" y="142" width="204" height="156" rx="10" fill="#e3f1ed" stroke="#8eb9ad" stroke-width="1.4"/>
+  <text x="292" y="168" class="t-ver">V2：拐点 1</text>
+  <rect x="292" y="178" width="128" height="24" rx="6" fill="#ffffff"/>
+  <text x="302" y="195" class="t-tag">MLA 低秩压缩</text>
+  <text x="292" y="222" class="t-body">压窄每条历史表示宽度</text>
+  <text x="292" y="242" class="t-body">512 latent + 64 RoPE:</text>
+  <text x="292" y="262" class="t-tag">36 MiB（降约 72%）</text>
+  <text x="292" y="284" class="t-note">投影可吸收，仍全量扫</text>
+
+  <line x1="482" y1="220" x2="504" y2="220" stroke="#163e3b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Card 3: V3.2 DSA -->
+  <rect x="508" y="142" width="204" height="156" rx="10" fill="#e3f1ed" stroke="#8eb9ad" stroke-width="1.4"/>
+  <text x="522" y="168" class="t-ver">V3.2：拐点 2</text>
+  <rect x="522" y="178" width="142" height="24" rx="6" fill="#ffffff"/>
+  <text x="532" y="195" class="t-tag">DSA 稀疏检索</text>
+  <text x="522" y="222" class="t-body">轻量索引器挑 top-k 位置</text>
+  <text x="522" y="242" class="t-body">32K 选 2048 仅精算:</text>
+  <text x="522" y="262" class="t-tag">1/16 原粒度历史</text>
+  <text x="522" y="284" class="t-note">减少主核计算，KV 全留</text>
+
+  <line x1="712" y1="220" x2="734" y2="220" stroke="#163e3b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Card 4: V4 CSA/HCA -->
+  <rect x="738" y="142" width="200" height="156" rx="10" fill="#fff0d9" stroke="#d9a86c" stroke-width="1.4"/>
+  <text x="752" y="168" class="t-ver">V4：拐点 3</text>
+  <rect x="752" y="178" width="142" height="24" rx="6" fill="#ffffff"/>
+  <text x="762" y="195" class="t-tag">CSA / HCA + SWA</text>
+  <text x="752" y="222" class="t-body">远端历史压成摘要池</text>
+  <text x="752" y="242" class="t-body">近端保留宽 128 滑窗</text>
+  <text x="752" y="262" class="t-tag">shared-KV + Sink</text>
+  <text x="752" y="284" class="t-note">条目变少且两路联合归一</text>
+
+  <line x1="938" y1="220" x2="960" y2="220" stroke="#163e3b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Card 5: V4.1 CSA2 + CED -->
+  <rect x="964" y="142" width="182" height="156" rx="10" fill="#fff0d9" stroke="#d9a86c" stroke-width="1.6"/>
+  <text x="978" y="168" class="t-ver">V4.1：拐点 4</text>
+  <rect x="978" y="178" width="146" height="24" rx="6" fill="#ffffff"/>
+  <text x="988" y="195" class="t-tag">CED + CSA2 + FP4</text>
+  <text x="978" y="222" class="t-body">跨层共享源层全局 KV</text>
+  <text x="978" y="242" class="t-body">Full / Reindex / Reuse</text>
+  <text x="978" y="262" class="t-tag">890 B/token 全局</text>
+  <text x="978" y="284" class="t-note">编码器产出 + 分层索引</text>
+
+  <!-- Row 2: 3 parallel system/architecture axes -->
+  <!-- Box B: MoE & Training -->
+  <rect x="36" y="336" width="364" height="190" rx="14" fill="#ffffff" stroke="#c5ddd6" stroke-width="1.5"/>
+  <text x="56" y="366" class="t-axis">主线 B：MoE 专家与训练系统</text>
+  <text x="56" y="394" class="t-body">• <tspan font-weight="700">DeepSeekMoE</tspan>：细粒度路由专家 + 共享专家</text>
+  <text x="56" y="420" class="t-body">• <tspan font-weight="700">V3 路由偏置</tspan>：无辅助 Loss 均衡，选路/加权分离</text>
+  <text x="56" y="446" class="t-body">• <tspan font-weight="700">V3 FP8 + DualPipe</tspan>：细粒度缩放 + 双向流水重叠</text>
+  <text x="56" y="472" class="t-body">• <tspan font-weight="700">V4 MegaMoE</tspan>：专家按波次就绪即算，减少空等</text>
+  <text x="56" y="502" class="t-note">目标：扩大总参数量，同时压低通信与气泡开销</text>
+
+  <!-- Box C: Residual & Optimizer -->
+  <rect x="418" y="336" width="364" height="190" rx="14" fill="#ffffff" stroke="#c5ddd6" stroke-width="1.5"/>
+  <text x="438" y="366" class="t-axis">主线 C：残差连接与优化器</text>
+  <text x="438" y="394" class="t-body">• <tspan font-weight="700">V4 mHC</tspan>：单残差扩为多流，双随机矩阵保稳定</text>
+  <text x="438" y="420" class="t-body">• <tspan font-weight="700">V4.1 Single-Pass mHC</tspan>：读门前移一层，省访存</text>
+  <text x="438" y="446" class="t-body">• <tspan font-weight="700">V4 / V4.1 Muon</tspan>：矩阵更新正交化，防止单方向独占</text>
+  <text x="438" y="472" class="t-body">• <tspan font-weight="700">V4.1 Engram</tspan>：n-gram 哈希查表，预取条件记忆</text>
+  <text x="438" y="502" class="t-note">目标：提升深层表达力与收敛效率，不拖慢访存</text>
+
+  <!-- Box D: Decoding & Post-training -->
+  <rect x="800" y="336" width="364" height="190" rx="14" fill="#ffffff" stroke="#c5ddd6" stroke-width="1.5"/>
+  <text x="820" y="366" class="t-axis">主线 D：多词预测、推理与部署</text>
+  <text x="820" y="394" class="t-body">• <tspan font-weight="700">V3 MTP</tspan>：单位置预测多步，兼作推理草稿</text>
+  <text x="820" y="420" class="t-body">• <tspan font-weight="700">R1 / V3.1</tspan>：推理 RL 采数据回 V3-Base 重做 SFT</text>
+  <text x="820" y="446" class="t-body">• <tspan font-weight="700">V4.1 DSpark / DFlash</tspan>：并行起草 + 置信度调度</text>
+  <text x="820" y="472" class="t-body">• <tspan font-weight="700">V4.1 SWA 有界重放</tspan>：前缀命中后局部快速恢复</text>
+  <text x="820" y="502" class="t-note">目标：提高单请求解码速度与在线前缀复用率</text>
+</svg>

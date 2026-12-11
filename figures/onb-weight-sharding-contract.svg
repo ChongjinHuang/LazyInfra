@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 472" role="img" aria-labelledby="title desc">
+  <title id="title">权重分片正反例：SwiGLU 门控前馈行配对与 GQA/KDA 头组哨兵值切分</title>
+  <desc id="desc">上半部分对比 SwiGLU 的 gate 与 up 权重（各 4×3）在 TP=2 下的正确配对切分（R0 持 g0,g1,u0,u1 得局部输出 77.7744，R1 持 g2,g3,u2,u3 得 885.6838，归约得 963.4582）与错误拼接平分（R0 全拿 gate、R1 全拿 up，形状合法但门控乘积全错）。下半部分展示 4 个 Q 头、2 个 K 头、2 个 V 头使用行号哨兵值 10..13、20..21、30..31 校验 TP=2 按头组切分，并警示导入与导出共用错置换会造成往返假通过。</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#225d4e"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#9a4a3a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font: 12.5px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17372f; }
+    .title { font-size: 16px; font-weight: 700; }
+    .head { font-size: 14px; font-weight: 700; }
+    .code { font-family: ui-monospace, Menlo, "PingFang SC", monospace; font-size: 11.5px; font-weight: 600; }
+    .small { font-size: 11.5px; fill: #4e6059; }
+    .center { text-anchor: middle; dominant-baseline: central; }
+    .green { fill: #225d4e; font-weight: 700; }
+    .accent { fill: #9a4a3a; font-weight: 700; }
+    .amber { fill: #8c5a1f; font-weight: 700; }
+    .panel { fill: #ffffff; stroke: #c2d4ca; stroke-width: 1.4; }
+    .g-row { fill: #dfefe6; stroke: #5d947c; stroke-width: 1.1; }
+    .u-row { fill: #fcf1df; stroke: #c08c47; stroke-width: 1.1; }
+    .q-row { fill: #edf3f5; stroke: #7697aa; stroke-width: 1.1; }
+    .k-row { fill: #dfefe6; stroke: #5d947c; stroke-width: 1.1; }
+    .v-row { fill: #fcf1df; stroke: #c08c47; stroke-width: 1.1; }
+    .bad { fill: #fbece8; stroke: #c9897b; stroke-width: 1.4; }
+    .good { fill: #f1f8f4; stroke: #5d947c; stroke-width: 1.4; }
+    .edge { fill: none; stroke: #225d4e; stroke-width: 1.8; marker-end: url(#arr); }
+    .edge-r { fill: none; stroke: #9a4a3a; stroke-width: 1.8; marker-end: url(#arr-r); }
+  </style>
+
+  <rect x="1" y="1" width="898" height="470" rx="10" fill="#f4f8f3" stroke="#c7d6cc"/>
+  <text class="title" x="24" y="29">从全局逻辑坐标到本地 Rank 行号：SwiGLU 与 GQA/KDA 分片正反例</text>
+
+  <!-- Top Panel: SwiGLU -->
+  <rect class="panel" x="20" y="44" width="860" height="206" rx="8"/>
+  <text class="head" x="36" y="67">A. 门控前馈层（SwiGLU，隐藏维 3、中间维 4，TP=2）—— 同号 gate 与 up 通道必须在同一张卡</text>
+
+  <!-- Global Gate & Up -->
+  <text class="small center" x="92" y="90">源 gate (4×3) 首列</text>
+  <rect class="g-row" x="38" y="100" width="108" height="22" rx="3"/><text class="code center" x="92" y="111">g0 = 1</text>
+  <rect class="g-row" x="38" y="124" width="108" height="22" rx="3"/><text class="code center" x="92" y="135">g1 = 2</text>
+  <rect class="g-row" x="38" y="148" width="108" height="22" rx="3"/><text class="code center" x="92" y="159">g2 = 3</text>
+  <rect class="g-row" x="38" y="172" width="108" height="22" rx="3"/><text class="code center" x="92" y="183">g3 = 4</text>
+
+  <text class="small center" x="216" y="90">源 up (4×3) 首列</text>
+  <rect class="u-row" x="162" y="100" width="108" height="22" rx="3"/><text class="code center" x="216" y="111">u0 = 10</text>
+  <rect class="u-row" x="162" y="124" width="108" height="22" rx="3"/><text class="code center" x="216" y="135">u1 = 20</text>
+  <rect class="u-row" x="162" y="148" width="108" height="22" rx="3"/><text class="code center" x="216" y="159">u2 = 30</text>
+  <rect class="u-row" x="162" y="172" width="108" height="22" rx="3"/><text class="code center" x="216" y="183">u3 = 40</text>
+  <text class="small" x="38" y="213">测试输入 x = [1, 0, 0]（仅读首列）</text>
+  <text class="small" x="38" y="230">down 首行 = [1, 2, 3, 4]，其余为 0</text>
+
+  <!-- Arrow to Right Good -->
+  <path class="edge" d="M276 142 H320"/>
+  <rect class="good" x="326" y="84" width="276" height="152" rx="6"/>
+  <text class="green center" x="464" y="102">✓ 正确：按通道对切分两分支</text>
+  <text class="code" x="340" y="126">R0: [g0, g1 | u0, u1]</text>
+  <text class="small" x="340" y="144">h0=7.3106, h1=35.2319 → 局部和 77.7744</text>
+  <text class="code" x="340" y="170">R1: [g2, g3 | u2, u3]</text>
+  <text class="small" x="340" y="188">h2=85.7317, h3=157.1222 → 局部和 885.6838</text>
+  <text class="code green" x="340" y="216">AllReduce SUM = 963.4582（精确对齐单卡）</text>
+
+  <!-- Right Bad (contrasted side-by-side) -->
+  <text class="small accent center" x="612" y="156">vs</text>
+  <rect class="bad" x="622" y="84" width="244" height="152" rx="6"/>
+  <text class="accent center" x="744" y="102">✗ 反例：整体拼接后直接对半切</text>
+  <text class="code" x="636" y="128">R0: [g0, g1 | g2, g3]（全 gate）</text>
+  <text class="small" x="636" y="146">误算 SiLU(g0)·g2, SiLU(g1)·g3</text>
+  <text class="code" x="636" y="172">R1: [u0, u1 | u2, u3]（全 up）</text>
+  <text class="small" x="636" y="190">形状 [4,3] 完全合法，却不报错</text>
+  <text class="small accent" x="636" y="216">必须用独立前向验证，不能只验 shape</text>
+
+  <!-- Bottom Panel: GQA / KDA Head-Group Sharding -->
+  <rect class="panel" x="20" y="262" width="860" height="194" rx="8"/>
+  <text class="head" x="36" y="285">B. GQA / KDA 头组切分与哨兵值校验（4 Q 头 + 2 K 头 + 2 V 头，TP=2）</text>
+
+  <!-- Source rows with sentinels -->
+  <text class="small" x="36" y="309">源张量首列写入互异哨兵值（区分行号）</text>
+  <rect class="q-row" x="36" y="320" width="52" height="28" rx="4"/><text class="code center" x="62" y="334">Q0:10</text>
+  <rect class="q-row" x="92" y="320" width="52" height="28" rx="4"/><text class="code center" x="118" y="334">Q1:11</text>
+  <rect class="q-row" x="148" y="320" width="52" height="28" rx="4"/><text class="code center" x="174" y="334">Q2:12</text>
+  <rect class="q-row" x="204" y="320" width="52" height="28" rx="4"/><text class="code center" x="230" y="334">Q3:13</text>
+  <rect class="k-row" x="260" y="320" width="52" height="28" rx="4"/><text class="code center" x="286" y="334">K0:20</text>
+  <rect class="k-row" x="316" y="320" width="52" height="28" rx="4"/><text class="code center" x="342" y="334">K1:21</text>
+  <rect class="v-row" x="372" y="320" width="52" height="28" rx="4"/><text class="code center" x="398" y="334">V0:30</text>
+  <rect class="v-row" x="428" y="320" width="52" height="28" rx="4"/><text class="code center" x="454" y="334">V1:31</text>
+
+  <!-- Correct split -->
+  <path class="edge" d="M484 334 H514"/>
+  <rect class="good" x="518" y="298" width="348" height="72" rx="6"/>
+  <text class="green" x="530" y="317">✓ 按头组归属切分（glm5_next KDA / GQA 同理）</text>
+  <text class="code" x="530" y="338">R0: [10, 11, 20, 30]  (Q0, Q1, K0, V0)</text>
+  <text class="code" x="530" y="357">R1: [12, 13, 21, 31]  (Q2, Q3, K1, V1)</text>
+
+  <!-- Wrong flat split & roundtrip trap -->
+  <rect class="bad" x="36" y="378" width="444" height="64" rx="6"/>
+  <text class="accent" x="48" y="397">✗ 整体等分反例（形状仍是每卡 4 行，但不配对）：</text>
+  <text class="code" x="48" y="416">R0 = [10, 11, 12, 13] (全 Q)   R1 = [20, 21, 30, 31] (全 K/V)</text>
+  <text class="small" x="48" y="434">每卡局部注意力拿不到配对的 K/V 头，前向数值全错。</text>
+
+  <rect class="bad" x="518" y="378" width="348" height="64" rx="6"/>
+  <text class="accent" x="530" y="397">⚠ 为什么“导入→导出往返一致”不够？</text>
+  <text class="small" x="530" y="420">若导入和导出共用同一个错误置换，文件可完美复原，</text>
+  <text class="small" x="530" y="434">但前向计算始终读错行——必须保留绕过转换器的独立前向！</text>
+</svg>

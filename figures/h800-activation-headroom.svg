@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
+  <title id="title">同样关掉重算，一张 H800 放得下吗？</title>
+  <desc id="desc">单卡实测　·　4B、8B 分别约有 40 亿、80 亿个参数。条形标出框架记录的已分配显存峰值。。4B 取种子 8101，8B 取种子 8209。两组都使用长度 2,048 的输入，每次更新四条样本。</desc>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="1000" height="420" rx="0" fill="#fbfaf5" stroke="none"/>
+    <rect x="32" y="30" width="6" height="34" rx="2" fill="#9b5217" stroke="none"/>
+    <text x="53" y="57" font-size="32" fill="#173540" text-anchor="start" font-weight="700">同样关掉重算，一张 H800 放得下吗？</text>
+    <text x="34" y="94" font-size="20" fill="#53666c" text-anchor="start" font-weight="400">单卡实测　·　4B、8B 分别约有 40 亿、80 亿个参数。条形标出框架记录的已分配显存峰值。</text>
+    <text x="34" y="175" font-size="19" fill="#173540" text-anchor="start" font-weight="600">4B　开重算</text>
+    <rect x="195" y="151" width="600" height="33" rx="5" fill="#e2e8e5" stroke="none"/>
+    <rect x="195" y="151" width="239.89393939393938" height="33" rx="5" fill="#146c70" stroke="none"/>
+    <text x="945" y="175" font-size="20" fill="#173540" text-anchor="end" font-weight="600">31.666 GiB</text>
+    <text x="34" y="228" font-size="19" fill="#173540" text-anchor="start" font-weight="600">4B　关重算</text>
+    <rect x="195" y="204" width="600" height="33" rx="5" fill="#e2e8e5" stroke="none"/>
+    <rect x="195" y="204" width="545.4166666666666" height="33" rx="5" fill="#146c70" stroke="none"/>
+    <text x="945" y="228" font-size="20" fill="#173540" text-anchor="end" font-weight="600">71.995 GiB</text>
+    <text x="34" y="281" font-size="19" fill="#173540" text-anchor="start" font-weight="600">8B　开重算</text>
+    <rect x="195" y="257" width="600" height="33" rx="5" fill="#e2e8e5" stroke="none"/>
+    <rect x="195" y="257" width="468.2727272727272" height="33" rx="5" fill="#146c70" stroke="none"/>
+    <text x="945" y="281" font-size="20" fill="#173540" text-anchor="end" font-weight="600">61.812 GiB</text>
+    <text x="34" y="334" font-size="19" fill="#173540" text-anchor="start" font-weight="600">8B　关重算</text>
+    <text x="195" y="334" font-size="20" fill="#9b5217" text-anchor="start" font-weight="400">显存不足，训练中断；没有可比较的完整峰值。</text>
+    <text x="195" y="133" font-size="16" fill="#53666c" text-anchor="start" font-weight="400">0</text>
+    <text x="795" y="133" font-size="16" fill="#53666c" text-anchor="end" font-weight="400">单卡容量 79.2 GiB</text>
+    <line x1="34" y1="357" x2="966" y2="357" stroke="#bccdca" stroke-width="1.5"/>
+    <text x="34" y="394" font-size="19" fill="#146c70" text-anchor="start" font-weight="600">4B 取种子 8101，8B 取种子 8209。两组都使用长度 2,048 的输入，每次更新四条样本。</text>
+  </g>
+</svg>

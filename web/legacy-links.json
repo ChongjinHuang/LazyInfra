@@ -22,7 +22,24 @@
     "collectives": "communication.html#topic-6-1",
     "scale-out": "optimization.html#topic-22-3",
     "rl-objectives": "rl.html#topic-19-3",
-    "rl-runtime": "agent-rollout.html#topic-20-2"
+    "rl-runtime": "agent-rollout.html#topic-20-2",
+    "inference-systems": "16-inference-systems.html",
+    "training-onboarding": "24-training-onboarding.html"
+  },
+  "page_anchors": {
+    "training-onboarding.html#topic-24-1": "topic-24-2",
+    "training-onboarding.html#topic-24-2": "topic-24-3",
+    "training-onboarding.html#topic-24-3": "topic-24-4"
+  },
+  "source_links": {
+    "finetuning.md#181-sft-数据构造与-loss-masking": "topic-18-1",
+    "training-onboarding.md#241-三仓接入清单权重归属与分片契约": "topic-24-2",
+    "training-onboarding.md#242-从-cpu单卡到多机对齐失败案例与恢复": "topic-24-3",
+    "training-onboarding.md#243-启动排障nanloss-爆炸与性能证据": "topic-24-4",
+    "training-onboarding.md#qwen-flash-next-的并行约束": "topic-24-2-qwen-flash-next-并行约束",
+    "training-onboarding.md#rs-生命周期与-cpu-reuse-的实验证据": "topic-24-4-异步-reducescatter-与-cpu-暂存生命周期",
+    "training-onboarding.md#从全局权重追到每张卡的行号": "topic-24-2-权重分片与本地行号",
+    "training-onboarding.md#沿优化器状态追到第二步": "topic-24-3-沿优化器状态追到第二步"
   },
   "sections": {
     "topic-0-1": [
@@ -82,7 +99,7 @@
       "topic-12-4"
     ],
     "topic-2-6": [
-      "inference-systems.html",
+      "16-inference-systems.html",
       "topic-15-1"
     ],
     "topic-3-1": [
@@ -191,23 +208,23 @@
     ],
     "topic-8-2": [
       "training-onboarding.html",
-      "topic-24-1"
+      "topic-24-2"
     ],
     "topic-8-3": [
       "training-onboarding.html",
-      "topic-24-2"
+      "topic-24-3"
     ],
     "topic-8-4": [
       "training-onboarding.html",
-      "topic-24-2"
+      "topic-24-3"
     ],
     "topic-8-5": [
       "training-onboarding.html",
-      "topic-24-3"
+      "topic-24-4"
     ],
     "topic-8-6": [
       "training-onboarding.html",
-      "topic-24-3"
+      "topic-24-5"
     ],
     "topic-9-1": [
       "rl-onboarding.html",
@@ -312,11 +329,11 @@
     "fig-6-2-1": "fig-6-2-8",
     "fig-6-6-5": "topic-22-4-验收口径与失败回退",
     "fig-7-3-6": "fig-7-3-5",
-    "fig-8-1-3": "topic-24-1-实际调用入口",
-    "fig-8-3-1": "topic-24-2",
-    "fig-8-4-1": "topic-24-2",
-    "fig-8-4-4": "topic-24-2-沿优化器状态追到第二步",
-    "fig-8-5-1": "topic-24-3",
+    "fig-8-1-3": "topic-24-1-训练栈职责与调用入口",
+    "fig-8-3-1": "topic-24-3",
+    "fig-8-4-1": "topic-24-3",
+    "fig-8-4-4": "topic-24-3-沿优化器状态追到第二步",
+    "fig-8-5-1": "topic-24-4",
     "fig-9-1-2": "fig-9-1-4",
     "fig-9-1-6": "rl-onboarding-scheduling-reference",
     "fig-9-1-7": "fig-9-1-1",
@@ -412,25 +429,26 @@
     "topic-2-4-量化尺度和矩阵乘路径": "topic-14-1-量化尺度怎样决定码值",
     "topic-2-4-问-transformer-engine-如何支持-fp8-xlm-三仓这次实际用上了吗": "topic-14-2-问-transformer-engine-如何支持-fp8-xlm-三仓这次实际用上了吗",
     "topic-2-5-手写-softmax-一行留在寄存器里": "topic-12-4-练习-检查-35-列-softmax-的尾部",
-    "topic-2-6-cache-aware-路由怎样避免热点实例越忙越热": "topic-16-2-cache-aware-路由怎样避免热点实例越忙越热",
-    "topic-2-6-cache-aware-路由怎样避免热点实例越忙越热-进阶-真实系统的成本与版本": "topic-16-2-cache-aware-路由怎样避免热点实例越忙越热-进阶-真实系统的成本与版本",
-    "topic-2-6-deepep-用带宽还是用启动延迟换时间": "topic-16-1-deepep-用带宽还是用启动延迟换时间",
-    "topic-2-6-deepep-用带宽还是用启动延迟换时间-进阶-deepep-v1-的两条路径": "topic-16-1-deepep-用带宽还是用启动延迟换时间-进阶-deepep-v1-的两条路径",
-    "topic-2-6-从缓存仿真推到并行与-p-d-配比": "topic-16-3-从请求负载估算-p-d-配比",
-    "topic-2-6-从缓存仿真推到并行与-p-d-配比-用负载仿真选择-p-d-配置": "topic-16-3-从请求负载估算-p-d-配比-用服务率筛选-p-d-配置",
-    "topic-2-6-从缓存仿真推到并行与-p-d-配比-问-面经里的-tile-cache-指什么": "topic-16-2-问-面经里的-tile-cache-指什么",
+    "topic-2-6-cache-aware-路由怎样避免热点实例越忙越热": "topic-16-2-缓存感知路由",
+    "topic-2-6-cache-aware-路由怎样避免热点实例越忙越热-进阶-真实系统的成本与版本": "topic-16-2-缓存感知路由-dynamo-路由代价函数",
+    "topic-2-6-deepep-用带宽还是用启动延迟换时间": "topic-16-4-deepep-v1-双路径",
+    "topic-2-6-deepep-用带宽还是用启动延迟换时间-进阶-deepep-v1-的两条路径": "topic-16-4-deepep-v1-双路径",
+    "topic-2-6-从缓存仿真推到并行与-p-d-配比": "topic-16-3-p-d-容量规划",
+    "topic-2-6-从缓存仿真推到并行与-p-d-配比-用负载仿真选择-p-d-配置": "topic-16-3-p-d-容量规划",
+    "topic-2-6-从缓存仿真推到并行与-p-d-配比-问-面经里的-tile-cache-指什么": "topic-16-2-缓存感知路由",
     "topic-4-1-rope-在一个-head-内怎样编码位置": "topic-2-2-rope-在一个-head-内怎样编码位置",
     "topic-4-2-专家容量-溢出与最慢设备": "topic-3-3-专家容量-溢出与最慢设备",
     "topic-4-2-固定路由后的反向与实现检查": "topic-3-2-固定路由后的反向与实现检查",
     "topic-4-2-问-专家有-256-个-top-k-6-时-allgather-一定比-alltoall-浪费吗": "topic-9-2-问-专家有-256-个-top-k-6-时-allgather-一定比-alltoall-浪费吗",
     "topic-4-5-glm-5-3-与-glm-5-3-flash": "topic-5-2-3-glm-5-3-与-glm-5-3-flash",
-    "topic-4-5-kimi-k2-与-kimi-linear": "topic-5-2-5-kimi-k2-与-kimi-linear",
+    "topic-4-5-kimi-k2-与-kimi-linear": "topic-5-2-5-kimi-家族谱系总览-k2-kimi-linear-k3-k3-1-pro",
     "topic-4-5-minimax-lightning-attention-与-msa": "topic-5-2-4-minimax-lightning-attention-与-msa",
     "topic-4-5-u1-从图片网格到-und-gen-查询": "topic-5-2-6-u1-从图片网格到-und-gen-查询",
     "topic-4-5-初代-glm-的自回归填空怎样改变训练掩码": "topic-5-2-3-初代-glm-的自回归填空怎样改变训练掩码",
     "topic-4-5-问-42-层之前会切图吗-二维或三轴-rope-是否操作像素": "topic-5-2-6-问-u1-8b-mot-的-42-层之前会切图吗-三轴-rope-是否操作像素",
     "topic-4-5-问-duplicate-在-gen-后面-就能判断-duplicated_for_und-是否生效吗": "topic-5-2-6-问-duplicate-在-gen-后面-就能判断-duplicated_for_und-是否生效吗",
-    "topic-4-5-问-gen-是逐-token-生成吗-怎样控制输出长宽-历史能看到哪些图像状态": "topic-5-2-6-问-gen-是逐-token-生成吗-怎样控制输出长宽-历史能看到哪些图像状态",
+    "topic-4-5-问-gen-是逐-token-生成吗-怎样控制输出长宽-历史能看到哪些图像状态": "topic-5-2-6-u1-从图片网格到-und-gen-查询",
+    "topic-5-2-6-问-gen-是逐-token-生成吗-怎样控制输出长宽-历史能看到哪些图像状态": "topic-5-2-6-u1-从图片网格到-und-gen-查询",
     "topic-4-5-问-u1-8b-mot-的-42-层之前会切图吗-三轴-rope-是否操作像素": "topic-5-2-6-问-u1-8b-mot-的-42-层之前会切图吗-三轴-rope-是否操作像素",
     "topic-4-6-glm-5-3-flash-的-xlm-纵切": "topic-23-3-组合-a-qwen3-next-接入-swift-bridge-与-megatron-core",
     "topic-4-6-三种组合怎样分工": "topic-23-3-三种组合怎样分工",
@@ -457,9 +475,9 @@
     "topic-6-1-问-两套训练同为-32k-能直接比每步时间和-mfu-吗": "topic-21-2-问-两套训练同为-32k-能直接比每步时间和-mfu-吗",
     "topic-7-1-问-预训练-sft-和-rollout-的-loss-分别算哪些-token-推理也要-padding-吗": "topic-19-2-问-预训练-sft-和在线-rl-更新分别对哪些-token-算损失-rollout-推理也要-padding-吗",
     "topic-7-3-dpo-从偏好概率得到训练目标": "topic-19-1-dpo-从偏好概率得到训练目标",
-    "topic-7-3-扩展-学生前缀上的教师监督": "topic-20-3-扩展-学生前缀上的教师监督",
-    "topic-7-4-从一次提交恢复训练": "topic-20-4-从一次提交恢复训练",
-    "topic-7-4-问-opd-主线-先跑通-rl-与-rl-scaling-在技术上是什么分工": "topic-20-3-问-opd-主线-先跑通-rl-与-rl-scaling-在技术上是什么分工",
+    "topic-7-3-扩展-学生前缀上的教师监督": "topic-20-4-opd-的核心原理-对着学生草稿逐字批改",
+    "topic-7-4-从一次提交恢复训练": "topic-20-3-对症下药-原子提交边界与四步重启顺序",
+    "topic-7-4-问-opd-主线-先跑通-rl-与-rl-scaling-在技术上是什么分工": "topic-20-4-为什么需要-opd-如何从现有-rl-基建平滑过渡",
     "topic-7-5-第二轮采样如何证明权重生效": "topic-25-2-第二轮采样如何证明权重生效",
     "topic-9-2-重试后如何保证一个任务只贡献一份有效样本": "topic-25-3-重试后如何保证每个逻辑槽位只贡献一份有效样本",
     "topic-9-4-问-四个答案都正确-grpo-的组内优势还可能非零吗": "topic-25-5-四个答案都正确-怎么算组内优势",
@@ -467,6 +485,12 @@
     "topic-a-3-历史提问与可复查边界": "topic-a-2-历史提问与可复查边界",
     "topic-a-3-复盘例题-历史-mot-生命周期变化": "topic-a-2-复盘例题-历史-mot-生命周期变化",
     "topic-a-3-证据入口与范围": "topic-a-2-证据入口与范围",
+    "topic-4-4-xlm-的三种-cp-实际路径": "topic-5-2-2-xlm-的三种-cp-路径核对",
+    "topic-4-5-2-xlm-的三种-cp-实际路径": "topic-5-2-2-xlm-的三种-cp-路径核对",
+    "topic-4-5-6-问-gen-是逐-token-生成吗-怎样控制输出长宽-历史能看到哪些图像状态": "topic-5-2-6-u1-从图片网格到-und-gen-查询",
+    "topic-5-2-2-xlm-的三种-cp-实际路径": "topic-5-2-2-xlm-的三种-cp-路径核对",
+    "topic-5-2-2-qwen1-5-qwen2-与-qwen2-5-的七十亿参数检查点怎样切头": "topic-5-2-2-qwen2-5-与-qwen3-的-gqa-切头-kv-缓存与-tp-分片",
+    "topic-5-2-2-不同检查点的-kv-与专家布局核验": "topic-5-2-2-稀疏-moe-路由与检查点移植核验",
     "topic-r-5-从第二次更新的偏差回溯第一个错误张量": "topic-r-5-从第二次前向的偏差回溯第一个错误张量"
   }
 }

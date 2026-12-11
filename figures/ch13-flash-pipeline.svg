@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="730" viewBox="0 0 1080 730" role="img" aria-labelledby="title desc">
+  <title id="title">两次矩阵乘都在，单块依赖也都在</title>
+  <desc id="desc">一个KV块先与Q相乘得到分数，经掩码和在线归一化得到未归一化权重，再乘V更新分子；最终除以整行分母。异步流水可使下一块搬运、当前矩阵乘、另一已产出分数的行组softmax交错。图不是实测时间线。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#377BC4" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#258C83" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#B87418" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#304D63" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1080" height="730" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
+  <text x="40" y="57" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#18354D" text-anchor="start">两次矩阵乘都在，单块依赖也都在</text>
+  <text x="40" y="100" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">上半图追踪同一 KV 块；下半图说明不同任务怎样交错。</text>
+  <rect x="40" y="145" width="220" height="163" rx="14" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="150" y="189" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#18354D" text-anchor="middle">① QKᵀ / √d</text>
+  <text x="150" y="238" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="middle">矩阵乘 1</text>
+  <text x="150" y="271" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="middle">得到分数块 S</text>
+  <rect x="300" y="145" width="220" height="163" rx="14" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="410" y="189" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#18354D" text-anchor="middle">② 掩码 + 指数</text>
+  <text x="410" y="238" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="middle">更新行基准与 ℓ</text>
+  <text x="410" y="271" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="middle">得到同基准权重</text>
+  <rect x="560" y="145" width="220" height="163" rx="14" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="670" y="189" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#18354D" text-anchor="middle">③ 权重 × V</text>
+  <text x="670" y="238" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="middle">矩阵乘 2</text>
+  <text x="670" y="271" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="middle">更新加权和 u</text>
+  <rect x="820" y="145" width="220" height="163" rx="14" fill="#EAF7F4" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="930" y="189" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#18354D" text-anchor="middle">④ 全部块完成</text>
+  <text x="930" y="238" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="middle">O = u / ℓ</text>
+  <text x="930" y="271" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="middle">LSE = m + lnℓ</text>
+  <path d="M264 225 L293 225" fill="none" stroke="#377BC4" stroke-width="2.1" marker-end="url(#arrow-blue)" />
+  <path d="M524 225 L553 225" fill="none" stroke="#377BC4" stroke-width="2.1" marker-end="url(#arrow-blue)" />
+  <path d="M784 225 L813 225" fill="none" stroke="#377BC4" stroke-width="2.1" marker-end="url(#arrow-blue)" />
+  <text x="40" y="354" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#B87418" text-anchor="start">每块 softmax 等本块 S；每块乘 V 等本块权重。</text>
+  <rect x="40" y="395" width="1000" height="235" rx="14" fill="#F7FAFC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="64" y="438" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#18354D" text-anchor="start">可交错的是不同块或行组的工作</text>
+  <rect x="65" y="476" width="290" height="100" rx="10" fill="#FFFFFF" stroke="#258C83" stroke-width="1.5" />
+  <text x="210" y="515" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#258C83" text-anchor="middle">准备下一块</text>
+  <text x="210" y="551" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="middle">异步搬入 K/V</text>
+  <rect x="395" y="476" width="290" height="100" rx="10" fill="#FFFFFF" stroke="#377BC4" stroke-width="1.5" />
+  <text x="540" y="515" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#377BC4" text-anchor="middle">计算当前块</text>
+  <text x="540" y="551" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="middle">异步矩阵乘</text>
+  <rect x="725" y="476" width="290" height="100" rx="10" fill="#FFFFFF" stroke="#B87418" stroke-width="1.5" />
+  <text x="870" y="515" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#B87418" text-anchor="middle">处理已有分数</text>
+  <text x="870" y="551" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="middle">softmax / 行统计</text>
+  <text x="65" y="610" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">缓冲被复用前，必须确认上一位消费者已完成。</text>
+  <text x="40" y="677" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="start">示意只表达依赖与交错机会，不代表实测时长或必然同时完成。</text>
+  <text x="40" y="711" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="start">实际重叠还受指令吞吐、寄存器、共享内存与可驻留 CTA 数约束。</text>
+</svg>
