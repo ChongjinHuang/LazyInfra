@@ -242,7 +242,7 @@
   },
   {
     "section": "25.1",
-    "heading": "问：官方 veRL 的 Megatron 和 FSDP 分别用什么接入？",
+    "heading": "问：官方 veRL 的 Megatron 和 FSDP 分别怎样接入并验证？",
     "file": "rl-7-5-04.webp",
     "caption": "按训练引擎的真实入口识别 Megatron Bridge 或 FSDP 包装路径。两条路径都可在一层特殊投影上用固定输入检查逻辑权重是否对齐。",
     "source": "",
@@ -276,7 +276,7 @@
     "license": "MIT",
     "license_url": "https://github.com/natolambert/rlhf-book/blob/b0926fd5f57c64295a086ebabcd8a04e4c71cce7/LICENSE-CODE",
     "method": "source",
-    "anchor_text": "看图中从动作优势返回策略的虚线",
+    "anchor_text": "看下方策略更新示意图中从动作优势返回策略的虚线",
     "anchor_id": "fig-9-1-3"
   },
   {
@@ -289,7 +289,7 @@
     "license": "本书原创确定性 SVG",
     "license_url": "",
     "method": "svg",
-    "anchor_text": "图中蓝色和橙色分别标出旧版和新版的合格区间",
+    "anchor_text": "图中蓝色和橙色分别标出了旧版和新版的合格区间",
     "anchor_id": "fig-9-1-4",
     "alt": "两版评分为 −0.69315 与 −0.64440，各容差 ±0.004 nat，区间分离。下方另设中心只差 0.003 的反例，同一读数可能同时落入两版区间；需换更敏感的探针或依据实测误差重定容差。",
     "anchor_aliases": [
@@ -306,7 +306,7 @@
     "license": "本书原创确定性 SVG",
     "license_url": "",
     "method": "svg",
-    "anchor_text": "异常热路径会读到 v0 的前缀状态",
+    "anchor_text": "一旦出现异常热路径，就会读到 v0 的前缀状态",
     "anchor_id": "fig-9-1-5",
     "alt": "真实模型分别验证 v1 冷重算、v1 缓存命中及误用 v0 KV 的故障路径。冷、热路固定同一输入与评分设置；若更新没有改变 KV，仅凭分数一致无法证明版本隔离，还须查看缓存条目版本与实际命中记录。"
   },
@@ -314,7 +314,7 @@
     "section": "25.2",
     "heading": "",
     "file": "review1-rlp-publish-versions.svg",
-    "caption": "初始化发布 v0，第一次更新后发布 v1，第二次更新后发布 v2。同步闭环中的两轮实际采样分别使用 v0 和 v1；每次发布均须确认各服务副本的分片、缓存状态和就绪记录。",
+    "caption": "初始化发布 v0，第一次更新后发布 v1，第二次更新后发布 v2。按该同步时序，两轮采样预期分别使用 v0 和 v1。核实某次采样用了哪版，还需核对该请求实际命中的副本及其服务版本。",
     "source": "",
     "author": "AI Infra 知识全解",
     "license": "本书原创确定性 SVG",
@@ -322,7 +322,7 @@
     "method": "svg",
     "anchor_text": "初始化加两次更新可对应三次发布",
     "anchor_id": "fig-9-1-1",
-    "alt": "初始化发布 v0，第一次更新后发布 v1，第二次更新后发布 v2。同步闭环中的两轮实际采样分别使用 v0 和 v1；每次发布均须确认各服务副本的分片、缓存状态和就绪记录。",
+    "alt": "初始化发布 v0，第一次更新后发布 v1，第二次更新后发布 v2。按该同步时序，两轮采样预期分别使用 v0 和 v1。核实某次采样用了哪版，还需核对该请求实际命中的副本及其服务版本。",
     "anchor_aliases": [
       "fig-9-1-7"
     ]
@@ -358,13 +358,13 @@
     "section": "25.3",
     "heading": "用分阶段计数定位代理与评分故障",
     "file": "rl-9-2-02-case.webp",
-    "caption": "把未发出首次请求和已生成但评分缺失分开计数。二者都可能让训练样本变少，负责修复的组件却不同。",
+    "caption": "把未发出首次请求和已生成但评分缺失分开计数。二者都可能让训练样本变少，负责修复的组件却不同。图中 Invalid 表示评分尚缺，原候选暂不入组。取回原回执，或对同一提交物补评成功后，原候选即可入组。",
     "source": "",
     "author": "AI Infra 知识全解",
     "license": "本书原创 · AI 辅助绘制",
     "license_url": "",
     "method": "imagegen",
-    "anchor_text": "分开计数未发出首请求与已生成但缺少评分的尝试",
+    "anchor_text": "“未发出首次请求”和“已生成回答但缺少评分”两类失败分开计数",
     "anchor_id": "fig-9-2-3"
   },
   {
@@ -430,13 +430,13 @@
     "section": "25.4",
     "heading": "压缩、编辑和分支怎样切成训练行",
     "file": "rl-9-3-01.webp",
-    "caption": "两行的动作 A 相同，前缀却分别含 X 和 Y。最终整理出的文本若改变可见前缀，在它上面重算的分数就不是原采样请求的分数。",
+    "caption": "P 是共同前缀，X 和 Y 是两种不同的后续上下文，A 是同一个待评分动作。两行分别在 P X 和 P Y 下给 A 打分。正文用压缩前后的前缀演算这种差异。",
     "source": "",
     "author": "AI Infra 知识全解",
     "license": "本书原创 · AI 辅助绘制",
     "license_url": "",
     "method": "imagegen",
-    "anchor_text": "分别在含 X、含 Y 的两个前缀下评分",
+    "anchor_text": "这里比较的是固定 P 下的动作条件概率",
     "anchor_id": "fig-9-3-4"
   },
   {
@@ -457,15 +457,15 @@
     "section": "25.4",
     "heading": "用请求记录区分前缀失配和缓存未命中",
     "file": "review2-rlp-compression-routes.svg",
-    "caption": "错误主入口把压缩子请求拿去匹配主 Agent 的会话前缀，固定历史案例因此持续等待。正确路径使用独立 /compression，摘要返回后主策略再以真实新前缀继续。另查缓存指标才能判断 KV 命中。",
+    "caption": "用压缩请求 ID 对齐两端记录，先看服务端何时接收、开始和结束，再查调用方何时收到摘要、主会话何时恢复生成。",
     "source": "",
     "author": "AI Infra 知识全解",
     "license": "本书原创确定性 SVG",
     "license_url": "",
     "method": "svg",
-    "anchor_text": "压缩回退到主模型入口后，请求前缀与主会话失配",
+    "anchor_text": "给每一次压缩调用分配独立的请求 ID",
     "anchor_id": "fig-9-3-3",
-    "alt": "错误主入口把压缩子请求拿去匹配主 Agent 的会话前缀，固定历史案例因此持续等待。正确路径使用独立 /compression，摘要返回后主策略再以真实新前缀继续。另查缓存指标才能判断 KV 命中。"
+    "alt": "压缩请求依次经过调用方发出、服务端处理、调用方收到摘要和主会话继续生成四个阶段。服务端的接收、开始和结束时间可以区分排队与处理耗时。"
   },
   {
     "section": "25.4",
