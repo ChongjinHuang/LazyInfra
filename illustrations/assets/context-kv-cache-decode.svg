@@ -211,5 +211,5 @@
 
   <!-- ==================== BOTTOM SCALE TAKEAWAY ==================== -->
   <rect x="16" y="331" width="728" height="22" rx="6" fill="#eef5f1"/>
-  <text x="380" y="346" class="foot">推广到长度 S：每步只算橙色 1 行（计算从 S×S 降至 1×S，单步省 S 倍），代价是显存需缓存全部 S 步 K、V</text>
+  <text x="380" y="346" class="foot">推广到长度 S：相对整段重算，注意力配对计算从 S×S 降至 1×S（不等同整步提速），代价是显存需缓存全部 S 步 K、V</text>
 </svg>
