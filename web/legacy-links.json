@@ -447,7 +447,8 @@
     "topic-4-5-初代-glm-的自回归填空怎样改变训练掩码": "topic-5-2-3-初代-glm-的自回归填空怎样改变训练掩码",
     "topic-4-5-问-42-层之前会切图吗-二维或三轴-rope-是否操作像素": "topic-5-2-6-问-u1-8b-mot-的-42-层之前会切图吗-三轴-rope-是否操作像素",
     "topic-4-5-问-duplicate-在-gen-后面-就能判断-duplicated_for_und-是否生效吗": "topic-5-2-6-问-duplicate-在-gen-后面-就能判断-duplicated_for_und-是否生效吗",
-    "topic-4-5-问-gen-是逐-token-生成吗-怎样控制输出长宽-历史能看到哪些图像状态": "topic-5-2-6-问-gen-是逐-token-生成吗-怎样控制输出长宽-历史能看到哪些图像状态",
+    "topic-4-5-问-gen-是逐-token-生成吗-怎样控制输出长宽-历史能看到哪些图像状态": "topic-5-2-6-u1-从图片网格到-und-gen-查询",
+    "topic-5-2-6-问-gen-是逐-token-生成吗-怎样控制输出长宽-历史能看到哪些图像状态": "topic-5-2-6-u1-从图片网格到-und-gen-查询",
     "topic-4-5-问-u1-8b-mot-的-42-层之前会切图吗-三轴-rope-是否操作像素": "topic-5-2-6-问-u1-8b-mot-的-42-层之前会切图吗-三轴-rope-是否操作像素",
     "topic-4-6-glm-5-3-flash-的-xlm-纵切": "topic-23-3-组合-a-qwen3-next-接入-swift-bridge-与-megatron-core",
     "topic-4-6-三种组合怎样分工": "topic-23-3-三种组合怎样分工",
@@ -484,6 +485,12 @@
     "topic-a-3-历史提问与可复查边界": "topic-a-2-历史提问与可复查边界",
     "topic-a-3-复盘例题-历史-mot-生命周期变化": "topic-a-2-复盘例题-历史-mot-生命周期变化",
     "topic-a-3-证据入口与范围": "topic-a-2-证据入口与范围",
+    "topic-4-4-xlm-的三种-cp-实际路径": "topic-5-2-2-xlm-的三种-cp-路径核对",
+    "topic-4-5-2-xlm-的三种-cp-实际路径": "topic-5-2-2-xlm-的三种-cp-路径核对",
+    "topic-4-5-6-问-gen-是逐-token-生成吗-怎样控制输出长宽-历史能看到哪些图像状态": "topic-5-2-6-u1-从图片网格到-und-gen-查询",
+    "topic-5-2-2-xlm-的三种-cp-实际路径": "topic-5-2-2-xlm-的三种-cp-路径核对",
+    "topic-5-2-2-qwen1-5-qwen2-与-qwen2-5-的七十亿参数检查点怎样切头": "topic-5-2-2-qwen2-5-与-qwen3-的-gqa-切头-kv-缓存与-tp-分片",
+    "topic-5-2-2-不同检查点的-kv-与专家布局核验": "topic-5-2-2-稀疏-moe-路由与检查点移植核验",
     "topic-r-5-从第二次更新的偏差回溯第一个错误张量": "topic-r-5-从第二次前向的偏差回溯第一个错误张量"
   }
 }

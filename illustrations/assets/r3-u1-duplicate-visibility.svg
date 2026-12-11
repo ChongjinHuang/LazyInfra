@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="710" viewBox="0 0 1440 710" role="img" aria-labelledby="title desc">
+  <title id="title">U1 干净副本可见性：按「查询 → 键」核对两条边</title>
+  <desc id="desc">统一按「谁想读什么（查询 → 键）」绘制两行对照：第一行当前 GEN 查询读自己的干净答案图，必须屏蔽，扰动 V 读出差为 0；第二行同文档后续文字查询读干净图内容，允许，扰动 V 读出差等于注意力权重乘以 ΔV。</desc>
+  <defs>
+    <marker id="arrowBlock" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#b44336"/>
+    </marker>
+    <marker id="arrowAllow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#1f7a68"/>
+    </marker>
+  </defs>
+
+  <rect width="1440" height="710" rx="22" fill="#f4f8f7"/>
+
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#163e3b">
+    <text x="44" y="54" font-size="31" font-weight="700">干净副本（duplicate）可见性：统一按「谁想读什么」查两条边</text>
+    <text x="44" y="92" font-size="21" fill="#3c5d5a">箭头方向与正文「查询 → 键」一致；只改变干净图位置的值向量 ΔV，在单头加权求和后、输出投影前取样检验。</text>
+
+    <!-- 列标题 -->
+    <text x="206" y="138" font-size="20" font-weight="700" text-anchor="middle" fill="#3c5d5a">谁在查询（Query 行）</text>
+    <text x="530" y="138" font-size="20" font-weight="700" text-anchor="middle" fill="#3c5d5a">掩码判定</text>
+    <text x="854" y="138" font-size="20" font-weight="700" text-anchor="middle" fill="#3c5d5a">想读什么（Key / Value 列）</text>
+    <text x="1197" y="138" font-size="20" font-weight="700" text-anchor="middle" fill="#3c5d5a">扰动干净图 V 的观测结果</text>
+
+    <!-- 第一行：当前 GEN 读自己的干净答案图（屏蔽） -->
+    <rect x="44" y="156" width="1352" height="176" rx="16" fill="#ffffff" stroke="#d5948c" stroke-width="2"/>
+
+    <!-- Q 框 -->
+    <rect x="70" y="186" width="272" height="116" rx="12" fill="#ffebcb" stroke="#c88a3e" stroke-width="2"/>
+    <text x="206" y="232" font-size="23" font-weight="700" text-anchor="middle" fill="#7a420d">当前 GEN 查询</text>
+    <text x="206" y="268" font-size="18" text-anchor="middle" fill="#8b5017">正在去噪的生成图网格</text>
+
+    <!-- 屏蔽箭头 -->
+    <line x1="348" y1="244" x2="704" y2="244" stroke="#b44336" stroke-width="3.2" stroke-dasharray="9 6" marker-end="url(#arrowBlock)"/>
+    <rect x="424" y="210" width="212" height="68" rx="34" fill="#fbe3df" stroke="#b44336" stroke-width="2.2"/>
+    <text x="530" y="241" font-size="22" font-weight="700" text-anchor="middle" fill="#a23528">屏蔽 ×</text>
+    <text x="530" y="266" font-size="16" text-anchor="middle" fill="#8e352a">禁止偷看答案</text>
+
+    <!-- K/V 框 -->
+    <rect x="718" y="186" width="272" height="116" rx="12" fill="#f9deda" stroke="#bc6b60" stroke-width="2"/>
+    <text x="854" y="232" font-size="23" font-weight="700" text-anchor="middle" fill="#8e352a">自己的干净答案图</text>
+    <text x="854" y="268" font-size="18" text-anchor="middle" fill="#7d433c">UND 干净副本（duplicate）</text>
+
+    <!-- 扰动结果框 -->
+    <rect x="1024" y="186" width="346" height="116" rx="12" fill="#fdf4f3" stroke="#dfb2ac" stroke-width="1.8"/>
+    <text x="1197" y="232" font-size="24" font-weight="700" text-anchor="middle" fill="#a23528">读出差 = 0</text>
+    <text x="1197" y="268" font-size="17" text-anchor="middle" fill="#6b4440">若非零，说明 GEN 发生了答案泄漏</text>
+
+    <!-- 第二行：同文档后续文字读干净图内容（允许） -->
+    <rect x="44" y="356" width="1352" height="176" rx="16" fill="#ffffff" stroke="#7eb3a5" stroke-width="2"/>
+
+    <!-- Q 框 -->
+    <rect x="70" y="386" width="272" height="116" rx="12" fill="#d9eee6" stroke="#428678" stroke-width="2"/>
+    <text x="206" y="432" font-size="23" font-weight="700" text-anchor="middle" fill="#175247">同文档后续文字查询</text>
+    <text x="206" y="468" font-size="18" text-anchor="middle" fill="#2b6459">生成图之后继续写的文本</text>
+
+    <!-- 允许箭头 -->
+    <line x1="348" y1="444" x2="704" y2="444" stroke="#1f7a68" stroke-width="3.2" marker-end="url(#arrowAllow)"/>
+    <rect x="424" y="410" width="212" height="68" rx="34" fill="#d9eee6" stroke="#1f7a68" stroke-width="2.2"/>
+    <text x="530" y="441" font-size="22" font-weight="700" text-anchor="middle" fill="#135d4f">允许 ✓</text>
+    <text x="530" y="466" font-size="16" text-anchor="middle" fill="#1d5c52">可读干净图内容</text>
+
+    <!-- K/V 框 -->
+    <rect x="718" y="386" width="272" height="116" rx="12" fill="#d9eee6" stroke="#428678" stroke-width="2"/>
+    <text x="854" y="432" font-size="23" font-weight="700" text-anchor="middle" fill="#175247">干净图内容</text>
+    <text x="854" y="468" font-size="18" text-anchor="middle" fill="#2b6459">UND 干净副本（非边界）</text>
+
+    <!-- 扰动结果框 -->
+    <rect x="1024" y="386" width="346" height="116" rx="12" fill="#eef8f5" stroke="#9ac0b6" stroke-width="1.8"/>
+    <text x="1197" y="432" font-size="23" font-weight="700" text-anchor="middle" fill="#135d4f">读出差 = 注意力权重 × ΔV</text>
+    <text x="1197" y="468" font-size="17" text-anchor="middle" fill="#2b5a52">沿单位向量方向，幅度等于该列权重</text>
+
+    <!-- 底部说明栏 -->
+    <rect x="44" y="560" width="1352" height="118" rx="14" fill="#ffffff" stroke="#b9cdcc" stroke-width="1.5"/>
+    <text x="70" y="602" font-size="20" font-weight="600" fill="#163e3b">物理置换决定去哪个行列查一条边：</text>
+    <text x="394" y="602" font-size="20" fill="#2d5753">沿用前文分桶例，A 的生成位置排在第 0 行、A 的文字排在第 2 列，要查前者能否读后者，就查第 0 行第 2 列。</text>
+    <text x="70" y="646" font-size="19" fill="#526870">边界说明：此处「干净图内容」不含被 dup_boundary 单独屏蔽的边界 token；若另开启 mask_image_gen_tokens，还会额外屏蔽全部 GEN 键。</text>
+  </g>
+</svg>

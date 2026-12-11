@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="726" viewBox="0 0 1200 726">
 <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#237f72"/></marker></defs>
-<rect width="1200" height="690" rx="20" fill="#f5f9fa"/>
+<rect width="1200" height="726" rx="20" fill="#f5f9fa"/>
 <g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#173b3a">
 <text x="40" y="53" font-size="30" font-weight="700">QSA：位置 9 只读取入选块与未满尾部</text>
 <text x="40" y="94" font-size="22" font-weight="400">同一文档，零起始位置；块长 r=4，完整块历史预算 K=4，因此只选 1 块。</text>
@@ -42,9 +42,10 @@
 <text x="128" y="475" font-size="24" font-weight="400" fill="#526870">本查询不读 0–3</text>
 <text x="558" y="475" font-size="24" font-weight="400">主注意力读取 4–7</text>
 <text x="953" y="475" font-size="23" font-weight="400">再读 8、9</text>
-<rect x="60" y="516" width="1080" height="134" rx="10" fill="#ffffff" stroke="#b9cdcc"/>
-<text x="83" y="555" font-size="25" font-weight="700">最终集合 S₉ = {4, 5, 6, 7, 8, 9}：对这六条原始 KV 做 softmax。</text>
-<text x="83" y="595" font-size="23" font-weight="400">若六个主 logits 相同，六个 V 分量依次为 1、2、3、4、5、6，读出为 3.5。</text>
-<text x="83" y="632" font-size="22" font-weight="400">块表示只用于索引；主注意力保留六个位置各自的 logit 和 value。</text>
+<rect x="60" y="516" width="1080" height="172" rx="10" fill="#ffffff" stroke="#b9cdcc"/>
+<text x="83" y="554" font-size="24" font-weight="700">最终集合 S₉ = {4, 5, 6, 7, 8, 9}：用 Q 和入选的 6 个 K 算出 6 个分数，</text>
+<text x="83" y="589" font-size="24" font-weight="700">对这 6 个分数做 softmax，再按得到的权重对 6 个 V 加权求和。</text>
+<text x="83" y="629" font-size="23" font-weight="400">若六个主 logits 相同，六个 V 分量依次为 1、2、3、4、5、6，读出为 3.5。</text>
+<text x="83" y="666" font-size="22" font-weight="400">块表示只用于索引；主注意力保留六个位置各自的 logit 和 value。</text>
 </g>
 </svg>

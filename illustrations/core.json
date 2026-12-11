@@ -1097,7 +1097,7 @@
   },
   {
     "section": "21.1",
-    "heading": "怎样建立能复现的训练基准",
+    "heading": "问：两批各有八个 token，计算量一定相同吗？",
     "file": "r2-performance-workload-masks.svg",
     "caption": "两边都是 8 个位置，行 q、列 k 表示查询与键。左边一个长度 8 的文档有 36 个因果可见配对；右边两个长度 4 的文档各有 10 对，共 20 对。橙色跨文档位置不可见。注意力可见性与 loss mask 的监督目标计数分别核对。",
     "source": "",
@@ -2269,7 +2269,7 @@
   },
   {
     "section": "21.1",
-    "heading": "",
+    "heading": "从 trace 还原一条关键路径",
     "file": "core-hf-profile_trace_annotated.webp",
     "caption": "上方是 CPU 发射，下方各 GPU stream 分开记录。图中「GPU idle while comms」指计算轨道空闲，该段通信轨道仍有 NCCL 工作；不能据此判断整张卡空闲。",
     "source": "https://huggingface.co/spaces/nanotron/ultrascale-playbook/blob/c93890dd4b22356ee18ed9b863e6f2d0909729bc/assets/images/profile_trace_annotated.png",
@@ -2282,7 +2282,7 @@
   },
   {
     "section": "22.1",
-    "heading": "按数据依赖选择算子融合或并发",
+    "heading": "问：一串 Python 小算子可以直接合成更大的 kernel 吗？两个独立 GEMM 并发呢？",
     "file": "core-hf-torch-compile-triton.webp",
     "caption": "橙线是 torch.compile，蓝线是 eager Torch。固定横轴的输入规模，再比较两条曲线的有效带宽；图中没有单独手写 Triton 内核的数据。",
     "source": "https://huggingface.co/spaces/nanotron/ultrascale-playbook/blob/c93890dd4b22356ee18ed9b863e6f2d0909729bc/assets/images/torch-compile-triton.png",
@@ -2348,7 +2348,7 @@
   },
   {
     "section": "22.3",
-    "heading": "",
+    "heading": "两台机器上能量什么，放大后还要量什么？",
     "file": "core-hf-what_we_learnt_parallel_coordinates.webp",
     "caption": "每条折线代表一次扩展实验。沿同一条线可读出各配置轴上的取值，以及最左轴上的模型 FLOPs 利用率（MFU）。右侧色条也用 MFU 为折线着色，可据此比较不同配置的 MFU。",
     "source": "https://huggingface.co/spaces/nanotron/ultrascale-playbook/blob/c93890dd4b22356ee18ed9b863e6f2d0909729bc/assets/images/what_we_learnt_parallel_coordinates.svg",

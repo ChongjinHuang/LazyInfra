@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470" role="img" aria-labelledby="title desc">
+  <title id="title">卡数变成 32 倍，为什么吞吐只到原来的 25.6 倍？</title>
+  <desc id="desc">教学假设　·　每卡每步处理 1,000 个 token。深色是按假设步时算出的倍率，浅色补足理想倍率。。16 卡为基准。512 卡一步从 100 ms 增至 125 ms，扩展效率为 25.6 ÷ 32 = 80%。</desc>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="1000" height="470" rx="0" fill="#fbfaf5" stroke="none"/>
+    <rect x="32" y="30" width="6" height="34" rx="2" fill="#9b5217" stroke="none"/>
+    <text x="53" y="57" font-size="32" fill="#173540" text-anchor="start" font-weight="700">卡数变成 32 倍，为什么吞吐只到原来的 25.6 倍？</text>
+    <text x="34" y="94" font-size="20" fill="#53666c" text-anchor="start" font-weight="400">教学假设　·　每卡每步处理 1,000 个 token。深色是按假设步时算出的倍率，浅色补足理想倍率。</text>
+    <text x="34" y="177" font-size="22" fill="#173540" text-anchor="start" font-weight="700">16 卡</text>
+    <text x="34" y="202" font-size="16" fill="#53666c" text-anchor="start" font-weight="400">100 ms / 步</text>
+    <rect x="183" y="156" width="20" height="35" rx="5" fill="#e2e8e5" stroke="#bccdca"/>
+    <rect x="183" y="156" width="20" height="35" rx="5" fill="#146c70" stroke="none"/>
+    <text x="215" y="180" font-size="19" fill="#173540" text-anchor="start" font-weight="600">1 / 1</text>
+    <text x="34" y="262" font-size="22" fill="#173540" text-anchor="start" font-weight="700">384 卡</text>
+    <text x="34" y="287" font-size="16" fill="#53666c" text-anchor="start" font-weight="400">120 ms / 步</text>
+    <rect x="183" y="241" width="480" height="35" rx="5" fill="#e2e8e5" stroke="#bccdca"/>
+    <rect x="183" y="241" width="400" height="35" rx="5" fill="#146c70" stroke="none"/>
+    <text x="675" y="265" font-size="19" fill="#173540" text-anchor="start" font-weight="600">20 / 24</text>
+    <text x="34" y="347" font-size="22" fill="#173540" text-anchor="start" font-weight="700">512 卡</text>
+    <text x="34" y="372" font-size="16" fill="#53666c" text-anchor="start" font-weight="400">125 ms / 步</text>
+    <rect x="183" y="326" width="640" height="35" rx="5" fill="#e2e8e5" stroke="#bccdca"/>
+    <rect x="183" y="326" width="512.0" height="35" rx="5" fill="#146c70" stroke="none"/>
+    <text x="835" y="350" font-size="19" fill="#173540" text-anchor="start" font-weight="600">25.6 / 32</text>
+    <line x1="34" y1="407" x2="966" y2="407" stroke="#bccdca" stroke-width="1.5"/>
+    <text x="34" y="444" font-size="19" fill="#146c70" text-anchor="start" font-weight="600">16 卡为基准。512 卡一步从 100 ms 增至 125 ms，扩展效率为 25.6 ÷ 32 = 80%。</text>
+  </g>
+</svg>
