@@ -477,7 +477,7 @@
   },
   {
     "section": "25.1",
-    "heading": "问：官方 veRL 的 Megatron 和 FSDP 分别用什么接入？",
+    "heading": "问：官方 veRL 的 Megatron 和 FSDP 分别怎样接入并验证？",
     "file": "rl-7-5-04.webp",
     "caption": "按训练引擎的真实入口识别 Megatron Bridge 或 FSDP 包装路径。两条路径都可在一层特殊投影上用固定输入检查逻辑权重是否对齐。",
     "source": "",
@@ -511,7 +511,7 @@
     "license": "MIT",
     "license_url": "https://github.com/natolambert/rlhf-book/blob/b0926fd5f57c64295a086ebabcd8a04e4c71cce7/LICENSE-CODE",
     "method": "source",
-    "anchor_text": "看图中从动作优势返回策略的虚线",
+    "anchor_text": "看下方策略更新示意图中从动作优势返回策略的虚线",
     "anchor_id": "fig-9-1-3"
   },
   {
@@ -524,7 +524,7 @@
     "license": "本书原创确定性 SVG",
     "license_url": "",
     "method": "svg",
-    "anchor_text": "图中蓝色和橙色分别标出旧版和新版的合格区间",
+    "anchor_text": "图中蓝色和橙色分别标出了旧版和新版的合格区间",
     "anchor_id": "fig-9-1-4",
     "alt": "两版评分为 −0.69315 与 −0.64440，各容差 ±0.004 nat，区间分离。下方另设中心只差 0.003 的反例，同一读数可能同时落入两版区间；需换更敏感的探针或依据实测误差重定容差。",
     "anchor_aliases": [
@@ -541,7 +541,7 @@
     "license": "本书原创确定性 SVG",
     "license_url": "",
     "method": "svg",
-    "anchor_text": "异常热路径会读到 v0 的前缀状态",
+    "anchor_text": "一旦出现异常热路径，就会读到 v0 的前缀状态",
     "anchor_id": "fig-9-1-5",
     "alt": "真实模型分别验证 v1 冷重算、v1 缓存命中及误用 v0 KV 的故障路径。冷、热路固定同一输入与评分设置；若更新没有改变 KV，仅凭分数一致无法证明版本隔离，还须查看缓存条目版本与实际命中记录。"
   },
@@ -599,7 +599,7 @@
     "license": "本书原创 · AI 辅助绘制",
     "license_url": "",
     "method": "imagegen",
-    "anchor_text": "分开计数未发出首请求与已生成但缺少评分的尝试",
+    "anchor_text": "“未发出首次请求”和“已生成回答但缺少评分”两类失败分开计数",
     "anchor_id": "fig-9-2-3"
   },
   {
@@ -698,7 +698,7 @@
     "license": "本书原创确定性 SVG",
     "license_url": "",
     "method": "svg",
-    "anchor_text": "给压缩调用分配请求 ID",
+    "anchor_text": "给每一次压缩调用分配独立的请求 ID",
     "anchor_id": "fig-9-3-3",
     "alt": "压缩请求依次经过调用方发出、服务端处理、调用方收到摘要和主会话继续生成四个阶段。服务端的接收、开始和结束时间可以区分排队与处理耗时。"
   },
