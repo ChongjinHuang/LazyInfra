@@ -399,19 +399,6 @@
     "alt": "两卡分别持有两个类别和一个类别。先统一最大值，再归约平移指数和与目标分数，最后各自形成本地梯度；三类概率为 1/6、1/3、1/2。"
   },
   {
-    "section": "13.1",
-    "heading": "进阶：投影合并与片上 Softmax 的边界",
-    "file": "core-gen-2-1-9.webp",
-    "caption": "合并三次投影能共用输入并扩大 GEMM，融合归一化则着重减少中间张量往返显存，二者节省的路径不同。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "沿数据流进 Attention 后，还可独立启用片上 softmax",
-    "anchor_id": "fig-2-1-16"
-  },
-  {
     "section": "12.2",
     "heading": "反向保存值与存储寿命",
     "file": "r4-operators-view-storage-lifetime.svg",
@@ -423,19 +410,6 @@
     "method": "svg",
     "anchor_text": "沿自动微分的依赖边确定反向会读取什么，再沿别名追到实际分配。两个引用共用一块存储时，删掉其一还不会释放内存。保留一小段视图也会留住整块缓冲区。结合分配器快照核对最后引用的释放时机，按存储归属计算峰值。",
     "anchor_id": "fig-2-1-17"
-  },
-  {
-    "section": "13.1",
-    "heading": "",
-    "file": "core-gen-2-2-0.webp",
-    "caption": "一行 Q 与每个可见 K 做匹配，用归一化权重读取对应 V；屏蔽项不进入这一行的分母。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "每个 token 的隐藏向量都会产生三份投影",
-    "anchor_id": "fig-2-2-1"
   },
   {
     "section": "2.2",
@@ -451,20 +425,6 @@
     "anchor_id": "fig-2-2-3"
   },
   {
-    "section": "13.1",
-    "heading": "Online softmax 与反向复算",
-    "file": "r1-mo-online-softmax.svg",
-    "caption": "第二块提高行最大值时，旧指数和 ℓ 与旧加权和 u 都乘 1/3，再加入新块。最终以 u/ℓ 得 5，保留了整行统一归一化的语义。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创示意图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "合并时将旧指数和及加权值之和一起换到新最大值基准。末尾输出 $O=u/\\ell$，并保存对数指数和 $\\mathrm{LSE}=m+\\ln\\ell$。例如两块各含一项，分数依次为 0、ln3，值为 2、6。第二块将旧贡献都乘 $1/3$，账本如下。",
-    "anchor_id": "fig-2-2-4",
-    "alt": "第二块提高行最大值时，旧指数和 ℓ 与旧加权和 u 都乘 1/3，再加入新块。最终以 u/ℓ 得 5，保留了整行统一归一化的语义。"
-  },
-  {
     "section": "4.2",
     "heading": "从窗口、索引和递推状态看历史信息",
     "file": "r2-operators-history-paths.svg",
@@ -476,61 +436,6 @@
     "method": "svg",
     "anchor_text": "下图把同一查询位置 11 的滑窗、索引与递推三种方案并排画出",
     "anchor_id": "fig-2-2-6"
-  },
-  {
-    "section": "13.2",
-    "heading": "FlashAttention 四代如何迁移瓶颈",
-    "file": "r1-mo-flash-path.svg",
-    "caption": "分数块由 QKᵀ 得到，mask 和 online softmax 之后仍须执行与 V 的乘法，贡献累积到同一查询行。FA 各代优化这条路径的执行，而非省略 V 或第二次矩阵乘。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创示意图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "FA3 让下一块的搬运、当前块的矩阵乘以及已产生分数的块或行组的归一化交错。每块归一化仍等本块分数。加大 tile 可以提高复用，同时占用更多寄存器和缓冲空间，可能减少并发 CTA。时间线须显示实际重叠。",
-    "anchor_id": "fig-2-2-7",
-    "alt": "分数块由 QKᵀ 得到，mask 和 online softmax 之后仍须执行与 V 的乘法，贡献累积到同一查询行。FA 各代优化这条路径的执行，而非省略 V 或第二次矩阵乘。"
-  },
-  {
-    "section": "13.3",
-    "heading": "LazyAttention 的逻辑 token 与物理地址",
-    "file": "r4-operators-lazy-logical-physical.svg",
-    "caption": "样本 A 的逻辑 A₀、A₁、A₂ 映射到物理槽 0、1、3，B₀ 占槽 2。索引先定位，掩码再确认可见性；Q·K 均为零且 A 的 V 为 1、2、4 时，A₂ 输出 7/3，不能混入 B₀。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创示意图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "LazyAttention 要先把",
-    "anchor_id": "fig-2-2-8",
-    "alt": "样本 A 的逻辑 A₀、A₁、A₂ 映射到物理槽 0、1、3，B₀ 占槽 2。索引先定位，掩码再确认可见性；Q·K 均为零且 A 的 V 为 1、2、4 时，A₂ 输出 7/3，不能混入 B₀。"
-  },
-  {
-    "section": "13.1",
-    "heading": "一个线程块为什么持有完整查询行",
-    "file": "core-gen-2-2-6.webp",
-    "caption": "同一行跨历史列需要共享归一化状态；按输出行分工能减少跨计算块合并局部分母与加权和。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "取单头 $Q:[8,4]$",
-    "anchor_id": "fig-2-2-10"
-  },
-  {
-    "section": "13.3",
-    "heading": "常驻线程块与梯度写入归属",
-    "file": "r1-mo-dq-accumulation.svg",
-    "caption": "同一查询行可以接收多个 KV 分块的 dQ 贡献。示例 [1,2] 与 [3,−1] 累加为 [4,1]；图中明确区分原始 K 和经 dS 计算出的梯度。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创示意图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "用 Q0→KV0、Q1→KV0、Q1→KV1 三条边检查写入归属。按查询领前向任务时，两条任务各产出完整输出，对 KV0 的访问间隔由实际队列决定。按 KV 领反向任务时，KV0 所有者消费两份上游，KV1 所有者只消费一份。Q1 的查询梯度则有两路贡献，必须检查谁负责最终合并。分别只打开 Q0、只打开 Q1 的上游，再同时打开，两次独立结果之和应与合并结果一致。沿三条边逐项对照，比整体相对范数更容易发现稀疏掩码下的漏写。",
-    "anchor_id": "fig-2-2-11",
-    "alt": "同一查询行可以接收多个 KV 分块的 dQ 贡献。示例 [1,2] 与 [3,−1] 累加为 [4,1]；图中明确区分原始 K 和经 dS 计算出的梯度。"
   },
   {
     "section": "12.3",
@@ -1392,33 +1297,6 @@
     "method": "imagegen",
     "anchor_text": "目标落在第二张卡首行时，先判定本卡是否持有该类，再用全局 ID 减去本卡起始索引。若前向对齐但整行梯度和明显偏离零，检查是否有非目标卡也扣了一次一。把局部梯度沿词表轴拼回，逐类别对比，并覆盖跨分片目标、标签平滑和 ignore index。若参考语义排除词表补齐类，最大值、指数和与平滑类别计数都要采用同一词表范围。按有效监督 token 做全局平均时，分母按 DP 更新窗口统计。整个窗口无有效标签时，按训练契约处理。",
     "anchor_id": "fig-2-1-14"
-  },
-  {
-    "section": "13.1",
-    "heading": "Online softmax 与反向复算",
-    "file": "core-detail-13.webp",
-    "caption": "因果注意力遇到整块不可见的键时，应跳过该块的无效更新，避免对空集合做归一化。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "固定一行，$s_j,v_j$ 是位置 $j$ 的分数和值。用状态 $(m,\\ell,u)$ 记录已处理分数的最大值、相对它的指数和、以及同权重的值向量和。每行只需一个与 V 等宽的累加器及标量统计，点积的可见位置数仍取决于掩码。空状态为 $(-\\infty,0,0)$。对本行全不可见的块跳过累积，避免计算 $-\\infty-(-\\infty)$。若整行始终为空，则按参考约定给出输出和梯度，常见约定是零。有可见位置的新块 $B$ 按下式合入。",
-    "anchor_id": "fig-2-2-5"
-  },
-  {
-    "section": "13.3",
-    "heading": "LazyAttention 的逻辑 token 与物理地址",
-    "file": "core-detail-14.webp",
-    "caption": "图中 D、E 是两个逻辑文档，B 是每个物理块的宽度（本例 B=2），与正文的样本 B 无关。蓝色和金色方块各属一篇文档；即使物理块相邻，矩阵中打叉的跨文档注意力边也必须遮蔽。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "邻近图中的 D/E 表示两个逻辑文档",
-    "anchor_id": "fig-2-2-9",
-    "alt": "图中 D、E 是两个逻辑文档，B 是每个物理块的宽度（本例 B=2），与正文的样本 B 无关。蓝色和金色方块各属一篇文档；即使物理块相邻，矩阵中打叉的跨文档注意力边也必须遮蔽。"
   },
   {
     "section": "12.3",

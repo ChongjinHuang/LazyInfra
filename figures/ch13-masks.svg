@@ -1,0 +1,151 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="1080" height="860" viewBox="0 0 1080 860" role="img" aria-labelledby="title desc">
+  <ns0:title id="title">可见性取决于文档与绝对位置</ns0:title>
+  <ns0:desc id="desc">左侧展示A三token和B两token的块对角因果掩码；右侧展示后缀查询绝对位置3和4对五个键的正确右下对齐，以及错误局部下标左上对齐。</ns0:desc>
+  <ns0:defs>
+    <ns0:marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <ns0:path d="M0 0 L10 5 L0 10 z" fill="#377BC4" />
+    </ns0:marker>
+    <ns0:marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <ns0:path d="M0 0 L10 5 L0 10 z" fill="#258C83" />
+    </ns0:marker>
+    <ns0:marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <ns0:path d="M0 0 L10 5 L0 10 z" fill="#B87418" />
+    </ns0:marker>
+    <ns0:marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <ns0:path d="M0 0 L10 5 L0 10 z" fill="#304D63" />
+    </ns0:marker>
+  </ns0:defs>
+  <ns0:rect x="0" y="0" width="1080" height="860" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
+  <ns0:text x="40" y="57" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#18354D" text-anchor="start" id="text-13">可见性取决于文档与绝对位置</ns0:text>
+  <ns0:text x="40" y="100" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start" id="text-14">青绿 = 可见；浅灰 × = 屏蔽。两个例子都沿各自可见集合做 softmax。</ns0:text>
+  <ns0:rect x="40" y="136" width="475" height="647" rx="14" fill="#F7FAFC" stroke="#CBD9E4" stroke-width="1.5" />
+  <ns0:rect x="540" y="136" width="500" height="647" rx="14" fill="#F7FAFC" stroke="#CBD9E4" stroke-width="1.5" />
+  <ns0:text x="64" y="180" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#18354D" text-anchor="start" id="text-17">① 打包文档：不跨文档读取</ns0:text>
+  <ns0:text x="167" y="234" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="middle" id="text-18">A0</ns0:text>
+  <ns0:text x="226" y="234" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="middle" id="text-19">A1</ns0:text>
+  <ns0:text x="285" y="234" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="middle" id="text-20">A2</ns0:text>
+  <ns0:text x="344" y="234" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="middle" id="text-21">B0</ns0:text>
+  <ns0:text x="403" y="234" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="middle" id="text-22">B1</ns0:text>
+  <ns0:text x="117" y="282" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="end" id="text-23">A0</ns0:text>
+  <ns0:rect x="137" y="250" width="59" height="59" rx="0" fill="#EAF7F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="166.5" y="288" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="middle" id="text-25">✓</ns0:text>
+  <ns0:rect x="196" y="250" width="59" height="59" rx="0" fill="#EAF0F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="225.5" y="288" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#8296A6" text-anchor="middle" id="text-27">×</ns0:text>
+  <ns0:rect x="255" y="250" width="59" height="59" rx="0" fill="#EAF0F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="284.5" y="288" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#8296A6" text-anchor="middle" id="text-29">×</ns0:text>
+  <ns0:rect x="314" y="250" width="59" height="59" rx="0" fill="#EAF0F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="343.5" y="288" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#8296A6" text-anchor="middle" id="text-31">×</ns0:text>
+  <ns0:rect x="373" y="250" width="59" height="59" rx="0" fill="#EAF0F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="402.5" y="288" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#8296A6" text-anchor="middle" id="text-33">×</ns0:text>
+  <ns0:text x="117" y="341" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="end" id="text-34">A1</ns0:text>
+  <ns0:rect x="137" y="309" width="59" height="59" rx="0" fill="#EAF7F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="166.5" y="347" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="middle" id="text-36">✓</ns0:text>
+  <ns0:rect x="196" y="309" width="59" height="59" rx="0" fill="#EAF7F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="225.5" y="347" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="middle" id="text-38">✓</ns0:text>
+  <ns0:rect x="255" y="309" width="59" height="59" rx="0" fill="#EAF0F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="284.5" y="347" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#8296A6" text-anchor="middle" id="text-40">×</ns0:text>
+  <ns0:rect x="314" y="309" width="59" height="59" rx="0" fill="#EAF0F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="343.5" y="347" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#8296A6" text-anchor="middle" id="text-42">×</ns0:text>
+  <ns0:rect x="373" y="309" width="59" height="59" rx="0" fill="#EAF0F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="402.5" y="347" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#8296A6" text-anchor="middle" id="text-44">×</ns0:text>
+  <ns0:text x="117" y="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="end" id="text-45">A2</ns0:text>
+  <ns0:rect x="137" y="368" width="59" height="59" rx="0" fill="#EAF7F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="166.5" y="406" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="middle" id="text-47">✓</ns0:text>
+  <ns0:rect x="196" y="368" width="59" height="59" rx="0" fill="#EAF7F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="225.5" y="406" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="middle" id="text-49">✓</ns0:text>
+  <ns0:rect x="255" y="368" width="59" height="59" rx="0" fill="#EAF7F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="284.5" y="406" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="middle" id="text-51">✓</ns0:text>
+  <ns0:rect x="314" y="368" width="59" height="59" rx="0" fill="#EAF0F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="343.5" y="406" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#8296A6" text-anchor="middle" id="text-53">×</ns0:text>
+  <ns0:rect x="373" y="368" width="59" height="59" rx="0" fill="#EAF0F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="402.5" y="406" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#8296A6" text-anchor="middle" id="text-55">×</ns0:text>
+  <ns0:text x="117" y="459" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="end" id="text-56">B0</ns0:text>
+  <ns0:rect x="137" y="427" width="59" height="59" rx="0" fill="#EAF0F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="166.5" y="465" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#8296A6" text-anchor="middle" id="text-58">×</ns0:text>
+  <ns0:rect x="196" y="427" width="59" height="59" rx="0" fill="#EAF0F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="225.5" y="465" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#8296A6" text-anchor="middle" id="text-60">×</ns0:text>
+  <ns0:rect x="255" y="427" width="59" height="59" rx="0" fill="#EAF0F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="284.5" y="465" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#8296A6" text-anchor="middle" id="text-62">×</ns0:text>
+  <ns0:rect x="314" y="427" width="59" height="59" rx="0" fill="#EAF7F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="343.5" y="465" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="middle" id="text-64">✓</ns0:text>
+  <ns0:rect x="373" y="427" width="59" height="59" rx="0" fill="#EAF0F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="402.5" y="465" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#8296A6" text-anchor="middle" id="text-66">×</ns0:text>
+  <ns0:text x="117" y="518" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="end" id="text-67">B1</ns0:text>
+  <ns0:rect x="137" y="486" width="59" height="59" rx="0" fill="#EAF0F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="166.5" y="524" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#8296A6" text-anchor="middle" id="text-69">×</ns0:text>
+  <ns0:rect x="196" y="486" width="59" height="59" rx="0" fill="#EAF0F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="225.5" y="524" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#8296A6" text-anchor="middle" id="text-71">×</ns0:text>
+  <ns0:rect x="255" y="486" width="59" height="59" rx="0" fill="#EAF0F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="284.5" y="524" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#8296A6" text-anchor="middle" id="text-73">×</ns0:text>
+  <ns0:rect x="314" y="486" width="59" height="59" rx="0" fill="#EAF7F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="343.5" y="524" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="middle" id="text-75">✓</ns0:text>
+  <ns0:rect x="373" y="486" width="59" height="59" rx="0" fill="#EAF7F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="402.5" y="524" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="middle" id="text-77">✓</ns0:text>
+  <ns0:line x1="314" y1="250" x2="314" y2="545" stroke="#377BC4" stroke-width="3" />
+  <ns0:line x1="137" y1="427" x2="432" y2="427" stroke="#377BC4" stroke-width="3" />
+  <ns0:text x="65" y="607" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="start" id="text-80">B0 只读 B0。</ns0:text>
+  <ns0:text x="65" y="650" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="start" id="text-81">B1 只读 B0、B1。</ns0:text>
+  <ns0:text x="65" y="693" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="start" id="text-82">误用全局下三角，B 会读到 A。</ns0:text>
+  <ns0:text x="564" y="180" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#18354D" text-anchor="start" id="text-83">② 后缀解码：Q 的位置是 3、4</ns0:text>
+  <ns0:text x="565" y="224" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#258C83" text-anchor="start" id="text-84">按绝对位置（正确）</ns0:text>
+  <ns0:text x="699" y="258" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="middle" id="text-85">K0</ns0:text>
+  <ns0:text x="758" y="258" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="middle" id="text-86">K1</ns0:text>
+  <ns0:text x="817" y="258" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="middle" id="text-87">K2</ns0:text>
+  <ns0:text x="876" y="258" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="middle" id="text-88">K3</ns0:text>
+  <ns0:text x="935" y="258" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="middle" id="text-89">K4</ns0:text>
+  <ns0:text x="647" y="312" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="end" id="text-90">Q3</ns0:text>
+  <ns0:rect x="669" y="274" width="59" height="59" rx="0" fill="#EAF7F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="698.5" y="313" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="middle" id="text-92">✓</ns0:text>
+  <ns0:rect x="728" y="274" width="59" height="59" rx="0" fill="#EAF7F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="757.5" y="313" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="middle" id="text-94">✓</ns0:text>
+  <ns0:rect x="787" y="274" width="59" height="59" rx="0" fill="#EAF7F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="816.5" y="313" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="middle" id="text-96">✓</ns0:text>
+  <ns0:rect x="846" y="274" width="59" height="59" rx="0" fill="#EAF7F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="875.5" y="313" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="middle" id="text-98">✓</ns0:text>
+  <ns0:rect x="905" y="274" width="59" height="59" rx="0" fill="#EAF0F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="934.5" y="313" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#8296A6" text-anchor="middle" id="text-100">×</ns0:text>
+  <ns0:text x="647" y="371" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="end" id="text-101">Q4</ns0:text>
+  <ns0:rect x="669" y="333" width="59" height="59" rx="0" fill="#EAF7F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="698.5" y="372" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="middle" id="text-103">✓</ns0:text>
+  <ns0:rect x="728" y="333" width="59" height="59" rx="0" fill="#EAF7F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="757.5" y="372" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="middle" id="text-105">✓</ns0:text>
+  <ns0:rect x="787" y="333" width="59" height="59" rx="0" fill="#EAF7F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="816.5" y="372" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="middle" id="text-107">✓</ns0:text>
+  <ns0:rect x="846" y="333" width="59" height="59" rx="0" fill="#EAF7F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="875.5" y="372" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="middle" id="text-109">✓</ns0:text>
+  <ns0:rect x="905" y="333" width="59" height="59" rx="0" fill="#EAF7F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="934.5" y="372" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="middle" id="text-111">✓</ns0:text>
+  <ns0:text x="565" y="450" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#B87418" text-anchor="start" id="text-112">误用局部行号 0、1</ns0:text>
+  <ns0:text x="699" y="484" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="middle" id="text-113">K0</ns0:text>
+  <ns0:text x="758" y="484" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="middle" id="text-114">K1</ns0:text>
+  <ns0:text x="817" y="484" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="middle" id="text-115">K2</ns0:text>
+  <ns0:text x="876" y="484" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="middle" id="text-116">K3</ns0:text>
+  <ns0:text x="935" y="484" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="middle" id="text-117">K4</ns0:text>
+  <ns0:text x="647" y="538" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="end" id="text-118">Q3</ns0:text>
+  <ns0:rect x="669" y="500" width="59" height="59" rx="0" fill="#EAF7F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="698.5" y="539" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="middle" id="text-120">✓</ns0:text>
+  <ns0:rect x="728" y="500" width="59" height="59" rx="0" fill="#EAF0F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="757.5" y="539" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#8296A6" text-anchor="middle" id="text-122">×</ns0:text>
+  <ns0:rect x="787" y="500" width="59" height="59" rx="0" fill="#EAF0F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="816.5" y="539" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#8296A6" text-anchor="middle" id="text-124">×</ns0:text>
+  <ns0:rect x="846" y="500" width="59" height="59" rx="0" fill="#EAF0F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="875.5" y="539" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#8296A6" text-anchor="middle" id="text-126">×</ns0:text>
+  <ns0:rect x="905" y="500" width="59" height="59" rx="0" fill="#EAF0F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="934.5" y="539" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#8296A6" text-anchor="middle" id="text-128">×</ns0:text>
+  <ns0:text x="647" y="597" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="end" id="text-129">Q4</ns0:text>
+  <ns0:rect x="669" y="559" width="59" height="59" rx="0" fill="#EAF7F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="698.5" y="598" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="middle" id="text-131">✓</ns0:text>
+  <ns0:rect x="728" y="559" width="59" height="59" rx="0" fill="#EAF7F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="757.5" y="598" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#258C83" text-anchor="middle" id="text-133">✓</ns0:text>
+  <ns0:rect x="787" y="559" width="59" height="59" rx="0" fill="#EAF0F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="816.5" y="598" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#8296A6" text-anchor="middle" id="text-135">×</ns0:text>
+  <ns0:rect x="846" y="559" width="59" height="59" rx="0" fill="#EAF0F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="875.5" y="598" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#8296A6" text-anchor="middle" id="text-137">×</ns0:text>
+  <ns0:rect x="905" y="559" width="59" height="59" rx="0" fill="#EAF0F4" stroke="#FFFFFF" stroke-width="2" />
+  <ns0:text x="934.5" y="598" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#8296A6" text-anchor="middle" id="text-139">×</ns0:text>
+  <ns0:text x="565" y="680" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="start" id="text-140">Q/K = 0，V = [0, 1, 2, 3, 4]</ns0:text>
+  <ns0:text x="565" y="715" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="start" id="text-141">正确输出：1.5、2</ns0:text>
+  <ns0:text x="565" y="750" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="start" id="text-142">错误输出：0、0.5</ns0:text>
+  <ns0:text x="40" y="825" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#304D63" text-anchor="start" id="text-143">教学构造，关闭 dropout；接口里的 causal 对齐方向与布尔掩码语义需分别核对。</ns0:text>
+</ns0:svg>
