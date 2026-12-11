@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="550" viewBox="0 0 1520 550" role="img" aria-labelledby="title desc">
+<title id="title">标签移位与预测行对齐</title>
+<desc id="desc">同一列的实线连接输入、输出和目标；浅蓝折线在列间空白中把下一位置输入送到当前预测行的目标。前三个目标是趴在、窗边和 EOS，末行忽略。</desc>
+<rect x="0" y="0" width="1520" height="550" fill="#FFFFFF"/>
+<text x="42" y="102" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="25" font-weight="600" fill="#173F39" text-anchor="middle" dominant-baseline="middle">输入</text>
+<text x="42" y="286" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="25" font-weight="600" fill="#173F39" text-anchor="middle" dominant-baseline="middle">输出</text>
+<text x="42" y="470" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="25" font-weight="600" fill="#173F39" text-anchor="middle" dominant-baseline="middle">目标</text>
+<text x="230" y="27" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="23" font-weight="400" fill="#596F81" text-anchor="middle" dominant-baseline="middle">位置 0</text>
+<rect x="105.0" y="60" width="250" height="84" rx="14" fill="#EBF2F8" stroke="#356A9C" stroke-width="1.8"/>
+<text x="230.0" y="102.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="600" fill="#356A9C" text-anchor="middle" dominant-baseline="middle">小猫</text>
+<rect x="105.0" y="244" width="250" height="84" rx="14" fill="#E8F4EF" stroke="#397E72" stroke-width="1.8"/>
+<text x="230.0" y="269.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="600" fill="#397E72" text-anchor="middle" dominant-baseline="middle">第 0 行 logits</text>
+<text x="230.0" y="303.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="23" font-weight="400" fill="#397E72" text-anchor="middle" dominant-baseline="middle">六个候选分数</text>
+<rect x="105.0" y="428" width="250" height="84" rx="14" fill="#FFF3E1" stroke="#A46D2D" stroke-width="1.8"/>
+<text x="230.0" y="470.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="600" fill="#A46D2D" text-anchor="middle" dominant-baseline="middle">趴在</text>
+<polyline points="230,156 230,232" fill="none" stroke="#356A9C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="230,232 226.13,223.00 233.87,223.00" fill="#356A9C"/>
+<polyline points="230,340 230,416" fill="none" stroke="#A46D2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="230,416 226.13,407.00 233.87,407.00" fill="#A46D2D"/>
+<text x="590" y="27" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="23" font-weight="400" fill="#596F81" text-anchor="middle" dominant-baseline="middle">位置 1</text>
+<rect x="465.0" y="60" width="250" height="84" rx="14" fill="#EBF2F8" stroke="#356A9C" stroke-width="1.8"/>
+<text x="590.0" y="102.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="600" fill="#356A9C" text-anchor="middle" dominant-baseline="middle">趴在</text>
+<rect x="465.0" y="244" width="250" height="84" rx="14" fill="#E8F4EF" stroke="#397E72" stroke-width="1.8"/>
+<text x="590.0" y="269.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="600" fill="#397E72" text-anchor="middle" dominant-baseline="middle">第 1 行 logits</text>
+<text x="590.0" y="303.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="23" font-weight="400" fill="#397E72" text-anchor="middle" dominant-baseline="middle">六个候选分数</text>
+<rect x="465.0" y="428" width="250" height="84" rx="14" fill="#FFF3E1" stroke="#A46D2D" stroke-width="1.8"/>
+<text x="590.0" y="470.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="600" fill="#A46D2D" text-anchor="middle" dominant-baseline="middle">窗边</text>
+<polyline points="590,156 590,232" fill="none" stroke="#356A9C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="590,232 586.13,223.00 593.87,223.00" fill="#356A9C"/>
+<polyline points="590,340 590,416" fill="none" stroke="#A46D2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="590,416 586.13,407.00 593.87,407.00" fill="#A46D2D"/>
+<polyline points="453.0,102 410.0,102 410.0,470 367.0,470" fill="none" stroke="#A9BDCE" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="367.0,470 375.00,466.56 375.00,473.44" fill="#A9BDCE"/>
+<text x="950" y="27" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="23" font-weight="400" fill="#596F81" text-anchor="middle" dominant-baseline="middle">位置 2</text>
+<rect x="825.0" y="60" width="250" height="84" rx="14" fill="#EBF2F8" stroke="#356A9C" stroke-width="1.8"/>
+<text x="950.0" y="102.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="600" fill="#356A9C" text-anchor="middle" dominant-baseline="middle">窗边</text>
+<rect x="825.0" y="244" width="250" height="84" rx="14" fill="#E8F4EF" stroke="#397E72" stroke-width="1.8"/>
+<text x="950.0" y="269.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="600" fill="#397E72" text-anchor="middle" dominant-baseline="middle">第 2 行 logits</text>
+<text x="950.0" y="303.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="23" font-weight="400" fill="#397E72" text-anchor="middle" dominant-baseline="middle">六个候选分数</text>
+<rect x="825.0" y="428" width="250" height="84" rx="14" fill="#FFF3E1" stroke="#A46D2D" stroke-width="1.8"/>
+<text x="950.0" y="470.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="600" fill="#A46D2D" text-anchor="middle" dominant-baseline="middle">EOS</text>
+<polyline points="950,156 950,232" fill="none" stroke="#356A9C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="950,232 946.13,223.00 953.87,223.00" fill="#356A9C"/>
+<polyline points="950,340 950,416" fill="none" stroke="#A46D2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="950,416 946.13,407.00 953.87,407.00" fill="#A46D2D"/>
+<polyline points="813.0,102 770.0,102 770.0,470 727.0,470" fill="none" stroke="#A9BDCE" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="727.0,470 735.00,466.56 735.00,473.44" fill="#A9BDCE"/>
+<text x="1310" y="27" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="23" font-weight="400" fill="#596F81" text-anchor="middle" dominant-baseline="middle">位置 3</text>
+<rect x="1185.0" y="60" width="250" height="84" rx="14" fill="#EBF2F8" stroke="#356A9C" stroke-width="1.8"/>
+<text x="1310.0" y="102.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="600" fill="#356A9C" text-anchor="middle" dominant-baseline="middle">EOS</text>
+<rect x="1185.0" y="244" width="250" height="84" rx="14" fill="#E8F4EF" stroke="#397E72" stroke-width="1.8"/>
+<text x="1310.0" y="269.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="600" fill="#397E72" text-anchor="middle" dominant-baseline="middle">第 3 行 logits</text>
+<text x="1310.0" y="303.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="23" font-weight="400" fill="#397E72" text-anchor="middle" dominant-baseline="middle">六个候选分数</text>
+<rect x="1185.0" y="428" width="250" height="84" rx="14" fill="#F1EDF8" stroke="#7A60A4" stroke-width="1.8"/>
+<text x="1310.0" y="470.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="600" fill="#7A60A4" text-anchor="middle" dominant-baseline="middle">忽略</text>
+<polyline points="1310,156 1310,232" fill="none" stroke="#356A9C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1310,232 1306.13,223.00 1313.87,223.00" fill="#356A9C"/>
+<polyline points="1310,340 1310,416" fill="none" stroke="#A9BDCE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polygon points="1310,416 1306.13,407.00 1313.87,407.00" fill="#A9BDCE"/>
+<polyline points="1173.0,102 1130.0,102 1130.0,470 1087.0,470" fill="none" stroke="#A9BDCE" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1087.0,470 1095.00,466.56 1095.00,473.44" fill="#A9BDCE"/>
+</svg>

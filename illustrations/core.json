@@ -288,14 +288,14 @@
     "section": "2.1",
     "heading": "从整网走到一个解码器块",
     "file": "r5-operators-block-shapes.svg",
-    "caption": "一个 pre-norm 解码器块的两条残差分支。Q/K/V 的末维按各自头数与头宽拆开；Attention 经输出投影回 [B,S,H] 才能加原输入，gate/up 扩到 [B,S,F] 后由 down 投影回 [B,S,H] 才能做第二次残差加法。图较宽，向右滑动可查看输出投影和残差加法。",
+    "caption": "一个 pre-norm 解码器块的两条残差分支。Q/K/V 的末维按各自头数与头宽拆开；Attention 经输出投影回 [B,S,H] 才能加原输入，gate/up 扩到 [B,S,F] 后由 down 投影回 [B,S,H] 才能做第二次残差加法。",
     "source": "",
     "author": "AI Infra 知识全解",
     "license": "本书原创插图",
     "license_url": "",
     "method": "svg",
     "reference": "https://arxiv.org/abs/2307.09288",
-    "anchor_text": "第二张图展开其中一个块的两条残差支路，并在每个模块后标出外形。",
+    "anchor_text": "第二张图展开两条残差支路，并标出各步形状。",
     "anchor_id": "fig-2-1-20"
   },
   {
@@ -1377,7 +1377,7 @@
     "license": "本书原创示意图",
     "license_url": "",
     "method": "svg",
-    "anchor_text": "图中八维头的 interleaved 布局",
+    "anchor_text": "图中八维头的 interleaved（相邻配对）布局",
     "anchor_id": "fig-2-1-9",
     "alt": "八维单头的两种 RoPE 通道配对：interleaved 为 (0,1)、(2,3)、(4,5)、(6,7)，split-half 为 (0,4)、(1,5)、(2,6)、(3,7)。相同字母标同一旋转平面，切换布局要匹配 checkpoint 权重。"
   },

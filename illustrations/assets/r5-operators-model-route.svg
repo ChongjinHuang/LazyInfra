@@ -1,34 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" role="img" aria-labelledby="title desc">
-  <title id="title">从 token 编号到训练损失的解码器网络</title>
-  <desc id="desc">双行蛇形流程图：输入 token ID 的形状为 B×S，经 Embedding 得 B×S×H，经过 N 个解码器块后形状不变；最终 RMSNorm 保持该形状，词表投影产生 B×S×V logits；交叉熵结合目标 ID 和监督掩码汇总标量损失。反向从损失沿依赖链传回。</desc>
-  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 10 5 0 10 Z" fill="#4e8278"/></marker></defs>
-  <rect width="1000" height="650" rx="20" fill="#f6f8fc"/>
-  <text x="35" y="53" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#193e3a">先看整个网络：一次训练前向经过哪些模块</text>
-  <text x="35" y="88" font-family="Arial, sans-serif" font-size="20" fill="#405b58">无 padding 的 decoder-only 模型；沿箭头按 ① 至 ⑥ 阅读，形状顺序是 [B, S, 通道]。</text>
-  <g font-family="Arial, sans-serif" text-anchor="middle">
-    <rect x="45" y="137" width="275" height="143" rx="16" fill="#e3ebf3" stroke="#8da6bd" stroke-width="2"/>
-    <text x="182" y="181" font-size="23" font-weight="700" fill="#19324f">① token ID</text><text x="182" y="237" font-size="26" fill="#19324f">[B, S]</text>
-    <rect x="362" y="137" width="275" height="143" rx="16" fill="#e1f1ed" stroke="#6da99b" stroke-width="2"/>
-    <text x="499" y="181" font-size="23" font-weight="700" fill="#174d45">② Embedding</text><text x="499" y="237" font-size="26" fill="#174d45">[B, S, H]</text>
-    <rect x="679" y="137" width="275" height="143" rx="16" fill="#d5ebe5" stroke="#539889" stroke-width="2"/>
-    <text x="816" y="181" font-size="23" font-weight="700" fill="#174d45">③ N 个解码器块</text><text x="816" y="237" font-size="26" fill="#174d45">[B, S, H]</text>
-    <rect x="679" y="379" width="275" height="143" rx="16" fill="#e1f1ed" stroke="#6da99b" stroke-width="2"/>
-    <text x="816" y="423" font-size="23" font-weight="700" fill="#174d45">④ 最终 RMSNorm</text><text x="816" y="479" font-size="26" fill="#174d45">[B, S, H]</text>
-    <rect x="362" y="379" width="275" height="143" rx="16" fill="#e7edf7" stroke="#8c9fbd" stroke-width="2"/>
-    <text x="499" y="423" font-size="23" font-weight="700" fill="#19324f">⑤ 词表投影</text><text x="499" y="479" font-size="26" fill="#19324f">[B, S, V]</text>
-    <rect x="45" y="379" width="275" height="143" rx="16" fill="#fff0db" stroke="#d5a253" stroke-width="2"/>
-    <text x="182" y="416" font-size="23" font-weight="700" fill="#734714">⑥ 交叉熵</text>
-    <text x="182" y="454" font-size="19" fill="#734714">logits + 目标 ID / 掩码</text>
-    <text x="182" y="491" font-size="24" fill="#734714">标量损失 L</text>
-  </g>
-  <g fill="none" stroke="#4e8278" stroke-width="4" marker-end="url(#arrow)">
-    <path d="M326 209 H354"/><path d="M643 209 H671"/>
-    <path d="M816 286 V371"/>
-    <path d="M673 450 H645"/><path d="M356 450 H328"/>
-  </g>
-  <rect x="45" y="553" width="275" height="49" rx="12" fill="#fff8eb" stroke="#d5a253"/>
-  <text x="65" y="584" font-family="Arial, sans-serif" font-size="18" fill="#734714">目标 ID / 监督掩码 [B,S]</text>
-  <path d="M182 550 V530" fill="none" stroke="#b47b36" stroke-width="3" marker-end="url(#arrow)"/>
-  <rect x="362" y="553" width="592" height="49" rx="12" fill="#eef5f4" stroke="#b5cfca"/>
-  <text x="379" y="584" font-family="Arial, sans-serif" font-size="19" fill="#2e5851">反向传回参数；汇总多个微批梯度后才更新一次。</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="540" viewBox="0 0 1120 540" role="img" aria-labelledby="title desc">
+<title id="title">从 token ID 到训练损失</title>
+<desc id="desc">输入查表后经过 N 个解码器块、最终 RMSNorm 和词表投影。交叉熵同时接收 logits、标签与监督掩码。箭头只表示计算依赖，不覆盖框体。</desc>
+<rect x="0" y="0" width="1120" height="540" fill="#FFFFFF"/>
+<rect x="30" y="28" width="290" height="130" rx="14" fill="#EBF2F8" stroke="#356A9C" stroke-width="1.8"/>
+<text x="175.0" y="76.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="600" fill="#356A9C" text-anchor="middle" dominant-baseline="middle">① token ID</text>
+<text x="175.0" y="110.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="23" font-weight="400" fill="#356A9C" text-anchor="middle" dominant-baseline="middle">[B, S]</text>
+<rect x="415" y="28" width="290" height="130" rx="14" fill="#E8F4EF" stroke="#397E72" stroke-width="1.8"/>
+<text x="560.0" y="76.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="600" fill="#397E72" text-anchor="middle" dominant-baseline="middle">② Embedding</text>
+<text x="560.0" y="110.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="23" font-weight="400" fill="#397E72" text-anchor="middle" dominant-baseline="middle">[B, S, H]</text>
+<rect x="800" y="28" width="290" height="130" rx="14" fill="#E8F4EF" stroke="#397E72" stroke-width="1.8"/>
+<text x="945.0" y="76.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="600" fill="#397E72" text-anchor="middle" dominant-baseline="middle">③ N 个解码器块</text>
+<text x="945.0" y="110.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="23" font-weight="400" fill="#397E72" text-anchor="middle" dominant-baseline="middle">[B, S, H]</text>
+<rect x="800" y="244" width="290" height="130" rx="14" fill="#E8F4EF" stroke="#397E72" stroke-width="1.8"/>
+<text x="945.0" y="292.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="600" fill="#397E72" text-anchor="middle" dominant-baseline="middle">④ 最终 RMSNorm</text>
+<text x="945.0" y="326.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="23" font-weight="400" fill="#397E72" text-anchor="middle" dominant-baseline="middle">[B, S, H]</text>
+<rect x="415" y="244" width="290" height="130" rx="14" fill="#EBF2F8" stroke="#356A9C" stroke-width="1.8"/>
+<text x="560.0" y="292.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="600" fill="#356A9C" text-anchor="middle" dominant-baseline="middle">⑤ 词表投影</text>
+<text x="560.0" y="326.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="23" font-weight="400" fill="#356A9C" text-anchor="middle" dominant-baseline="middle">[B, S, V]</text>
+<rect x="30" y="244" width="290" height="130" rx="14" fill="#FFF3E1" stroke="#A46D2D" stroke-width="1.8"/>
+<text x="175.0" y="275.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="600" fill="#A46D2D" text-anchor="middle" dominant-baseline="middle">⑥ 交叉熵</text>
+<text x="175.0" y="309.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="21" font-weight="400" fill="#A46D2D" text-anchor="middle" dominant-baseline="middle">logits + 目标 ID / 掩码</text>
+<text x="175.0" y="343.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="21" font-weight="400" fill="#A46D2D" text-anchor="middle" dominant-baseline="middle">标量损失 L</text>
+<polyline points="332,93.0 403,93.0" fill="none" stroke="#397E72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="403,93.0 394.00,96.87 394.00,89.13" fill="#397E72"/>
+<polyline points="717,93.0 788,93.0" fill="none" stroke="#397E72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="788,93.0 779.00,96.87 779.00,89.13" fill="#397E72"/>
+<polyline points="945,170 945,232" fill="none" stroke="#397E72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="945,232 941.13,223.00 948.87,223.00" fill="#397E72"/>
+<polyline points="788,309.0 717,309.0" fill="none" stroke="#397E72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="717,309.0 726.00,305.13 726.00,312.87" fill="#397E72"/>
+<polyline points="403,309.0 332,309.0" fill="none" stroke="#397E72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="332,309.0 341.00,305.13 341.00,312.87" fill="#397E72"/>
+<rect x="30" y="450" width="290" height="64" rx="14" fill="#FFF3E1" stroke="#A46D2D" stroke-width="1.8"/>
+<text x="175.0" y="482.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="20" font-weight="600" fill="#A46D2D" text-anchor="middle" dominant-baseline="middle">目标 ID / 监督掩码 [B,S]</text>
+<polyline points="175,438 175,386" fill="none" stroke="#A46D2D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="175,386 178.87,395.00 171.13,395.00" fill="#A46D2D"/>
+<rect x="415" y="450" width="675" height="64" rx="14" fill="#E8F4EF" stroke="#397E72" stroke-width="1.8"/>
+<text x="752.5" y="482.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="21" font-weight="600" fill="#397E72" text-anchor="middle" dominant-baseline="middle">反向传回参数；汇总多个微批梯度后更新一次。</text>
 </svg>
