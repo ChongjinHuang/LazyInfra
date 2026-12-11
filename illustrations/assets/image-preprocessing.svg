@@ -1,0 +1,157 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="820" viewBox="0 0 1300 820" role="img" aria-labelledby="title desc">
+  <title id="title">图像预处理、patch 划分与 RGB 通道</title>
+  <desc id="desc">两条示意路径分别采用缩放后裁剪、缩放后填充，实际操作由模型决定。尺寸按高×宽标注。8×8 图像分为 16 个 2×2 patch；放大的一个 patch 含 R、G、B 各四个数，共 12 个值。像素值和展开顺序仅作示意。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#107F7A" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1300" height="820" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" />
+  <g font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif">
+    <text x="143" y="173" text-anchor="middle" dominant-baseline="middle" font-size="27" font-weight="600" fill="#17324D">原图 6×12</text>
+    <rect x="35" y="200" width="216" height="108" rx="0" fill="#E2F4EF" stroke="#107F7A" stroke-width="1.5" />
+    <path d="M 109.52000000000001 246.116 L 112.868 205.94000000000003 L 134.63 232.72400000000002 Q 143.0 222.68000000000004 151.37 232.72400000000002 L 173.132 205.94000000000003 L 176.48 246.116 Q 186.524 289.64000000000004 143.0 289.64000000000004 Q 99.476 289.64000000000004 109.52000000000001 246.116 Z" fill="#F3CC96" stroke="#986632" stroke-width="1.8" />
+    <circle cx="129.608" cy="256.16" r="2.5109999999999997" fill="#17324D" />
+    <circle cx="156.392" cy="256.16" r="2.5109999999999997" fill="#17324D" />
+    <path d="M 138.9824 264.53000000000003 L 147.0176 264.53000000000003 L 143.0 269.552 Z" fill="#17324D" />
+    <polyline points="265,254 305,254 305,124 363,124" fill="none" stroke="#107F7A" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#arrow)" />
+    <polyline points="305,254 305,334 426,334" fill="none" stroke="#107F7A" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#arrow)" />
+    <text x="508" y="32" text-anchor="middle" dominant-baseline="middle" font-size="27" font-weight="600" fill="#17324D">等比缩放至 8×16</text>
+    <rect x="380" y="60" width="256" height="128" rx="0" fill="#E2F4EF" stroke="#107F7A" stroke-width="1.5" />
+    <path d="M 468.32 114.656 L 472.288 67.04 L 498.08 98.784 Q 508.0 86.88 517.92 98.784 L 543.712 67.04 L 547.68 114.656 Q 559.5840000000001 166.24 508.0 166.24 Q 456.416 166.24 468.32 114.656 Z" fill="#F3CC96" stroke="#986632" stroke-width="1.8" />
+    <circle cx="492.128" cy="126.56" r="2.976" fill="#17324D" />
+    <circle cx="523.872" cy="126.56" r="2.976" fill="#17324D" />
+    <path d="M 503.2384 136.48 L 512.7616 136.48 L 508.0 142.43200000000002 Z" fill="#17324D" />
+    <rect x="444" y="60" width="128" height="128" fill="none" stroke="#B96420" stroke-width="3" stroke-dasharray="8 5" />
+    <text x="508" y="214" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#B96420">裁剪中间的 8×8 区域</text>
+    <polyline points="651,124 831,124 831,274 940,274" fill="none" stroke="#107F7A" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#arrow)" />
+    <text x="508" y="247" text-anchor="middle" dominant-baseline="middle" font-size="27" font-weight="600" fill="#17324D">等比缩放至 4×8</text>
+    <rect x="444" y="270" width="128" height="128" rx="0" fill="#E9EDF1" stroke="#BAC7D1" stroke-width="1.5" />
+    <rect x="444" y="302" width="128" height="64" rx="0" fill="#E2F4EF" stroke="#107F7A" stroke-width="1.5" />
+    <path d="M 488.16 329.328 L 490.144 305.52 L 503.04 321.392 Q 508.0 315.44 512.96 321.392 L 525.856 305.52 L 527.84 329.328 Q 533.792 355.11999999999995 508.0 355.11999999999995 Q 482.20799999999997 355.11999999999995 488.16 329.328 Z" fill="#F3CC96" stroke="#986632" stroke-width="1.8" />
+    <circle cx="500.064" cy="335.28" r="1.5" fill="#17324D" />
+    <circle cx="515.936" cy="335.28" r="1.5" fill="#17324D" />
+    <path d="M 505.6192 340.23999999999995 L 510.3808 340.23999999999995 L 508.0 343.21599999999995 Z" fill="#17324D" />
+    <text x="508" y="428" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#54677C">上下各填充 2 行</text>
+    <polyline points="586,334 831,334 831,274" fill="none" stroke="#107F7A" stroke-width="2.3" stroke-linejoin="round" />
+    <text x="1064" y="139" text-anchor="middle" dominant-baseline="middle" font-size="27" font-weight="600" fill="#17324D">8×8 RGB 图像</text>
+    <rect x="960" y="170" width="26" height="26" rx="0" fill="rgb(240, 80, 40)" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="986" y="170" width="26" height="26" rx="0" fill="rgb(20, 180, 60)" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1012" y="170" width="26" height="26" rx="0" fill="#E4EEEA" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1038" y="170" width="26" height="26" rx="0" fill="#E4EEEA" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1064" y="170" width="26" height="26" rx="0" fill="#DCE9F1" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1090" y="170" width="26" height="26" rx="0" fill="#DCE9F1" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1116" y="170" width="26" height="26" rx="0" fill="#E2F4EF" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1142" y="170" width="26" height="26" rx="0" fill="#E2F4EF" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="960" y="196" width="26" height="26" rx="0" fill="rgb(40, 60, 220)" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="986" y="196" width="26" height="26" rx="0" fill="rgb(200, 160, 100)" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1012" y="196" width="26" height="26" rx="0" fill="#E4EEEA" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1038" y="196" width="26" height="26" rx="0" fill="#E4EEEA" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1064" y="196" width="26" height="26" rx="0" fill="#DCE9F1" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1090" y="196" width="26" height="26" rx="0" fill="#DCE9F1" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1116" y="196" width="26" height="26" rx="0" fill="#E2F4EF" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1142" y="196" width="26" height="26" rx="0" fill="#E2F4EF" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="960" y="222" width="26" height="26" rx="0" fill="#E4EEEA" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="986" y="222" width="26" height="26" rx="0" fill="#E4EEEA" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1012" y="222" width="26" height="26" rx="0" fill="#DCE9F1" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1038" y="222" width="26" height="26" rx="0" fill="#DCE9F1" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1064" y="222" width="26" height="26" rx="0" fill="#E2F4EF" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1090" y="222" width="26" height="26" rx="0" fill="#E2F4EF" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1116" y="222" width="26" height="26" rx="0" fill="#F0E7D8" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1142" y="222" width="26" height="26" rx="0" fill="#F0E7D8" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="960" y="248" width="26" height="26" rx="0" fill="#E4EEEA" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="986" y="248" width="26" height="26" rx="0" fill="#E4EEEA" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1012" y="248" width="26" height="26" rx="0" fill="#DCE9F1" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1038" y="248" width="26" height="26" rx="0" fill="#DCE9F1" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1064" y="248" width="26" height="26" rx="0" fill="#E2F4EF" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1090" y="248" width="26" height="26" rx="0" fill="#E2F4EF" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1116" y="248" width="26" height="26" rx="0" fill="#F0E7D8" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1142" y="248" width="26" height="26" rx="0" fill="#F0E7D8" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="960" y="274" width="26" height="26" rx="0" fill="#DCE9F1" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="986" y="274" width="26" height="26" rx="0" fill="#DCE9F1" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1012" y="274" width="26" height="26" rx="0" fill="#E2F4EF" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1038" y="274" width="26" height="26" rx="0" fill="#E2F4EF" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1064" y="274" width="26" height="26" rx="0" fill="#F0E7D8" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1090" y="274" width="26" height="26" rx="0" fill="#F0E7D8" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1116" y="274" width="26" height="26" rx="0" fill="#E4EEEA" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1142" y="274" width="26" height="26" rx="0" fill="#E4EEEA" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="960" y="300" width="26" height="26" rx="0" fill="#DCE9F1" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="986" y="300" width="26" height="26" rx="0" fill="#DCE9F1" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1012" y="300" width="26" height="26" rx="0" fill="#E2F4EF" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1038" y="300" width="26" height="26" rx="0" fill="#E2F4EF" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1064" y="300" width="26" height="26" rx="0" fill="#F0E7D8" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1090" y="300" width="26" height="26" rx="0" fill="#F0E7D8" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1116" y="300" width="26" height="26" rx="0" fill="#E4EEEA" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1142" y="300" width="26" height="26" rx="0" fill="#E4EEEA" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="960" y="326" width="26" height="26" rx="0" fill="#E2F4EF" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="986" y="326" width="26" height="26" rx="0" fill="#E2F4EF" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1012" y="326" width="26" height="26" rx="0" fill="#F0E7D8" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1038" y="326" width="26" height="26" rx="0" fill="#F0E7D8" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1064" y="326" width="26" height="26" rx="0" fill="#E4EEEA" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1090" y="326" width="26" height="26" rx="0" fill="#E4EEEA" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1116" y="326" width="26" height="26" rx="0" fill="#DCE9F1" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1142" y="326" width="26" height="26" rx="0" fill="#DCE9F1" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="960" y="352" width="26" height="26" rx="0" fill="#E2F4EF" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="986" y="352" width="26" height="26" rx="0" fill="#E2F4EF" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1012" y="352" width="26" height="26" rx="0" fill="#F0E7D8" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1038" y="352" width="26" height="26" rx="0" fill="#F0E7D8" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1064" y="352" width="26" height="26" rx="0" fill="#E4EEEA" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1090" y="352" width="26" height="26" rx="0" fill="#E4EEEA" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1116" y="352" width="26" height="26" rx="0" fill="#DCE9F1" stroke="#C5D2D8" stroke-width="0.8" />
+    <rect x="1142" y="352" width="26" height="26" rx="0" fill="#DCE9F1" stroke="#C5D2D8" stroke-width="0.8" />
+    <polyline points="960,170 960,378" fill="none" stroke="#2865B0" stroke-width="2.3" stroke-linejoin="round" />
+    <polyline points="960,170 1168,170" fill="none" stroke="#2865B0" stroke-width="2.3" stroke-linejoin="round" />
+    <polyline points="1012,170 1012,378" fill="none" stroke="#2865B0" stroke-width="2.3" stroke-linejoin="round" />
+    <polyline points="960,222 1168,222" fill="none" stroke="#2865B0" stroke-width="2.3" stroke-linejoin="round" />
+    <polyline points="1064,170 1064,378" fill="none" stroke="#2865B0" stroke-width="2.3" stroke-linejoin="round" />
+    <polyline points="960,274 1168,274" fill="none" stroke="#2865B0" stroke-width="2.3" stroke-linejoin="round" />
+    <polyline points="1116,170 1116,378" fill="none" stroke="#2865B0" stroke-width="2.3" stroke-linejoin="round" />
+    <polyline points="960,326 1168,326" fill="none" stroke="#2865B0" stroke-width="2.3" stroke-linejoin="round" />
+    <polyline points="1168,170 1168,378" fill="none" stroke="#2865B0" stroke-width="2.3" stroke-linejoin="round" />
+    <polyline points="960,378 1168,378" fill="none" stroke="#2865B0" stroke-width="2.3" stroke-linejoin="round" />
+    <rect x="960" y="170" width="52" height="52" rx="0" fill="none" stroke="#B96420" stroke-width="3" />
+    <text x="1064" y="411" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#17324D">每块 2×2 像素</text>
+    <text x="1064" y="443" text-anchor="middle" dominant-baseline="middle" font-size="26" font-weight="400" fill="#2865B0">4×4 = 16 个 patch</text>
+    <text x="130" y="526" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="600" fill="#B96420">左上角的一个 patch</text>
+    <rect x="70" y="557" width="60" height="60" rx="0" fill="rgb(240, 80, 40)" stroke="#FFFFFF" stroke-width="2" />
+    <rect x="130" y="557" width="60" height="60" rx="0" fill="rgb(20, 180, 60)" stroke="#FFFFFF" stroke-width="2" />
+    <rect x="70" y="617" width="60" height="60" rx="0" fill="rgb(40, 60, 220)" stroke="#FFFFFF" stroke-width="2" />
+    <rect x="130" y="617" width="60" height="60" rx="0" fill="rgb(200, 160, 100)" stroke="#FFFFFF" stroke-width="2" />
+    <rect x="70" y="557" width="120" height="120" rx="0" fill="none" stroke="#B96420" stroke-width="2.5" />
+    <polyline points="205,617 290,617 290,510 980,510" fill="none" stroke="#107F7A" stroke-width="2.3" stroke-linejoin="round" />
+    <text x="742" y="478" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="400" fill="#17324D">同一个像素的位置，在三个通道中一一对应</text>
+    <polyline points="460,510 460,544" fill="none" stroke="#107F7A" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#arrow)" />
+    <rect x="400" y="557" width="60" height="60" rx="0" fill="#FFF0ED" stroke="#B44734" stroke-width="1.2" />
+    <text x="430" y="587" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#B44734">240</text>
+    <rect x="460" y="557" width="60" height="60" rx="0" fill="#FFF0ED" stroke="#B44734" stroke-width="1.2" />
+    <text x="490" y="587" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#B44734">20</text>
+    <rect x="400" y="617" width="60" height="60" rx="0" fill="#FFF0ED" stroke="#B44734" stroke-width="1.2" />
+    <text x="430" y="647" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#B44734">40</text>
+    <rect x="460" y="617" width="60" height="60" rx="0" fill="#FFF0ED" stroke="#B44734" stroke-width="1.2" />
+    <text x="490" y="647" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#B44734">200</text>
+    <text x="460" y="709" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="400" fill="#B44734">R：红色通道</text>
+    <polyline points="720,510 720,544" fill="none" stroke="#107F7A" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#arrow)" />
+    <rect x="660" y="557" width="60" height="60" rx="0" fill="#E2F4EF" stroke="#107F7A" stroke-width="1.2" />
+    <text x="690" y="587" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#107F7A">80</text>
+    <rect x="720" y="557" width="60" height="60" rx="0" fill="#E2F4EF" stroke="#107F7A" stroke-width="1.2" />
+    <text x="750" y="587" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#107F7A">180</text>
+    <rect x="660" y="617" width="60" height="60" rx="0" fill="#E2F4EF" stroke="#107F7A" stroke-width="1.2" />
+    <text x="690" y="647" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#107F7A">60</text>
+    <rect x="720" y="617" width="60" height="60" rx="0" fill="#E2F4EF" stroke="#107F7A" stroke-width="1.2" />
+    <text x="750" y="647" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#107F7A">160</text>
+    <text x="720" y="709" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="400" fill="#107F7A">G：绿色通道</text>
+    <polyline points="980,510 980,544" fill="none" stroke="#107F7A" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#arrow)" />
+    <rect x="920" y="557" width="60" height="60" rx="0" fill="#E8F1FE" stroke="#2865B0" stroke-width="1.2" />
+    <text x="950" y="587" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#2865B0">40</text>
+    <rect x="980" y="557" width="60" height="60" rx="0" fill="#E8F1FE" stroke="#2865B0" stroke-width="1.2" />
+    <text x="1010" y="587" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#2865B0">60</text>
+    <rect x="920" y="617" width="60" height="60" rx="0" fill="#E8F1FE" stroke="#2865B0" stroke-width="1.2" />
+    <text x="950" y="647" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#2865B0">220</text>
+    <rect x="980" y="617" width="60" height="60" rx="0" fill="#E8F1FE" stroke="#2865B0" stroke-width="1.2" />
+    <text x="1010" y="647" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#2865B0">100</text>
+    <text x="980" y="709" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="400" fill="#2865B0">B：蓝色通道</text>
+    <text x="650" y="756" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#17324D">示意按 R → G → B 逐通道、逐行展开：</text>
+    <text x="650" y="791" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="400" fill="#17324D">[240, 20, 40, 200 | 80, 180, 60, 160 | 40, 60, 220, 100]</text>
+  </g>
+</svg>

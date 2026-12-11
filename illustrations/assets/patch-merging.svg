@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1656" height="769" viewBox="0 0 1656 769" role="img" aria-labelledby="title desc" version="1.1">
+  <title id="title">相邻patch合并为视觉token</title>
+  <desc id="desc">4×4 patch 网格按相邻 2×2 分组，合并为四个视觉 token。左上组是 0、1、4、5；空间分组与逐行展平后的连续四行不同。</desc>
+  <rect x="0" y="0" width="1656" height="769" fill="#FFFFFF" />
+  <g transform="translate(-71 -27)">
+    <rect x="120" y="140" width="117" height="117" rx="15" fill="#E2F4EF" stroke="#107F7A" stroke-width="3" />
+    <text x="178.5" y="198.5" fill="#107F7A" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="35" font-weight="600" text-anchor="middle" dominant-baseline="central">0</text>
+    <rect x="245" y="140" width="117" height="117" rx="15" fill="#E2F4EF" stroke="#107F7A" stroke-width="3" />
+    <text x="303.5" y="198.5" fill="#107F7A" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="35" font-weight="600" text-anchor="middle" dominant-baseline="central">1</text>
+    <rect x="370" y="140" width="117" height="117" rx="15" fill="#E8F1FE" stroke="#2865B0" stroke-width="3" />
+    <text x="428.5" y="198.5" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="35" font-weight="600" text-anchor="middle" dominant-baseline="central">2</text>
+    <rect x="495" y="140" width="117" height="117" rx="15" fill="#E8F1FE" stroke="#2865B0" stroke-width="3" />
+    <text x="553.5" y="198.5" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="35" font-weight="600" text-anchor="middle" dominant-baseline="central">3</text>
+    <rect x="120" y="265" width="117" height="117" rx="15" fill="#E2F4EF" stroke="#107F7A" stroke-width="3" />
+    <text x="178.5" y="323.5" fill="#107F7A" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="35" font-weight="600" text-anchor="middle" dominant-baseline="central">4</text>
+    <rect x="245" y="265" width="117" height="117" rx="15" fill="#E2F4EF" stroke="#107F7A" stroke-width="3" />
+    <text x="303.5" y="323.5" fill="#107F7A" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="35" font-weight="600" text-anchor="middle" dominant-baseline="central">5</text>
+    <rect x="370" y="265" width="117" height="117" rx="15" fill="#E8F1FE" stroke="#2865B0" stroke-width="3" />
+    <text x="428.5" y="323.5" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="35" font-weight="600" text-anchor="middle" dominant-baseline="central">6</text>
+    <rect x="495" y="265" width="117" height="117" rx="15" fill="#E8F1FE" stroke="#2865B0" stroke-width="3" />
+    <text x="553.5" y="323.5" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="35" font-weight="600" text-anchor="middle" dominant-baseline="central">7</text>
+    <rect x="120" y="390" width="117" height="117" rx="15" fill="#FFF0DF" stroke="#B96420" stroke-width="3" />
+    <text x="178.5" y="448.5" fill="#B96420" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="35" font-weight="600" text-anchor="middle" dominant-baseline="central">8</text>
+    <rect x="245" y="390" width="117" height="117" rx="15" fill="#FFF0DF" stroke="#B96420" stroke-width="3" />
+    <text x="303.5" y="448.5" fill="#B96420" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="35" font-weight="600" text-anchor="middle" dominant-baseline="central">9</text>
+    <rect x="370" y="390" width="117" height="117" rx="15" fill="#F0EAF8" stroke="#7754A2" stroke-width="3" />
+    <text x="428.5" y="448.5" fill="#7754A2" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="35" font-weight="600" text-anchor="middle" dominant-baseline="central">10</text>
+    <rect x="495" y="390" width="117" height="117" rx="15" fill="#F0EAF8" stroke="#7754A2" stroke-width="3" />
+    <text x="553.5" y="448.5" fill="#7754A2" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="35" font-weight="600" text-anchor="middle" dominant-baseline="central">11</text>
+    <rect x="120" y="515" width="117" height="117" rx="15" fill="#FFF0DF" stroke="#B96420" stroke-width="3" />
+    <text x="178.5" y="573.5" fill="#B96420" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="35" font-weight="600" text-anchor="middle" dominant-baseline="central">12</text>
+    <rect x="245" y="515" width="117" height="117" rx="15" fill="#FFF0DF" stroke="#B96420" stroke-width="3" />
+    <text x="303.5" y="573.5" fill="#B96420" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="35" font-weight="600" text-anchor="middle" dominant-baseline="central">13</text>
+    <rect x="370" y="515" width="117" height="117" rx="15" fill="#F0EAF8" stroke="#7754A2" stroke-width="3" />
+    <text x="428.5" y="573.5" fill="#7754A2" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="35" font-weight="600" text-anchor="middle" dominant-baseline="central">14</text>
+    <rect x="495" y="515" width="117" height="117" rx="15" fill="#F0EAF8" stroke="#7754A2" stroke-width="3" />
+    <text x="553.5" y="573.5" fill="#7754A2" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="35" font-weight="600" text-anchor="middle" dominant-baseline="central">15</text>
+    <text x="365" y="85" fill="#17324D" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="33" font-weight="600" text-anchor="middle" dominant-baseline="central">原始 patch 网格</text>
+    <polyline points="700,385 920,385" fill="none" stroke="#107F7A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="920,385 907.394,391.09 907.394,378.91" fill="#107F7A" stroke="none" stroke-width="1" />
+    <text x="805" y="325" fill="#107F7A" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="central">相邻 2×2 合并</text>
+    <rect x="1010" y="140" width="240" height="210" rx="15" fill="#E2F4EF" stroke="#107F7A" stroke-width="3" />
+    <text x="1130" y="225" fill="#107F7A" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="38" font-weight="600" text-anchor="middle" dominant-baseline="central">V0</text>
+    <text x="1130" y="265" fill="#17324D" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="central">行 0，列 0</text>
+    <rect x="1290" y="140" width="240" height="210" rx="15" fill="#E8F1FE" stroke="#2865B0" stroke-width="3" />
+    <text x="1410" y="225" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="38" font-weight="600" text-anchor="middle" dominant-baseline="central">V1</text>
+    <text x="1410" y="265" fill="#17324D" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="central">行 0，列 1</text>
+    <rect x="1010" y="390" width="240" height="210" rx="15" fill="#FFF0DF" stroke="#B96420" stroke-width="3" />
+    <text x="1130" y="475" fill="#B96420" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="38" font-weight="600" text-anchor="middle" dominant-baseline="central">V2</text>
+    <text x="1130" y="515" fill="#17324D" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="central">行 1，列 0</text>
+    <rect x="1290" y="390" width="240" height="210" rx="15" fill="#F0EAF8" stroke="#7754A2" stroke-width="3" />
+    <text x="1410" y="475" fill="#7754A2" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="38" font-weight="600" text-anchor="middle" dominant-baseline="central">V3</text>
+    <text x="1410" y="515" fill="#17324D" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="central">行 1，列 1</text>
+    <text x="1270" y="85" fill="#17324D" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="33" font-weight="600" text-anchor="middle" dominant-baseline="central">视觉 token 网格</text>
+    <text x="260" y="740" fill="#107F7A" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="central">[0, 1, 4, 5] → V0</text>
+    <text x="690" y="740" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="central">[2, 3, 6, 7] → V1</text>
+    <text x="1120" y="740" fill="#B96420" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="central">[8, 9, 12, 13] → V2</text>
+    <text x="1550" y="740" fill="#7754A2" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="central">[10, 11, 14, 15] → V3</text>
+  </g>
+</svg>

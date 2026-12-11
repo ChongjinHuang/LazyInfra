@@ -302,7 +302,7 @@ $$
 **工程验收清单**：
 1. **不足 top-k 的行**：文档首行只有 1 个合法位置，固定宽度为 $k$ 的缓冲槽其余位置必须屏蔽；打包批次内各文档先按各自边界生成合法集，再映射回物理缓存位置。
 2. **拆开排障（先固定索引、再放开检索）**：先把入选索引写死，用“普通 Attention + 同款 Mask”对照输出与梯度；通过后再启用索引器，统计入选集合捕获了多少稠密注意力概率质量。集合一致但结果错，查取值与归一；漏掉高概率历史，查索引器检索。多个 Q 命中同一 V 时，反向梯度必须累加回原条目；临界并列分数需单独记录，避免把离散选路抖动混成连续数值误差。
-3. **训练框架打包与并行约束**：接入开源训练框架（如 Megatron-LM / ms-swift 等）的 DSA 实验分支时，需特别核对 `padding_free`、序列打包（Packing）与动态上下文并行（Dynamic CP）三者的组合约束——部分框架在启用 `padding_free` 且使用 DSA 时，若未开 Dynamic CP 会自动关闭打包，同时开启则直接拦截报错。务必同时记录框架版本、入口参数、构图后生效配置及 Batch 元数据再复现。[V3.2-Exp 官方卡](https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp) · [V3.2 报告 §2](https://arxiv.org/html/2512.02556v1#S2) · [§24.1 并行与分片契约](training-onboarding.md#241-三仓接入清单权重归属与分片契约)
+3. **训练框架打包与并行约束**：接入开源训练框架（如 Megatron-LM / ms-swift 等）的 DSA 实验分支时，需特别核对 `padding_free`、序列打包（Packing）与动态上下文并行（Dynamic CP）三者的组合约束——部分框架在启用 `padding_free` 且使用 DSA 时，若未开 Dynamic CP 会自动关闭打包，同时开启则直接拦截报错。务必同时记录框架版本、入口参数、构图后生效配置及 Batch 元数据再复现。[V3.2-Exp 官方卡](https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp) · [V3.2 报告 §2](https://arxiv.org/html/2512.02556v1#S2) · [§24.2 模型构建与权重分片](24-training-onboarding.md#242-模型构建与权重分片)
 
 DSA 为每次查询筛选需要精算的位置，仍保留所有历史 KV。V4 进一步压缩历史条目，降低缓存容量。
 
@@ -648,7 +648,7 @@ V4.1 的局部 SWA 滑窗宽度固定为 128 token，不随 128K 长度增长；
   - **DSpark**：2026 年 7 月发表方法论文并用于 V4 在线服务，随后在 V4.1-Flash 报告中公开配套训练的三层草稿器（[DSpark 原论文](https://arxiv.org/abs/2607.05147)）；
   - **DFlash**：2026 年 2 月发表的独立方法论文，使用时需为目标 Checkpoint 匹配草稿权重（[DFlash 原论文](https://arxiv.org/abs/2602.06036)）。
 
-**训练并行适配参考**：V4 训练系统另采用两阶段上下文并行（CP）与细粒度激活重算，跨 CP 适配时须重点对齐摘要分组、文档边界与近邻输入（§24.2 记录了 V4.1 CP2 路由输入与 Indexer 选择分歧的排障案例）。开源社区的 CSA2 稀疏注意力参考实现可直接对照 NVIDIA Megatron-LM 上游 PR #7224 中的 `csa_sparse_attn` 入口；做多仓适配与重算对齐时，务必把代码提交号、子图范围、并行拓扑与前后向覆盖情况一并归档。[V4 报告 §3](https://arxiv.org/abs/2606.19348) · [NVIDIA V4.1 追踪与参考 PR](https://github.com/NVIDIA/Megatron-LM/pull/7224) · [稀疏注意力参考实现](https://github.com/NVIDIA/Megatron-LM/blob/996c68561cb2f663b904bb8242b3cf9ca306f794/megatron/core/transformer/experimental_attention_variant/csa_utils/fused_sparse_attention.py#L1444) · [§24.2 工程验收](training-onboarding.md#242-从-cpu单卡到多机对齐失败案例与恢复) · [§5.2.2 Qwen 谱系](qwen.md#522-从-qwen-到-qwen38)
+**训练并行适配参考**：V4 训练系统另采用两阶段上下文并行（CP）与细粒度激活重算，跨 CP 适配时须重点对齐摘要分组、文档边界与近邻输入。可按 [§24.3 的逐级验收方法](24-training-onboarding.md#逐级验收与容差校准)，先在最小子图上对齐前向输出与梯度，再逐步加入并行轴、恢复完整模型，最后验证目标多机配置。开源社区的 CSA2 稀疏注意力参考实现可直接对照 NVIDIA Megatron-LM 上游 PR #7224 中的 `csa_sparse_attn` 入口；做多仓适配与重算对齐时，务必把代码提交号、子图范围、并行拓扑与前后向覆盖情况一并归档。[V4 报告 §3](https://arxiv.org/abs/2606.19348) · [NVIDIA V4.1 追踪与参考 PR](https://github.com/NVIDIA/Megatron-LM/pull/7224) · [稀疏注意力参考实现](https://github.com/NVIDIA/Megatron-LM/blob/996c68561cb2f663b904bb8242b3cf9ca306f794/megatron/core/transformer/experimental_attention_variant/csa_utils/fused_sparse_attention.py#L1444) · [§5.2.2 Qwen 谱系](qwen.md#522-从-qwen-到-qwen38)
 
 ### 专题问答：训练、缓存与推理高频问题
 
