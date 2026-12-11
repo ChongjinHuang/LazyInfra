@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 378" role="img" aria-labelledby="title desc">
+  <title id="title">Megatron Core 分布式优化器 Bucket 异步 ReduceScatter 与 CPU 暂存生命周期</title>
+  <desc id="desc">上半部分对应 Megatron Core DDP 真实实现：反向阶段梯度累加进按 bucket 预分配的 main_grad 连续缓冲；末微批该 bucket 内全部参数就绪后异步提交 ReduceScatter(SUM)，通信流读完前不得清零或覆写缓冲；步末 finish_grad_sync() 等待全部 bucket 完成后，分布式优化器读取本卡对应分片。下半部分展示 CPU 暂存区 H2D 回载防覆写与两步整数回归用例。</desc>
+  <style>
+    text { font: 12px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17372f; }
+    .title { font-size: 16px; font-weight: 700; }
+    .head { font-size: 13.5px; font-weight: 700; }
+    .code { font-family: ui-monospace, Menlo, "PingFang SC", monospace; font-size: 11px; font-weight: 600; }
+    .small { font-size: 11px; fill: #4e6059; }
+    .center { text-anchor: middle; dominant-baseline: central; }
+    .green { fill: #225d4e; font-weight: 700; }
+    .amber { fill: #8c5a1f; font-weight: 700; }
+    .accent { fill: #9a4a3a; font-weight: 700; }
+    .panel { fill: #ffffff; stroke: #c2d4ca; stroke-width: 1.4; }
+    .bar-in { fill: #edf3f5; stroke: #7697aa; stroke-width: 1.3; }
+    .bar-rs { fill: #fcf1df; stroke: #c08c47; stroke-width: 1.3; }
+    .bar-out { fill: #dfefe6; stroke: #5d947c; stroke-width: 1.3; }
+    .bar-g { fill: #cbe6d8; stroke: #225d4e; stroke-width: 1.4; }
+    .warn { fill: #fbece8; stroke: #c9897b; stroke-width: 1.3; }
+  </style>
+
+  <rect x="1" y="1" width="898" height="376" rx="10" fill="#f4f8f3" stroke="#c7d6cc"/>
+  <text class="title" x="24" y="29">异步梯度归约与存储复用边界：“CPU 提交返回” ≠ “设备读完可覆写”</text>
+
+  <!-- Top Panel: Real Megatron Core DDP Bucket RS Lifecycle -->
+  <rect class="panel" x="20" y="44" width="860" height="190" rx="8"/>
+  <text class="head green" x="36" y="66">A. Megatron Core DDP Bucket 异步 ReduceScatter 真实时序（反向原地累加 → 满桶异步 RS → 步末等待消费）</text>
+
+  <!-- Phase headers -->
+  <text class="code center" x="234" y="88">1. 反向累加 (mb 1..k)</text>
+  <text class="code center" x="412" y="88">2. 满桶异步提交 RS</text>
+  <text class="code center" x="580" y="88">3. 步末 finish_grad_sync</text>
+  <text class="code center" x="764" y="88">4. 优化器更新与清零</text>
+
+  <line x1="330" y1="98" x2="330" y2="220" stroke="#d5e1da" stroke-dasharray="3 3"/>
+  <line x1="496" y1="98" x2="496" y2="220" stroke="#d5e1da" stroke-dasharray="3 3"/>
+  <line x1="664" y1="98" x2="664" y2="220" stroke="#d5e1da" stroke-dasharray="3 3"/>
+
+  <!-- Lane 1: Backward compute -->
+  <text class="code" x="36" y="118">计算流 (Bwd)</text>
+  <rect class="bar-in" x="150" y="104" width="174" height="24" rx="4"/>
+  <text class="small center" x="237" y="116">各层 dW 写入桶内 main_grad</text>
+  <rect class="bar-in" x="336" y="104" width="154" height="24" rx="4"/>
+  <text class="small center" x="413" y="116">继续算更浅层反向（重叠）</text>
+
+  <!-- Lane 2: Bucket grad_data buffer -->
+  <text class="code" x="36" y="150">Bucket 缓冲</text>
+  <rect class="warn" x="150" y="136" width="508" height="24" rx="4"/>
+  <text class="small accent center" x="404" y="148">整个 Bucket 的 grad_data 在通信流读完前禁止清零、重分配或跨流覆写</text>
+  <rect class="bar-g" x="670" y="136" width="194" height="24" rx="4"/>
+  <text class="small green center" x="767" y="148">步末安全更新 → 下步清零</text>
+
+  <!-- Lane 3: Async RS comm stream -->
+  <text class="code" x="36" y="182">通信流 (NCCL)</text>
+  <rect class="bar-rs" x="336" y="168" width="290" height="24" rx="4"/>
+  <text class="small amber center" x="481" y="180">末微批桶满触发 async RS(SUM) → 写回本卡分片</text>
+
+  <!-- Lane 4: Distributed Optimizer -->
+  <text class="code" x="36" y="212">分布式优化器</text>
+  <rect class="bar-out" x="502" y="198" width="156" height="24" rx="4"/>
+  <text class="small green center" x="580" y="210">wait() 等所有桶完成</text>
+  <rect class="bar-g" x="670" y="198" width="194" height="24" rx="4"/>
+  <text class="small green center" x="767" y="210">读取本卡梯度分片执行 step()</text>
+
+  <!-- Bottom Panel: CPU Stash + Two-step Integer Check -->
+  <rect class="panel" x="20" y="246" width="860" height="116" rx="8"/>
+  <text class="head amber" x="36" y="268">B. CPU 暂存回载（D2H / H2D）防覆写与两步整数回归用例</text>
+
+  <rect class="bar-in" x="36" y="282" width="454" height="66" rx="6"/>
+  <text class="code" x="48" y="299">自定义异步缓存 / CPU 暂存槽位（Stash）两类静默错读防护</text>
+  <text class="small" x="48" y="318">1. 防覆写：H2D 拷贝流记录 CUDA Event，拷完才把固定内存槽还给生产者。</text>
+  <text class="small" x="48" y="336">2. 防别名：D2H 释放 GPU 源显存时同步清理按地址索引的去重键并核代际号。</text>
+
+  <rect class="bar-out" x="506" y="282" width="358" height="66" rx="6"/>
+  <text class="code green" x="518" y="299">连续两次小整数 RS 回归用例（排查跨步覆写）</text>
+  <text class="small" x="518" y="318">步 1：R0=[1,2,3,4], R1=[10,20,30,40] → [11,22] / [33,44]</text>
+  <text class="small" x="518" y="336">步 2 换显著不同整数：若步 1 读到步 2 数据，即存在提前覆写。</text>
+</svg>

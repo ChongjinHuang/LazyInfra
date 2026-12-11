@@ -1,46 +1,93 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 1030" role="img" aria-labelledby="t d"><title id="t">Llama 3.1 8B 的前向路径</title><desc id="d">词向量连续通过 32 层。每层有注意力和门控前馈两个预归一化残差子层。RoPE 只旋转查询和键。</desc><defs><marker id="a" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3"><path d="M0 0L6 3L0 6" fill="none" stroke="#296d61"/></marker></defs><style>text{font-family:system-ui,sans-serif;fill:#163c35;font-size:18px;text-anchor:middle}.label{font-size:15px}.edge{fill:none;stroke:#296d61;stroke-width:2;marker-end:url(#a)}</style><rect width="680" height="1030" fill="#f6faf8"/><rect x="18" y="115" width="644" height="759" rx="20" stroke="#77988e" fill="#eaf3ef" stroke-dasharray="7 5"/><text x="155" y="145">Decoder block × 32</text>
-<rect x="205.0" y="14" width="270" height="42" rx="8" fill="white" stroke="#719c90"/><text x="340" y="41">输入 token IDs   [B,S]</text>
-<path class="edge" d="M340 56 V67"/>
-<rect x="165.0" y="68" width="350" height="42" rx="8" fill="white" stroke="#719c90"/><text x="340" y="95">Embedding   [B,S,4096]</text>
-<path class="edge" d="M340 110 V170"/>
-<rect x="245.0" y="170" width="190" height="42" rx="8" fill="white" stroke="#719c90"/><text x="340" y="197">RMSNorm</text>
-<path class="edge" d="M340 212 V229"/>
-<path class="edge" d="M340 229 H150 V250"/>
-<rect x="80.0" y="250" width="140" height="42" rx="8" fill="white" stroke="#719c90"/><text x="150" y="277">Q · 32 头</text>
-<path class="edge" d="M340 229 H340 V250"/>
-<rect x="270.0" y="250" width="140" height="42" rx="8" fill="white" stroke="#719c90"/><text x="340" y="277">K · 8 头</text>
-<path class="edge" d="M340 229 H530 V250"/>
-<rect x="460.0" y="250" width="140" height="42" rx="8" fill="white" stroke="#719c90"/><text x="530" y="277">V · 8 头</text>
-<path class="edge" d="M150 292 V316"/>
-<rect x="85.0" y="316" width="130" height="42" rx="8" fill="#dbefb9" stroke="#719c90"/><text x="150" y="343">RoPE</text>
-<path class="edge" d="M150 358 V377 H248 V390"/>
-<path class="edge" d="M340 292 V316"/>
-<rect x="275.0" y="316" width="130" height="42" rx="8" fill="#dbefb9" stroke="#719c90"/><text x="340" y="343">RoPE</text>
-<path class="edge" d="M340 358 V377 H248 V390"/>
-<rect x="85.5" y="390" width="325" height="42" rx="8" fill="white" stroke="#719c90"/><text x="248" y="407" class="label">QKᵀ / √128 + 因果掩码</text><text x="248" y="426" class="label">每 4 个连续 Q 头共享 1 个 KV 头</text>
-<path class="edge" d="M248 432 V445"/>
-<rect x="148.0" y="445" width="200" height="42" rx="8" fill="white" stroke="#719c90"/><text x="248" y="472">行 softmax</text>
-<path class="edge" d="M248 487 V510 H340 V522"/>
-<path class="edge" d="M530 292 V510 H340 V522"/>
-<rect x="175.0" y="522" width="330" height="42" rx="8" fill="white" stroke="#719c90"/><text x="340" y="549">加权求和 V → 输出投影</text>
-<path class="edge" d="M340 564 V577"/>
-<rect x="272.5" y="577" width="135" height="42" rx="8" fill="white" stroke="#719c90"/><text x="340" y="604">残差相加</text>
-<path class="edge" d="M340 158 H620 V598 H409"/>
-<path class="edge" d="M340 619 V640"/>
-<rect x="255.0" y="640" width="170" height="42" rx="8" fill="white" stroke="#719c90"/><text x="340" y="667">RMSNorm</text>
-<path class="edge" d="M340 682 V694 H205 V704"/>
-<rect x="109.0" y="704" width="192" height="42" rx="8" fill="white" stroke="#719c90"/><text x="205" y="731">SiLU(gate 投影)</text>
-<path class="edge" d="M205 746 V757 H340 V770"/>
-<path class="edge" d="M340 682 V694 H475 V704"/>
-<rect x="379.0" y="704" width="192" height="42" rx="8" fill="white" stroke="#719c90"/><text x="475" y="731">up 投影</text>
-<path class="edge" d="M475 746 V757 H340 V770"/>
-<rect x="185.0" y="770" width="310" height="42" rx="8" fill="white" stroke="#719c90"/><text x="340" y="797">逐元素相乘 → down 投影</text>
-<path class="edge" d="M340 812 V821"/>
-<rect x="267.5" y="821" width="145" height="42" rx="8" fill="white" stroke="#719c90"/><text x="340" y="848">残差相加</text>
-<path class="edge" d="M340 630 H62 V840 H265"/>
-<path class="edge" d="M340 863 V884"/>
-<rect x="192.5" y="884" width="295" height="42" rx="8" fill="white" stroke="#719c90"/><text x="340" y="911">最终 RMSNorm → LM head</text>
-<path class="edge" d="M340 926 V948"/>
-<rect x="125.0" y="948" width="430" height="42" rx="8" fill="white" stroke="#719c90"/><text x="340" y="975">logits   [B,S,128256] → 下一 token 损失</text>
-<text x="340" y="1014" class="label">Llama 3.1 8B · 头从 0 编号，Q₄ 到 Q₇ 共用 K₁、V₁</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1730" viewBox="0 0 1000 1730" role="img" aria-labelledby="title desc">
+<title id="title">Llama 3.1 8B 的前向路径</title>
+<desc id="desc">输入经 Embedding 后连续执行 32 个 Pre-Norm 解码器块。每块先执行 32 个 Q 头、8 个 KV 头的因果 GQA，再执行 SwiGLU；两条残差旁路分别绕过对应分支。RoPE 只旋转 Q、K。最后做 RMSNorm、词表投影和移位交叉熵。</desc>
+<rect x="0" y="0" width="1000" height="1730" fill="#FFFFFF"/>
+<rect x="35" y="234" width="930" height="1261" rx="20" fill="#FFFFFF" stroke="#AFC6BE" stroke-width="1.8" stroke-dasharray="7 6"/>
+<text x="65" y="260" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="600" fill="#397E72" text-anchor="start" dominant-baseline="middle">Decoder block × 32</text>
+<rect x="340" y="24" width="320" height="64" rx="14" fill="#EBF2F8" stroke="#356A9C" stroke-width="1.8"/>
+<text x="500.0" y="56.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="23" font-weight="600" fill="#356A9C" text-anchor="middle" dominant-baseline="middle">输入 token IDs [B,S]</text>
+<rect x="300" y="128" width="400" height="64" rx="14" fill="#EBF2F8" stroke="#356A9C" stroke-width="1.8"/>
+<text x="500.0" y="160.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="23" font-weight="600" fill="#356A9C" text-anchor="middle" dominant-baseline="middle">Embedding [B,S,4096]</text>
+<polyline points="500,100 500,116" fill="none" stroke="#397E72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="500,116 496.13,107.00 503.87,107.00" fill="#397E72"/>
+<rect x="350" y="286" width="300" height="64" rx="14" fill="#E8F4EF" stroke="#397E72" stroke-width="1.8"/>
+<text x="500.0" y="318.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="25" font-weight="600" fill="#397E72" text-anchor="middle" dominant-baseline="middle">RMSNorm</text>
+<polyline points="500,204 500,274" fill="none" stroke="#397E72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="500,274 496.13,265.00 503.87,265.00" fill="#397E72"/>
+<polyline points="500,244 935,244 935,1018 537,1018" fill="none" stroke="#397E72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="537,1018 546.00,1014.13 546.00,1021.87" fill="#397E72"/>
+<rect x="110" y="426" width="210" height="64" rx="14" fill="#EBF2F8" stroke="#356A9C" stroke-width="1.8"/>
+<text x="215.0" y="458.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="600" fill="#356A9C" text-anchor="middle" dominant-baseline="middle">Q · 32 头</text>
+<polyline points="500,362 500,388 215,388 215,414" fill="none" stroke="#397E72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="215,414 211.13,405.00 218.87,405.00" fill="#397E72"/>
+<rect x="395" y="426" width="210" height="64" rx="14" fill="#EBF2F8" stroke="#356A9C" stroke-width="1.8"/>
+<text x="500.0" y="458.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="600" fill="#356A9C" text-anchor="middle" dominant-baseline="middle">K · 8 头</text>
+<polyline points="500,362 500,414" fill="none" stroke="#397E72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="500,414 496.13,405.00 503.87,405.00" fill="#397E72"/>
+<rect x="680" y="426" width="210" height="64" rx="14" fill="#EBF2F8" stroke="#356A9C" stroke-width="1.8"/>
+<text x="785.0" y="458.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="600" fill="#356A9C" text-anchor="middle" dominant-baseline="middle">V · 8 头</text>
+<polyline points="500,362 500,388 785,388 785,414" fill="none" stroke="#397E72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="785,414 781.13,405.00 788.87,405.00" fill="#397E72"/>
+<rect x="110" y="530" width="210" height="64" rx="14" fill="#E8F4EF" stroke="#397E72" stroke-width="1.8"/>
+<text x="215.0" y="562.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="25" font-weight="600" fill="#397E72" text-anchor="middle" dominant-baseline="middle">RoPE</text>
+<polyline points="215,502 215,518" fill="none" stroke="#397E72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="215,518 211.13,509.00 218.87,509.00" fill="#397E72"/>
+<rect x="395" y="530" width="210" height="64" rx="14" fill="#E8F4EF" stroke="#397E72" stroke-width="1.8"/>
+<text x="500.0" y="562.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="25" font-weight="600" fill="#397E72" text-anchor="middle" dominant-baseline="middle">RoPE</text>
+<polyline points="500,502 500,518" fill="none" stroke="#397E72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="500,518 496.13,509.00 503.87,509.00" fill="#397E72"/>
+<rect x="160" y="650" width="440" height="78" rx="14" fill="#E8F4EF" stroke="#397E72" stroke-width="1.8"/>
+<text x="380.0" y="672.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="600" fill="#397E72" text-anchor="middle" dominant-baseline="middle">QKᵀ / √128 + 因果掩码</text>
+<text x="380.0" y="706.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="21" font-weight="400" fill="#397E72" text-anchor="middle" dominant-baseline="middle">每 4 个 Q 头共享 1 组 K/V</text>
+<polyline points="215,606 215,626 270,626 270,638" fill="none" stroke="#397E72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="270,638 266.13,629.00 273.87,629.00" fill="#397E72"/>
+<polyline points="500,606 500,626 490,626 490,638" fill="none" stroke="#397E72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="490,638 486.13,629.00 493.87,629.00" fill="#397E72"/>
+<rect x="250" y="770" width="260" height="64" rx="14" fill="#E8F4EF" stroke="#397E72" stroke-width="1.8"/>
+<text x="380.0" y="802.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="25" font-weight="600" fill="#397E72" text-anchor="middle" dominant-baseline="middle">逐行 Softmax</text>
+<polyline points="380,740 380,758" fill="none" stroke="#397E72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="380,758 376.13,749.00 383.87,749.00" fill="#397E72"/>
+<rect x="280" y="890" width="440" height="64" rx="14" fill="#E8F4EF" stroke="#397E72" stroke-width="1.8"/>
+<text x="500.0" y="922.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="25" font-weight="600" fill="#397E72" text-anchor="middle" dominant-baseline="middle">加权汇总 V → 输出投影</text>
+<polyline points="380,846 380,868 440,868 440,878" fill="none" stroke="#397E72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="440,878 436.13,869.00 443.87,869.00" fill="#397E72"/>
+<polyline points="785,502 785,922 732,922" fill="none" stroke="#397E72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="732,922 741.00,918.13 741.00,925.87" fill="#397E72"/>
+<circle cx="500" cy="1018" r="25" fill="#FFFFFF" stroke="#397E72" stroke-width="2"/>
+<text x="500" y="1018" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="34" font-weight="400" fill="#397E72" text-anchor="middle" dominant-baseline="middle">+</text>
+<polyline points="500,966 500,981" fill="none" stroke="#397E72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="500,981 496.13,972.00 503.87,972.00" fill="#397E72"/>
+<rect x="350" y="1094" width="300" height="64" rx="14" fill="#FFF3E1" stroke="#A46D2D" stroke-width="1.8"/>
+<text x="500.0" y="1126.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="25" font-weight="600" fill="#A46D2D" text-anchor="middle" dominant-baseline="middle">RMSNorm</text>
+<polyline points="500,1055 500,1082" fill="none" stroke="#A46D2D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="500,1082 496.13,1073.00 503.87,1073.00" fill="#A46D2D"/>
+<polyline points="500,1068 65,1068 65,1448 463,1448" fill="none" stroke="#A46D2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="463,1448 454.00,1451.87 454.00,1444.13" fill="#A46D2D"/>
+<rect x="200" y="1200" width="240" height="64" rx="14" fill="#FFF3E1" stroke="#A46D2D" stroke-width="1.8"/>
+<text x="320.0" y="1232.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="23" font-weight="600" fill="#A46D2D" text-anchor="middle" dominant-baseline="middle">gate 投影 → SiLU</text>
+<rect x="560" y="1200" width="240" height="64" rx="14" fill="#FFF3E1" stroke="#A46D2D" stroke-width="1.8"/>
+<text x="680.0" y="1232.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="600" fill="#A46D2D" text-anchor="middle" dominant-baseline="middle">up 投影</text>
+<polyline points="500,1170 500,1180 320,1180 320,1188" fill="none" stroke="#A46D2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="320,1188 316.56,1180.00 323.44,1180.00" fill="#A46D2D"/>
+<polyline points="500,1170 500,1180 680,1180 680,1188" fill="none" stroke="#A46D2D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="680,1188 676.56,1180.00 683.44,1180.00" fill="#A46D2D"/>
+<rect x="280" y="1320" width="440" height="64" rx="14" fill="#FFF3E1" stroke="#A46D2D" stroke-width="1.8"/>
+<text x="500.0" y="1352.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="600" fill="#A46D2D" text-anchor="middle" dominant-baseline="middle">逐元素相乘 → down 投影</text>
+<polyline points="320,1276 320,1296 440,1296 440,1308" fill="none" stroke="#A46D2D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="440,1308 436.13,1299.00 443.87,1299.00" fill="#A46D2D"/>
+<polyline points="680,1276 680,1296 560,1296 560,1308" fill="none" stroke="#A46D2D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="560,1308 556.13,1299.00 563.87,1299.00" fill="#A46D2D"/>
+<circle cx="500" cy="1448" r="25" fill="#FFFFFF" stroke="#A46D2D" stroke-width="2"/>
+<text x="500" y="1448" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="34" font-weight="400" fill="#A46D2D" text-anchor="middle" dominant-baseline="middle">+</text>
+<polyline points="500,1396 500,1411" fill="none" stroke="#A46D2D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="500,1411 496.13,1402.00 503.87,1402.00" fill="#A46D2D"/>
+<rect x="280" y="1530" width="440" height="64" rx="14" fill="#EBF2F8" stroke="#356A9C" stroke-width="1.8"/>
+<text x="500.0" y="1562.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="600" fill="#356A9C" text-anchor="middle" dominant-baseline="middle">最终 RMSNorm → LM head</text>
+<polyline points="500,1485 500,1518" fill="none" stroke="#397E72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="500,1518 496.13,1509.00 503.87,1509.00" fill="#397E72"/>
+<rect x="235" y="1636" width="530" height="64" rx="14" fill="#EBF2F8" stroke="#356A9C" stroke-width="1.8"/>
+<text x="500.0" y="1651.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="23" font-weight="600" fill="#356A9C" text-anchor="middle" dominant-baseline="middle">Logits [B,S,128256]</text>
+<text x="500.0" y="1685.0" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="21" font-weight="400" fill="#356A9C" text-anchor="middle" dominant-baseline="middle">移位交叉熵 → 下一 token 损失</text>
+<polyline points="500,1606 500,1624" fill="none" stroke="#397E72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="500,1624 496.13,1615.00 503.87,1615.00" fill="#397E72"/>
 </svg>

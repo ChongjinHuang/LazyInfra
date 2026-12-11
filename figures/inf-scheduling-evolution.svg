@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" role="img" aria-labelledby="title desc">
+  <title id="title">实例内调度演进：固定组批、连续批处理与分块预填充</title>
+  <desc id="desc">三行对照图。第一行固定组批中，短请求完成后槽位空转气泡直到最长请求结束，新请求被迫等在批外。第二行连续批处理中，短请求退出后新长请求立即补位，但整段长 Prefill 独占一整步导致在途 Decode 请求出现大幅 ITL 卡顿。第三行分块预填充把长 Prefill 切成小块与 Decode 同批混合执行，消除了卡顿尖峰。</desc>
+  <style>
+    text { font: 13px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17372f; }
+    .title { font-size: 16px; font-weight: 700; }
+    .head { font-size: 14px; font-weight: 700; }
+    .code { font-family: ui-monospace, Menlo, "PingFang SC", monospace; font-size: 12px; font-weight: 600; }
+    .small { font-size: 12px; fill: #4e6059; }
+    .center { text-anchor: middle; dominant-baseline: central; }
+    .accent { fill: #9a4a3a; font-weight: 650; }
+    .green { fill: #225d4e; font-weight: 650; }
+    .p-box { fill: #f8e8cf; stroke: #ac8151; stroke-width: 1.4; }
+    .d-box { fill: #d9ece2; stroke: #5f9a81; stroke-width: 1.4; }
+    .n-box { fill: #dce7ee; stroke: #6a8ea3; stroke-width: 1.4; }
+    .idle { fill: #edf1ee; stroke: #bcc9c1; stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .stall { fill: #fbece8; stroke: #c9897b; stroke-width: 1.5; }
+    .panel { fill: #ffffff; stroke: #c2d4ca; stroke-width: 1.2; }
+  </style>
+
+  <rect x="1" y="1" width="878" height="438" rx="10" fill="#f4f8f3" stroke="#c7d6cc"/>
+  <text class="title" x="24" y="30">实例内调度的三次演进：消除批内气泡与 Prefill–Decode 干扰</text>
+
+  <!-- Legend -->
+  <rect class="p-box" x="505" y="15" width="16" height="14" rx="3"/>
+  <text class="small" x="526" y="26">Prefill / 分块</text>
+  <rect class="d-box" x="615" y="15" width="16" height="14" rx="3"/>
+  <text class="small" x="636" y="26">老请求 Decode</text>
+  <rect class="idle" x="735" y="15" width="16" height="14" rx="3"/>
+  <text class="small" x="756" y="26">气泡</text>
+  <rect class="stall" x="795" y="15" width="16" height="14" rx="3"/>
+  <text class="small" x="816" y="26">ITL 卡顿</text>
+
+  <!-- Panel 1: Fixed/Static Batching -->
+  <rect class="panel" x="20" y="46" width="840" height="116" rx="8"/>
+  <text class="head" x="34" y="68">① 固定组批（Static Batching）— 短请求陪跑留气泡，新请求 R5 堵在整批外</text>
+  <text class="code" x="34" y="96">槽 1 (R1)</text>
+  <text class="code" x="34" y="122">槽 2 (R4)</text>
+  <text class="code" x="34" y="148">等待 R5</text>
+
+  <!-- Steps 1..8 (width 64 each, start x=115) -->
+  <rect class="p-box" x="115" y="82" width="60" height="22" rx="4"/><text class="code center" x="145" y="93">P1</text>
+  <rect class="d-box" x="179" y="82" width="60" height="22" rx="4"/><text class="code center" x="209" y="93">D1(EOS)</text>
+  <rect class="idle" x="243" y="82" width="380" height="22" rx="4"/><text class="small center" x="433" y="93">槽 1 空转气泡（等 R4 跑完第 8 步）</text>
+  <rect class="n-box" x="633" y="82" width="140" height="22" rx="4"/><text class="code center" x="703" y="93">下一批接入 R5</text>
+
+  <rect class="p-box" x="115" y="108" width="60" height="22" rx="4"/><text class="code center" x="145" y="119">P4</text>
+  <rect class="d-box" x="179" y="108" width="60" height="22" rx="4"/><text class="code center" x="209" y="119">D4</text>
+  <rect class="d-box" x="243" y="108" width="60" height="22" rx="4"/><text class="code center" x="273" y="119">D4</text>
+  <rect class="d-box" x="307" y="108" width="60" height="22" rx="4"/><text class="code center" x="337" y="119">D4</text>
+  <rect class="d-box" x="371" y="108" width="60" height="22" rx="4"/><text class="code center" x="401" y="119">D4</text>
+  <rect class="d-box" x="435" y="108" width="60" height="22" rx="4"/><text class="code center" x="465" y="119">D4</text>
+  <rect class="d-box" x="499" y="108" width="60" height="22" rx="4"/><text class="code center" x="529" y="119">D4</text>
+  <rect class="d-box" x="563" y="108" width="60" height="22" rx="4"/><text class="code center" x="593" y="119">D4(EOS)</text>
+
+  <rect class="stall" x="243" y="134" width="380" height="20" rx="4"/><text class="accent center" x="433" y="144">R5 在第 3 步已到达，被迫排队到第 8 步结束</text>
+
+  <!-- Panel 2: Continuous Batching (Prefill-First) -->
+  <rect class="panel" x="20" y="174" width="840" height="116" rx="8"/>
+  <text class="head" x="34" y="196">② 连续批处理 + 整段 Prefill（Orca 风格）— 气泡消除，但 4K 长 Prefill 引发百毫秒 ITL 尖峰</text>
+  <text class="code" x="34" y="226">槽 1</text>
+  <text class="code" x="34" y="256">槽 2 (R4)</text>
+
+  <rect class="p-box" x="115" y="212" width="58" height="24" rx="4"/><text class="code center" x="144" y="224">P1</text>
+  <rect class="d-box" x="177" y="212" width="58" height="24" rx="4"/><text class="code center" x="206" y="224">R1 EOS</text>
+  <rect class="p-box" x="241" y="212" width="230" height="24" rx="4"/><text class="head center" x="356" y="224">R5 整段长 Prefill（160 ms）</text>
+  <rect class="n-box" x="477" y="212" width="58" height="24" rx="4"/><text class="code center" x="506" y="224">D5</text>
+  <rect class="n-box" x="539" y="212" width="58" height="24" rx="4"/><text class="code center" x="568" y="224">D5</text>
+  <rect class="n-box" x="601" y="212" width="58" height="24" rx="4"/><text class="code center" x="630" y="224">D5</text>
+  <rect class="n-box" x="663" y="212" width="58" height="24" rx="4"/><text class="code center" x="692" y="224">D5</text>
+
+  <rect class="p-box" x="115" y="242" width="58" height="24" rx="4"/><text class="code center" x="144" y="254">P4</text>
+  <rect class="d-box" x="177" y="242" width="58" height="24" rx="4"/><text class="code center" x="206" y="254">D4</text>
+  <rect class="stall" x="241" y="242" width="230" height="24" rx="4"/><text class="accent center" x="356" y="254">R4 被迫冻结等待 160 ms（ITL 尖峰）</text>
+  <rect class="d-box" x="477" y="242" width="58" height="24" rx="4"/><text class="code center" x="506" y="254">D4</text>
+  <rect class="d-box" x="539" y="242" width="58" height="24" rx="4"/><text class="code center" x="568" y="254">D4</text>
+  <rect class="d-box" x="601" y="242" width="58" height="24" rx="4"/><text class="code center" x="630" y="254">D4</text>
+  <rect class="d-box" x="663" y="242" width="58" height="24" rx="4"/><text class="code center" x="692" y="254">D4</text>
+  <text class="small" x="735" y="244">时间轴比例示意</text>
+  <text class="small" x="735" y="261">宽格 = 长单步</text>
+
+  <!-- Panel 3: Chunked Prefill / Stall-Free -->
+  <rect class="panel" x="20" y="302" width="840" height="120" rx="8"/>
+  <text class="head" x="34" y="324">③ 分块预填充 + 混合组批（Sarathi-Serve / vLLM V1）— 长 Prefill 拆块搭车 Decode，平滑 ITL</text>
+  <text class="code" x="28" y="354">Prefill 块</text>
+  <text class="code" x="28" y="384">Decode</text>
+
+  <rect class="p-box" x="115" y="340" width="58" height="24" rx="4"/><text class="code center" x="144" y="352">P1</text>
+  <rect class="idle" x="177" y="340" width="58" height="24" rx="4"/><text class="small center" x="206" y="352">无新P</text>
+  <!-- 4 chunks mixed with decode -->
+  <rect class="p-box" x="241" y="340" width="76" height="24" rx="4"/><text class="code center" x="279" y="352">R5 块 1</text>
+  <rect class="p-box" x="321" y="340" width="76" height="24" rx="4"/><text class="code center" x="359" y="352">R5 块 2</text>
+  <rect class="p-box" x="401" y="340" width="76" height="24" rx="4"/><text class="code center" x="439" y="352">R5 块 3</text>
+  <rect class="p-box" x="481" y="340" width="80" height="24" rx="4"/><text class="code center" x="521" y="352">块 4 → y₁</text>
+  <rect class="n-box" x="565" y="340" width="54" height="24" rx="4"/><text class="code center" x="592" y="352">D5</text>
+  <rect class="n-box" x="623" y="340" width="54" height="24" rx="4"/><text class="code center" x="650" y="352">D5</text>
+
+  <rect class="p-box" x="115" y="370" width="58" height="24" rx="4"/><text class="code center" x="144" y="382">P4</text>
+  <rect class="d-box" x="177" y="370" width="58" height="24" rx="4"/><text class="code center" x="206" y="382">D4+D1</text>
+  <rect class="d-box" x="241" y="370" width="76" height="24" rx="4"/><text class="code center" x="279" y="382">D4 (30ms)</text>
+  <rect class="d-box" x="321" y="370" width="76" height="24" rx="4"/><text class="code center" x="359" y="382">D4 (30ms)</text>
+  <rect class="d-box" x="401" y="370" width="76" height="24" rx="4"/><text class="code center" x="439" y="382">D4 (30ms)</text>
+  <rect class="d-box" x="481" y="370" width="80" height="24" rx="4"/><text class="code center" x="521" y="382">D4 (30ms)</text>
+  <rect class="d-box" x="565" y="370" width="54" height="24" rx="4"/><text class="code center" x="592" y="382">D4</text>
+  <rect class="d-box" x="623" y="370" width="54" height="24" rx="4"/><text class="code center" x="650" y="382">D4</text>
+
+  <text class="green small" x="688" y="356">每步受 token 预算封顶</text>
+  <text class="small" x="688" y="376">权重只读一次，服务两端</text>
+  <text class="small" x="688" y="396">代价：R5 TTFT 跨多步</text>
+</svg>

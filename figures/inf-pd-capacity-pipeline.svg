@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" role="img" aria-labelledby="title desc">
+  <title id="title">P/D 分离四步容量规划流程与 M/G/c 利用率拐点</title>
+  <desc id="desc">上半部分展示 P/D 容量规划的四个顺序步骤：实测 P 与 D 服务率、按安全利用率上限计算实例配比、用利特尔法则核对 D 端 KV 显存容量、核对 P 到 D 链路带宽容量。下半部分左侧画出 M/G/c 排队延迟随利用率按 1/(1-rho) 发散的拐点曲线，标明 0.70 到 0.85 的稳态安全区；右侧列出三道容量门禁未通过时的工程调整动作。</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#225d4e"/>
+    </marker>
+  </defs>
+  <style>
+    text { font: 13px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17372f; }
+    .title { font-size: 16px; font-weight: 700; }
+    .head { font-size: 14px; font-weight: 700; }
+    .code { font-family: ui-monospace, Menlo, "PingFang SC", monospace; font-size: 12px; font-weight: 600; }
+    .small { font-size: 12px; fill: #4e6059; }
+    .center { text-anchor: middle; dominant-baseline: central; }
+    .accent { fill: #9a4a3a; font-weight: 700; }
+    .green { fill: #225d4e; font-weight: 700; }
+    .amber { fill: #8c5a1f; font-weight: 700; }
+    .blue { fill: #2f5568; font-weight: 700; }
+    .panel { fill: #ffffff; stroke: #c2d4ca; stroke-width: 1.3; }
+    .s1 { fill: #fcf1df; stroke: #c08c47; stroke-width: 1.4; }
+    .s2 { fill: #dfefe6; stroke: #5f9a81; stroke-width: 1.4; }
+    .s3 { fill: #e7eff3; stroke: #7697aa; stroke-width: 1.4; }
+    .s4 { fill: #fbece8; stroke: #c9897b; stroke-width: 1.4; }
+    .edge { fill: none; stroke: #225d4e; stroke-width: 1.8; marker-end: url(#arr); }
+    .axis { stroke: #8aa397; stroke-width: 1.3; }
+    .curve { fill: none; stroke: #225d4e; stroke-width: 2.4; stroke-linecap: round; }
+    .curve-hot { fill: none; stroke: #9a4a3a; stroke-width: 2.6; stroke-linecap: round; }
+  </style>
+
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="878" height="418" rx="10" fill="#f4f8f3" stroke="#c7d6cc"/>
+  <text class="title" x="24" y="30">P/D 分离四步容量规划流程与三道核验门禁</text>
+
+  <!-- Top Row: 4 Sequential Steps (width=190, gap=27) -->
+  <!-- Step 1 -->
+  <rect class="panel" x="20" y="48" width="190" height="148" rx="8"/>
+  <rect class="s1" x="20" y="48" width="190" height="32" rx="8"/>
+  <text class="head amber center" x="115" y="64">1. 实测服务率</text>
+  <text class="code center" x="115" y="98">μ_P (req/s)</text>
+  <text class="code center" x="115" y="118">μ_D → μ_D,req</text>
+  <text class="small center" x="115" y="146">按线上长度轨迹微基准</text>
+  <text class="small center" x="115" y="166">换拓扑/精度须重新实测</text>
+
+  <path class="edge" d="M210 122 H234"/>
+
+  <!-- Step 2 -->
+  <rect class="panel" x="237" y="48" width="190" height="148" rx="8"/>
+  <rect class="s2" x="237" y="48" width="190" height="32" rx="8"/>
+  <text class="head green center" x="332" y="64">2. 计算 P:D 配比</text>
+  <text class="code center" x="332" y="98">ρ ∈ [0.70, 0.85]</text>
+  <text class="code center" x="332" y="118">N_P/N_D ≈ μ_D,req/μ_P</text>
+  <text class="small center" x="332" y="146">按总卡数与整数粒度取整</text>
+  <text class="small center" x="332" y="166">上限由较慢一池决定</text>
+
+  <path class="edge" d="M427 122 H451"/>
+
+  <!-- Step 3 -->
+  <rect class="panel" x="454" y="48" width="190" height="148" rx="8"/>
+  <rect class="s3" x="454" y="48" width="190" height="32" rx="8"/>
+  <text class="head blue center" x="549" y="64">3. 核对 KV 显存</text>
+  <text class="code center" x="549" y="98">B̄_D = λ_D · T̄_dec</text>
+  <text class="code center" x="549" y="118">γ·B̄_D·L̄·b_tok ≤ M_KV</text>
+  <text class="small center" x="549" y="146">由利特尔法则算平均并发</text>
+  <text class="small center" x="549" y="166">预留 γ = 1.2–1.5 安全系数</text>
+
+  <path class="edge" d="M644 122 H668"/>
+
+  <!-- Step 4 -->
+  <rect class="panel" x="671" y="48" width="189" height="148" rx="8"/>
+  <rect class="s4" x="671" y="48" width="189" height="32" rx="8"/>
+  <text class="head accent center" x="765" y="64">4. 核对链路带宽</text>
+  <text class="code center" x="765" y="98">Φ_KV = λ · B̄_KV</text>
+  <text class="code center" x="765" y="118">单实例 ≤ 70% BW_eff</text>
+  <text class="small center" x="765" y="146">同时核对 P 出口与 D 入口</text>
+  <text class="small center" x="765" y="166">防止交接排队反压上游</text>
+
+  <!-- Bottom Left: M/G/c Queue Knee Curve -->
+  <rect class="panel" x="20" y="210" width="410" height="174" rx="8"/>
+  <text class="head" x="36" y="232">为何预留安全利用率上限（M/G/c 排队拐点）</text>
+
+  <!-- Safe zone shading: x=76 (rho=0) to x=396 (rho=1.0), width=320px -->
+  <!-- rho=0.70 -> x=300, rho=0.85 -> x=348, rho=1.0 -> x=396 -->
+  <rect x="300" y="248" width="48" height="106" fill="#e2f2ea"/>
+  <rect x="348" y="248" width="48" height="106" fill="#fbece8"/>
+
+  <!-- Axes -->
+  <line class="axis" x1="76" y1="248" x2="76" y2="354"/>
+  <line class="axis" x1="76" y1="354" x2="404" y2="354"/>
+  <text class="small" x="30" y="258">排队</text>
+  <text class="small" x="30" y="274">延迟</text>
+
+  <!-- Curve y = 354 - 10 * (rho / (1 - rho)) capped near top:
+       rho=0.0: (76,354), 0.3:(172,350), 0.5:(236,344), 0.70:(300,331), 0.80:(332,314), 0.85:(348,297), 0.90:(364,264), 0.92:(371,248) -->
+  <path class="curve" d="M76 353 C160 352 246 346 300 331 C322 325 338 312 348 297"/>
+  <path class="curve-hot" d="M348 297 C358 282 365 266 372 248"/>
+
+  <!-- Vertical guides for 0.70 and 0.85 -->
+  <line stroke="#5f9a81" stroke-width="1.2" stroke-dasharray="3 3" x1="300" y1="248" x2="300" y2="354"/>
+  <line stroke="#9a4a3a" stroke-width="1.3" stroke-dasharray="3 3" x1="348" y1="248" x2="348" y2="354"/>
+
+  <text class="small center" x="76" y="368">0</text>
+  <text class="small center" x="236" y="368">0.50</text>
+  <text class="code green center" x="300" y="368">0.70</text>
+  <text class="code accent center" x="348" y="368">0.85</text>
+  <text class="small center" x="396" y="368">1.0 ρ</text>
+
+  <text class="code green" x="150" y="276">稳态安全区</text>
+  <text class="small" x="150" y="294">ρ ∈ [0.70, 0.85]</text>
+  <text class="small" x="150" y="312">留出突发到达余量</text>
+  <text class="code accent" x="352" y="330">发散</text>
+
+  <!-- Bottom Right: Remediation Actions when Gates Fail -->
+  <rect class="panel" x="452" y="210" width="408" height="174" rx="8"/>
+  <text class="head" x="468" y="232">三道容量门禁未通过时的工程调整方向</text>
+
+  <rect x="468" y="246" width="376" height="36" rx="5" fill="#edf6f1" stroke="#9ec0b0"/>
+  <text class="code green" x="480" y="261">配比失衡（一端满载、另一端闲余）</text>
+  <text class="small" x="480" y="276">调整 N_P : N_D、缩小富裕端单实例卡数，或退回分块同部署</text>
+
+  <rect x="468" y="290" width="376" height="36" rx="5" fill="#edf3f6" stroke="#8aa8ba"/>
+  <text class="code blue" x="480" y="305">KV 显存受限（KV-Capacity-Bound）</text>
+  <text class="small" x="480" y="320">增加 N_D、增大单实例卡数 g_D 摊薄权重，或启用 FP8 KV 量化</text>
+
+  <rect x="468" y="334" width="376" height="36" rx="5" fill="#fdf3f0" stroke="#d49e91"/>
+  <text class="code accent" x="480" y="349">链路带宽受限（交接排队 W_link 上升）</text>
+  <text class="small" x="480" y="364">施加同域拓扑约束、开启逐层异步流水，或靠 FP8 / MLA 降载荷</text>
+
+  <!-- Footer Note -->
+  <text class="small" x="24" y="404">服务率、KV 显存与链路带宽三项须同时通过；仅算力达标而显存或网络越界时，集群仍会在到达标称速率前触发抢占或排队恶化。</text>
+</svg>
