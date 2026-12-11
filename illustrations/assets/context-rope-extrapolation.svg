@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="title desc">
+  <title id="title">RoPE 位置旋转：训练扇区、直接外推越界与 4 倍位置插值</title>
+  <desc id="desc">三个单位圆并排对照一对低频 RoPE 通道。左图训练 0 到 4096 落在 0 到 75 度绿色扇区内，位置 p_k 与 p_q 夹角为 d 乘 ω。中图直接外推到 16384，角度转到 300 度，4K 到 16K 闯入训练从未见过的橙红色区域。右图启用 4 倍线性位置插值后，0 到 16384 全部压回 0 到 75 度绿色扇区，但相邻位置射线变密 4 倍。</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, sans-serif; fill: #173c35; text-anchor: middle }
+    .title { font-size: 19.5px; font-weight: 700; text-anchor: start }
+    .head { font-size: 14.5px; font-weight: 700 }
+    .pill-txt { font-size: 10.5px; font-weight: 700 }
+    .pill-ok { fill: #1d725b }
+    .pill-warn { fill: #9e331c }
+    .axis { stroke: #d3e0da; stroke-width: 1.2 }
+    .ring { fill: #f7faf8; stroke: #c5d5ce; stroke-width: 1.4 }
+    .ray-q { stroke: #1d725b; stroke-width: 2.3; marker-end: url(#tip-g) }
+    .ray-k { stroke: #ad6419; stroke-width: 2.1; marker-end: url(#tip-a) }
+    .ray-w { stroke: #b83c24; stroke-width: 2.3; marker-end: url(#tip-r) }
+    .ray-thin { stroke: #1d725b; stroke-width: 1.4; opacity: 0.78 }
+    .sweep-warn { fill: none; stroke: #c8543a; stroke-width: 1.8; stroke-dasharray: 4 3; marker-end: url(#tip-r) }
+    .sweep-back { fill: none; stroke: #1d725b; stroke-width: 1.8; stroke-dasharray: 3.5 2.5; marker-end: url(#tip-g) }
+    .tick { font-size: 10.5px; font-weight: 700; fill: #173c35 }
+    .tick-w { font-size: 10.5px; font-weight: 700; fill: #9e331c }
+    .tick-g { font-size: 10.5px; font-weight: 700; fill: #1d725b }
+    .tick-a { font-size: 10.5px; font-weight: 700; fill: #884d14 }
+    .muted { font-size: 9.8px; fill: #6c7e77 }
+    .cap { font-size: 12px; font-weight: 700 }
+    .sub { font-size: 11.2px; fill: #4d6b62 }
+    .foot { font-size: 12px; fill: #4d6b62 }
+  </style>
+  <defs>
+    <marker id="tip-g" viewBox="0 0 10 10" markerWidth="4.5" markerHeight="4.5" refX="8.2" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#1d725b"/>
+    </marker>
+    <marker id="tip-a" viewBox="0 0 10 10" markerWidth="4.5" markerHeight="4.5" refX="8.2" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#ad6419"/>
+    </marker>
+    <marker id="tip-r" viewBox="0 0 10 10" markerWidth="4.5" markerHeight="4.5" refX="8.2" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#b83c24"/>
+    </marker>
+  </defs>
+
+  <rect width="760" height="330" rx="16" fill="#f5f9f7"/>
+  <text class="title" x="22" y="35">RoPE 像时钟指针：直接外推闯入“未见扇区”，插值压回训练区</text>
+
+  <!-- Panel 1: Training (0 - 4K) -->
+  <g transform="translate(22 52)">
+    <rect width="230" height="244" rx="12" fill="#fff" stroke="#d6e4df"/>
+    <text class="head" x="115" y="26">① 训练阶段（0–4,096）</text>
+    <rect x="49" y="34" width="132" height="19" rx="9.5" fill="#deede7"/>
+    <text class="pill-txt pill-ok" x="115" y="47">角度都在熟悉扇区内</text>
+    <g transform="translate(115 131)">
+      <circle r="54" class="ring"/>
+      <path class="axis" d="M-62 0H62M0-62V62"/>
+      <path d="M 0 0 L 54.00 -0.00 A 54.0 54.0 0 0 0 13.98 -52.16 Z" fill="#c5e6d2" stroke="#7ab392" stroke-width="1.2"/>
+      <!-- p_k at 18 deg, p_q at 58 deg -->
+      <line x1="0" y1="0" x2="46.60" y2="-15.14" class="ray-k"/>
+      <line x1="0" y1="0" x2="25.97" y2="-41.55" class="ray-q"/>
+      <path d="M 27.58 -8.96 A 29.0 29.0 0 0 0 15.37 -24.59" fill="none" stroke="#173c35" stroke-width="1.4"/>
+      <text x="33" y="-21" font-size="10" font-weight="700">Δθ</text>
+      <circle cx="0" cy="0" r="2.5" fill="#173c35"/>
+      <!-- Boundary labels -->
+      <text class="tick" x="67.0" y="4.0">0</text>
+      <text class="tick-g" x="16.2" y="-62.0">4K</text>
+      <text class="tick-a" x="63.7" y="-18.7">p<tspan dy="2" font-size="8">k</tspan></text>
+      <text class="tick-g" x="41.9" y="-51.6">p<tspan dy="2" font-size="8">q</tspan></text>
+      <text class="muted" x="-16" y="23">未训练区域</text>
+    </g>
+    <text class="cap" x="115" y="214">任意夹角 Δθ = dω</text>
+    <text class="sub" x="115" y="231">都落在绿色训练扇区（0°–75°）</text>
+  </g>
+
+  <!-- Panel 2: Direct extrapolation (0 - 16K) -->
+  <g transform="translate(265 52)">
+    <rect width="230" height="244" rx="12" fill="#fff" stroke="#d6e4df"/>
+    <text class="head" x="115" y="26">② 直接外推（0–16,384）</text>
+    <rect x="47" y="34" width="136" height="19" rx="9.5" fill="#fbe3d8"/>
+    <text class="pill-txt pill-warn" x="115" y="47">越界 · 闯入未见扇区</text>
+    <g transform="translate(115 131)">
+      <circle r="54" class="ring"/>
+      <path class="axis" d="M-62 0H62M0-62V62"/>
+      <path d="M 0 0 L 13.98 -52.16 A 54.0 54.0 0 1 0 27.00 46.77 Z" fill="#fbe3d8" stroke="#e09c86" stroke-width="1.1"/>
+      <path d="M 0 0 L 54.00 -0.00 A 54.0 54.0 0 0 0 13.98 -52.16 Z" fill="#c5e6d2" stroke="#7ab392" stroke-width="1.2"/>
+      <!-- Sweep arc from 81 to 293 deg -->
+      <path d="M 5.94 -37.53 A 38.0 38.0 0 1 0 14.85 34.98" class="sweep-warn"/>
+      <!-- Tick dots at 8K (150), 12K (225) -->
+      <circle cx="-46.77" cy="-27.00" r="2.8" fill="#c8543a"/>
+      <circle cx="-38.18" cy="38.18" r="2.8" fill="#c8543a"/>
+      <!-- 16K ray at 300 deg -->
+      <line x1="0" y1="0" x2="25.00" y2="43.30" class="ray-w"/>
+      <circle cx="0" cy="0" r="2.5" fill="#173c35"/>
+      <!-- Labels -->
+      <text class="tick" x="67.0" y="4.0">0</text>
+      <text class="tick-g" x="17.3" y="-61.7">4K</text>
+      <text class="tick-w" x="-59.8" y="-30.5">8K</text>
+      <text class="tick-w" x="-49.5" y="53.5">12K</text>
+      <text class="tick-w" x="34.5" y="63.8">16K</text>
+      <text class="tick-w" x="-14" y="16" font-size="10">未见过</text>
+    </g>
+    <text class="cap" x="115" y="214">角度转到 4 倍（300°）</text>
+    <text class="sub" x="115" y="231">4K–16K 产生未见相位，打分失真</text>
+  </g>
+
+  <!-- Panel 3: Linear interpolation 4x -->
+  <g transform="translate(508 52)">
+    <rect width="230" height="244" rx="12" fill="#fff" stroke="#d6e4df"/>
+    <text class="head" x="115" y="26">③ 4 倍位置插值（s = 4）</text>
+    <rect x="43" y="34" width="144" height="19" rx="9.5" fill="#deede7"/>
+    <text class="pill-txt pill-ok" x="115" y="47">压回熟悉扇区 · 变密</text>
+    <g transform="translate(115 131)">
+      <circle r="54" class="ring"/>
+      <path class="axis" d="M-62 0H62M0-62V62"/>
+      <path d="M 0 0 L 54.00 -0.00 A 54.0 54.0 0 0 0 13.98 -52.16 Z" fill="#c5e6d2" stroke="#7ab392" stroke-width="1.2"/>
+      <!-- 5 evenly compressed rays inside 0..75 deg -->
+      <line x1="0" y1="0" x2="54.00" y2="-0.00" class="ray-thin"/>
+      <line x1="0" y1="0" x2="51.13" y2="-17.36" class="ray-thin"/>
+      <line x1="0" y1="0" x2="42.84" y2="-32.87" class="ray-thin"/>
+      <line x1="0" y1="0" x2="30.00" y2="-44.90" class="ray-thin"/>
+      <line x1="0" y1="0" x2="12.94" y2="-48.30" class="ray-q"/>
+      <!-- Dots on rim -->
+      <circle cx="51.13" cy="-17.36" r="2.2" fill="#1d725b"/>
+      <circle cx="42.84" cy="-32.87" r="2.2" fill="#1d725b"/>
+      <circle cx="30.00" cy="-44.90" r="2.2" fill="#1d725b"/>
+      <!-- Curved compress-back arrow cleanly separated from its label -->
+      <path d="M -31.79 -16.90 A 36.0 36.0 0 0 1 5.01 -35.65" class="sweep-back"/>
+      <text class="tick-g" x="-56" y="-44">÷4 压回</text>
+      <circle cx="0" cy="0" r="2.5" fill="#173c35"/>
+      <!-- Labels for compressed ticks -->
+      <text class="tick" x="67.0" y="4.0">0</text>
+      <text class="tick-g" x="53.9" y="-39.4">8K</text>
+      <text class="tick-g" x="17.3" y="-61.7">16K</text>
+      <text class="muted" x="0" y="24">4K / 12K 挤入其间</text>
+    </g>
+    <text class="cap" x="115" y="214">0–16K 全部回到 0°–75°</text>
+    <text class="sub" x="115" y="231">代价：相邻位置夹角缩小 4 倍</text>
+  </g>
+
+  <text class="foot" x="380" y="315">以一对低频通道为例（4K 内未转满一圈）；高频通道转得更快，YaRN 会按频率分别控制缩放倍率。</text>
+</svg>

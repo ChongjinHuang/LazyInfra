@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 362" role="img" aria-labelledby="title desc">
+  <title id="title">单步解码中的 KV Cache 复用与矩阵收缩（Step t = 2 → t = 3）</title>
+  <desc id="desc">上方用三段括号标出 Attention 三步计算（① 算相关性分 Q×Kᵀ、② Softmax 得权重 A、③ 加权求和得输出 O），下方上下对比 Step t=2 与 Step t=3 的矩阵块：第 3 步预测下一词只需最后一行输出 o₃，因此 Q 只需新词 1 行 q₃，前 3 行跳过舍弃；K 前 3 列与 V 前 3 行值不变，直接从上一步 KV Cache 复用。</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, sans-serif; fill: #173c35; text-anchor: middle }
+    .phase { font-size: 11.5px; font-weight: 700; fill: #1d725b }
+    .bracket { fill: none; stroke: #8cb3a2; stroke-width: 1.4 }
+    .step { font-size: 13px; font-weight: 700; fill: #173c35; text-anchor: start }
+    .step-sub { font-size: 10.5px; fill: #4d6b62; text-anchor: start }
+    .m-lbl { font-size: 12px; font-weight: 700; fill: #173c35 }
+    .op { font-size: 15px; font-weight: 700; fill: #4d6b62 }
+    .op-sub { font-size: 9.5px; fill: #4d6b62 }
+    .c-gray { font-size: 9.5px; fill: #8a9993 }
+    .c-teal { font-size: 10.5px; font-weight: 700; fill: #12332c }
+    .c-amber { font-size: 10px; font-weight: 700; fill: #7c3f08 }
+    .c-amber-sm { font-size: 9px; font-weight: 700; fill: #7c3f08 }
+    .reuse-lbl { font-size: 10.5px; font-weight: 600; fill: #1d725b }
+    .foot { font-size: 11px; fill: #173c35; font-weight: 600 }
+    .skip-box { fill: #f1f4f2; stroke: #c8d1cd; stroke-width: 1; stroke-dasharray: 3 2 }
+    .k-box { fill: #9ecbb9; stroke: #5a9680; stroke-width: 1 }
+    .v-box { fill: #cde6dc; stroke: #6ea892; stroke-width: 1 }
+    .new-box { fill: #fae2be; stroke: #d4903e; stroke-width: 1.2 }
+    .cache-ring { fill: none; stroke: #1d725b; stroke-width: 1.3; stroke-dasharray: 4 2.5 }
+    .arrow-r { fill: none; stroke: #1d725b; stroke-width: 1.8; marker-end: url(#tip-g) }
+  </style>
+  <defs>
+    <marker id="tip-g" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="8.5" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#1d725b"/>
+    </marker>
+  </defs>
+
+  <!-- Outer canvas -->
+  <rect x="2" y="2" width="756" height="358" rx="10" fill="#fbfaf6" stroke="#d5dfd9" stroke-width="1.2"/>
+
+  <!-- ==================== 3-STEP HORIZONTAL BRACKET GUIDE ==================== -->
+  <!-- Phase 1: Q x K^T (x=118..314, center=216) -->
+  <text x="216" y="24" class="phase">① 算相关性分（Q × Kᵀ）</text>
+  <path d="M 118 38 L 118 31 L 314 31 L 314 38" class="bracket"/>
+
+  <!-- Phase 2: Softmax -> A (x=330..477, center=403) -->
+  <text x="403" y="24" class="phase">② Softmax 得权重 A</text>
+  <path d="M 330 38 L 330 31 L 477 31 L 477 38" class="bracket"/>
+
+  <!-- Phase 3: A x V = O (x=492..702, center=597) -->
+  <text x="597" y="24" class="phase">③ 加权求和得输出 O（A × V）</text>
+  <path d="M 492 38 L 492 31 L 702 31 L 702 38" class="bracket"/>
+
+  <!-- Subtle vertical phase dividers -->
+  <line x1="322" y1="44" x2="322" y2="324" stroke="#e4ece8" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="485" y1="44" x2="485" y2="324" stroke="#e4ece8" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- ==================== ROW 1: Step t = 2 (3 tokens) ==================== -->
+  <rect x="16" y="44" width="728" height="106" rx="8" fill="#ffffff" stroke="#e2eae6" stroke-width="1"/>
+  <text x="28" y="90" class="step">Step t = 2</text>
+  <text x="28" y="108" class="step-sub">已有 3 词，算 o₂</text>
+
+  <!-- Q (3 rows x d) at x=118 -->
+  <text x="146" y="60" class="m-lbl">Q</text>
+  <rect x="118" y="66" width="56" height="18" rx="3" class="skip-box"/>
+  <text x="146" y="79" class="c-gray">q₀ 舍弃</text>
+  <rect x="118" y="87" width="56" height="18" rx="3" class="skip-box"/>
+  <text x="146" y="100" class="c-gray">q₁ 舍弃</text>
+  <rect x="118" y="108" width="56" height="18" rx="3" class="new-box"/>
+  <text x="146" y="121" class="c-amber">q₂</text>
+
+  <text x="189" y="101" class="op">×</text>
+
+  <!-- K^T (d x 3 cols) at x=208 -->
+  <text x="247" y="60" class="m-lbl">Kᵀ（存入缓存）</text>
+  <rect x="204" y="64" width="84" height="66" rx="5" class="cache-ring"/>
+  <rect x="208" y="68" width="22" height="58" rx="3" class="k-box"/>
+  <text x="219" y="101" class="c-teal">k₀</text>
+  <rect x="234" y="68" width="22" height="58" rx="3" class="k-box"/>
+  <text x="245" y="101" class="c-teal">k₁</text>
+  <rect x="260" y="68" width="22" height="58" rx="3" class="k-box"/>
+  <text x="271" y="101" class="c-teal">k₂</text>
+
+  <text x="346" y="90" class="op-sub">Softmax</text>
+  <text x="346" y="104" class="op">→</text>
+
+  <!-- A (3 x 3 matrix grid) at x=372 -->
+  <text x="411" y="60" class="m-lbl">权重 A（3×3）</text>
+  <rect x="372" y="66" width="24" height="18" rx="3" class="skip-box"/>
+  <rect x="399" y="66" width="24" height="18" rx="3" class="skip-box"/>
+  <rect x="426" y="66" width="24" height="18" rx="3" class="skip-box"/>
+  <rect x="372" y="87" width="24" height="18" rx="3" class="skip-box"/>
+  <rect x="399" y="87" width="24" height="18" rx="3" class="skip-box"/>
+  <rect x="426" y="87" width="24" height="18" rx="3" class="skip-box"/>
+  <rect x="372" y="108" width="24" height="18" rx="3" class="new-box"/>
+  <text x="384" y="120" class="c-amber-sm">a₂₀</text>
+  <rect x="399" y="108" width="24" height="18" rx="3" class="new-box"/>
+  <text x="411" y="120" class="c-amber-sm">a₂₁</text>
+  <rect x="426" y="108" width="24" height="18" rx="3" class="new-box"/>
+  <text x="438" y="120" class="c-amber-sm">a₂₂</text>
+
+  <text x="498" y="101" class="op">×</text>
+
+  <!-- V (3 rows x d) at x=518 -->
+  <text x="554" y="60" class="m-lbl">V（存入缓存）</text>
+  <rect x="514" y="63" width="80" height="68" rx="5" class="cache-ring"/>
+  <rect x="518" y="66" width="72" height="18" rx="3" class="v-box"/>
+  <text x="554" y="79" class="c-teal">v₀</text>
+  <rect x="518" y="87" width="72" height="18" rx="3" class="v-box"/>
+  <text x="554" y="100" class="c-teal">v₁</text>
+  <rect x="518" y="108" width="72" height="18" rx="3" class="v-box"/>
+  <text x="554" y="121" class="c-teal">v₂</text>
+
+  <text x="616" y="101" class="op">=</text>
+
+  <!-- O (3 rows x d) at x=638 -->
+  <text x="670" y="60" class="m-lbl">输出 O</text>
+  <rect x="638" y="66" width="64" height="18" rx="3" class="skip-box"/>
+  <text x="670" y="79" class="c-gray">o₀ 舍弃</text>
+  <rect x="638" y="87" width="64" height="18" rx="3" class="skip-box"/>
+  <text x="670" y="100" class="c-gray">o₁ 舍弃</text>
+  <rect x="638" y="108" width="64" height="18" rx="3" class="new-box"/>
+  <text x="670" y="121" class="c-amber">o₂</text>
+
+  <!-- ==================== ROW 2: Step t = 3 (+ new token x_3) ==================== -->
+  <rect x="16" y="186" width="728" height="138" rx="8" fill="#ffffff" stroke="#b9cfc5" stroke-width="1.3"/>
+  <text x="28" y="242" class="step">Step t = 3</text>
+  <text x="28" y="260" class="step-sub">+ 新词 x₃</text>
+  <text x="28" y="276" class="step-sub">只需算 o₃</text>
+
+  <!-- Q (4 rows: 3 skipped + q_3 new) -->
+  <rect x="118" y="208" width="56" height="18" rx="3" class="skip-box"/>
+  <text x="146" y="221" class="c-gray">q₀ 舍弃</text>
+  <rect x="118" y="229" width="56" height="18" rx="3" class="skip-box"/>
+  <text x="146" y="242" class="c-gray">q₁ 舍弃</text>
+  <rect x="118" y="250" width="56" height="18" rx="3" class="skip-box"/>
+  <text x="146" y="263" class="c-gray">q₂ 舍弃</text>
+  <rect x="118" y="271" width="56" height="22" rx="3" class="new-box"/>
+  <text x="146" y="286" class="c-amber">q₃（新）</text>
+  <text x="146" y="312" class="m-lbl">Q（只算 1 行）</text>
+
+  <text x="189" y="254" class="op">×</text>
+
+  <!-- K^T (4 cols: 3 reused + k_3 appended) -->
+  <rect x="204" y="206" width="110" height="88" rx="5" class="cache-ring"/>
+  <rect x="208" y="210" width="22" height="80" rx="3" class="k-box"/>
+  <text x="219" y="254" class="c-teal">k₀</text>
+  <rect x="234" y="210" width="22" height="80" rx="3" class="k-box"/>
+  <text x="245" y="254" class="c-teal">k₁</text>
+  <rect x="260" y="210" width="22" height="80" rx="3" class="k-box"/>
+  <text x="271" y="254" class="c-teal">k₂</text>
+  <rect x="286" y="210" width="24" height="80" rx="3" class="new-box"/>
+  <text x="298" y="254" class="c-amber">k₃</text>
+  <text x="259" y="312" class="m-lbl">Kᵀ（复用 3 + 新 1）</text>
+
+  <text x="346" y="244" class="op-sub">Softmax</text>
+  <text x="346" y="258" class="op">→</text>
+
+  <!-- A (4 x 4 matrix grid) at x=372 -->
+  <rect x="372" y="208" width="24" height="18" rx="3" class="skip-box"/>
+  <rect x="399" y="208" width="24" height="18" rx="3" class="skip-box"/>
+  <rect x="426" y="208" width="24" height="18" rx="3" class="skip-box"/>
+  <rect x="453" y="208" width="24" height="18" rx="3" class="skip-box"/>
+  <rect x="372" y="229" width="24" height="18" rx="3" class="skip-box"/>
+  <rect x="399" y="229" width="24" height="18" rx="3" class="skip-box"/>
+  <rect x="426" y="229" width="24" height="18" rx="3" class="skip-box"/>
+  <rect x="453" y="229" width="24" height="18" rx="3" class="skip-box"/>
+  <rect x="372" y="250" width="24" height="18" rx="3" class="skip-box"/>
+  <rect x="399" y="250" width="24" height="18" rx="3" class="skip-box"/>
+  <rect x="426" y="250" width="24" height="18" rx="3" class="skip-box"/>
+  <rect x="453" y="250" width="24" height="18" rx="3" class="skip-box"/>
+  <rect x="372" y="271" width="24" height="22" rx="3" class="new-box"/>
+  <text x="384" y="285" class="c-amber-sm">a₃₀</text>
+  <rect x="399" y="271" width="24" height="22" rx="3" class="new-box"/>
+  <text x="411" y="285" class="c-amber-sm">a₃₁</text>
+  <rect x="426" y="271" width="24" height="22" rx="3" class="new-box"/>
+  <text x="438" y="285" class="c-amber-sm">a₃₂</text>
+  <rect x="453" y="271" width="24" height="22" rx="3" class="new-box"/>
+  <text x="465" y="285" class="c-amber-sm">a₃₃</text>
+  <text x="424" y="312" class="m-lbl">权重 A（只算末行 1×4）</text>
+
+  <text x="498" y="254" class="op">×</text>
+
+  <!-- V (4 rows: 3 reused + v_3 appended) -->
+  <rect x="514" y="205" width="80" height="92" rx="5" class="cache-ring"/>
+  <rect x="518" y="208" width="72" height="18" rx="3" class="v-box"/>
+  <text x="554" y="221" class="c-teal">v₀</text>
+  <rect x="518" y="229" width="72" height="18" rx="3" class="v-box"/>
+  <text x="554" y="242" class="c-teal">v₁</text>
+  <rect x="518" y="250" width="72" height="18" rx="3" class="v-box"/>
+  <text x="554" y="263" class="c-teal">v₂</text>
+  <rect x="518" y="271" width="72" height="22" rx="3" class="new-box"/>
+  <text x="554" y="286" class="c-amber">v₃（新）</text>
+  <text x="554" y="312" class="m-lbl">V（复用 3 + 新 1）</text>
+
+  <text x="616" y="254" class="op">=</text>
+
+  <!-- O (4 rows: 3 skipped + o_3 new) -->
+  <rect x="638" y="208" width="64" height="18" rx="3" class="skip-box"/>
+  <text x="670" y="221" class="c-gray">o₀ 舍弃</text>
+  <rect x="638" y="229" width="64" height="18" rx="3" class="skip-box"/>
+  <text x="670" y="242" class="c-gray">o₁ 舍弃</text>
+  <rect x="638" y="250" width="64" height="18" rx="3" class="skip-box"/>
+  <text x="670" y="263" class="c-gray">o₂ 舍弃</text>
+  <rect x="638" y="271" width="64" height="22" rx="3" class="new-box"/>
+  <text x="670" y="286" class="c-amber">o₃（输出）</text>
+  <text x="670" y="312" class="m-lbl">输出 O（1 行）</text>
+
+  <!-- ==================== STRAIGHT VERTICAL REUSE ARROWS (ON TOP) ==================== -->
+  <path d="M 245 132 L 245 203" class="arrow-r"/>
+  <rect x="187" y="156" width="116" height="18" rx="9" fill="#e3f1eb"/>
+  <text x="245" y="169" class="reuse-lbl">K 缓存直接复用</text>
+
+  <path d="M 554 132 L 554 202" class="arrow-r"/>
+  <rect x="496" y="156" width="116" height="18" rx="9" fill="#e3f1eb"/>
+  <text x="554" y="169" class="reuse-lbl">V 缓存直接复用</text>
+
+  <!-- ==================== BOTTOM SCALE TAKEAWAY ==================== -->
+  <rect x="16" y="331" width="728" height="22" rx="6" fill="#eef5f1"/>
+  <text x="380" y="346" class="foot">推广到长度 S：相对整段重算，注意力配对计算从 S×S 降至 1×S（不等同整步提速），代价是显存需缓存全部 S 步 K、V</text>
+</svg>

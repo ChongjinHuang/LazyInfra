@@ -935,21 +935,6 @@
     "anchor_id": "fig-4-6-5"
   },
   {
-    "section": "4.1",
-    "heading": "问：四个 Q heads 共用一份 KV，计算和梯度怎样处理？",
-    "file": "model-paper-gqa-heads.webp",
-    "caption": "GQA 论文图 2。并排比较 MHA、GQA 与 MQA：每种都有多个 query 头，减少的是独立的 key/value 头数，位于同一组的 query 读取共享的 KV。",
-    "alt": "GQA 论文图 2。并排比较 MHA、GQA 与 MQA：每种都有多个 query 头，减少的是独立的 key/value 头数，位于同一组的 query 读取共享的 KV。",
-    "method": "paper",
-    "source": "https://arxiv.org/html/2305.13245v3#S2.F2",
-    "author": "Ainslie 等",
-    "license": "CC BY 4.0",
-    "license_url": "https://creativecommons.org/licenses/by/4.0/",
-    "reference": "https://arxiv.org/abs/2305.13245v3",
-    "anchor_text": "差别在于独立键值头的数量",
-    "anchor_id": "fig-4-1-10"
-  },
-  {
     "section": "5.2.2",
     "heading": "Qwen2.5 与 Qwen3 的 GQA 切头、KV 缓存与 TP 分片",
     "file": "model-paper-gqa-uptrain.webp",

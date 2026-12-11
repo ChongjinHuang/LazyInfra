@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 366" role="img" aria-labelledby="title desc">
+  <title id="title">GQA 单组的前向读取与反向梯度求和</title>
+  <desc id="desc">以 4 个查询头共用 1 份键值头为例。左侧前向：1 份共享 K₀、V₀ 被 Q₀ 到 Q₃ 按组索引同时读取，算出 4 个独立输出 O₀ 到 O₃，头维从 2 扩到 8。右侧反向：上游梯度 dO₀ 到 dO₃ 各自算出单头 dQ 与 dK、dV，dQ 直接输出，4 份 dK 和 dV 经求和汇聚回 1 份 dK₀、dV₀，头维从 8 缩回 2，注意是求和而非取平均。</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, sans-serif; fill: #173c35; text-anchor: middle }
+    .title { font-size: 19.5px; font-weight: 700; text-anchor: start }
+    .head-g { font-size: 14.5px; font-weight: 700; fill: #1d725b }
+    .head-a { font-size: 14.5px; font-weight: 700; fill: #884d14 }
+    .pill-g { font-size: 10.5px; font-weight: 700; fill: #1d725b }
+    .pill-a { font-size: 10.5px; font-weight: 700; fill: #884d14 }
+    .white { font-size: 13px; font-weight: 700; fill: #ffffff }
+    .box-g { font-size: 12px; font-weight: 700; fill: #1d725b }
+    .box-a { font-size: 10px; font-weight: 700; fill: #7c4410 }
+    .sub-tiny { font-size: 9.8px; fill: #4d6b62 }
+    .kv-main { font-size: 12.5px; font-weight: 700; fill: #173c35 }
+    .dkv-main { font-size: 11.5px; font-weight: 700; fill: #6e3c0c }
+    .shape { font-size: 11px; fill: #4d6b62 }
+    .sigma { font-size: 15px; font-weight: 700; fill: #884d14 }
+    .warn { font-size: 10.5px; font-weight: 700; fill: #9e331c; text-anchor: start }
+    .mid-lbl { font-size: 10px; font-weight: 700; fill: #1d725b }
+    .strip { font-size: 10.7px; font-weight: 600; fill: #173c35 }
+    .arr-g { fill: none; stroke: #1d725b; stroke-width: 1.8; marker-end: url(#tip-g) }
+    .arr-a { fill: none; stroke: #ad6419; stroke-width: 1.8; marker-end: url(#tip-a) }
+    .wire-a { fill: none; stroke: #ad6419; stroke-width: 1.6 }
+  </style>
+  <defs>
+    <marker id="tip-g" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.2" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#1d725b"/>
+    </marker>
+    <marker id="tip-a" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.2" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#ad6419"/>
+    </marker>
+  </defs>
+
+  <rect width="760" height="366" rx="16" fill="#f5f9f7"/>
+  <text class="title" x="22" y="35">GQA 单组（4 个 Q 共用 1 份 KV）：前向 1→4 读取，反向 4→1 求和</text>
+
+  <!-- Panel A: Forward -->
+  <g transform="translate(22 52)">
+    <rect width="350" height="262" rx="12" fill="#fff" stroke="#d6e4df"/>
+    <text class="head-g" x="175" y="26">A. 前向：1 份 KV → 4 个独立输出</text>
+    <rect x="65" y="35" width="220" height="19" rx="9.5" fill="#deede7"/>
+    <text class="pill-g" x="175" y="48">输出 O：[B, 8, S, d<tspan dy="2" font-size="8.2">h</tspan><tspan dy="-2">]（各头权重独立）</tspan></text>
+
+    <!-- 4 Outputs O_0..O_3 (w=66, gap=14 -> centers 55, 135, 215, 295) -->
+    <g fill="#1d725b">
+      <rect x="22" y="64" width="66" height="27" rx="6"/>
+      <rect x="102" y="64" width="66" height="27" rx="6"/>
+      <rect x="182" y="64" width="66" height="27" rx="6"/>
+      <rect x="262" y="64" width="66" height="27" rx="6"/>
+    </g>
+    <text class="white" x="55" y="82">O₀</text>
+    <text class="white" x="135" y="82">O₁</text>
+    <text class="white" x="215" y="82">O₂</text>
+    <text class="white" x="295" y="82">O₃</text>
+
+    <!-- Up arrows to outputs -->
+    <path class="arr-g" d="M55 113V94"/>
+    <path class="arr-g" d="M135 113V94"/>
+    <path class="arr-g" d="M215 113V94"/>
+    <path class="arr-g" d="M295 113V94"/>
+
+    <!-- 4 Q head attention blocks -->
+    <g fill="#f5f9f7" stroke="#9ec0b1" stroke-width="1.2">
+      <rect x="22" y="114" width="66" height="35" rx="6"/>
+      <rect x="102" y="114" width="66" height="35" rx="6"/>
+      <rect x="182" y="114" width="66" height="35" rx="6"/>
+      <rect x="262" y="114" width="66" height="35" rx="6"/>
+    </g>
+    <text class="box-g" x="55" y="129">Q₀</text><text class="sub-tiny" x="55" y="143">P₀ V₀</text>
+    <text class="box-g" x="135" y="129">Q₁</text><text class="sub-tiny" x="135" y="143">P₁ V₀</text>
+    <text class="box-g" x="215" y="129">Q₂</text><text class="sub-tiny" x="215" y="143">P₂ V₀</text>
+    <text class="box-g" x="295" y="129">Q₃</text><text class="sub-tiny" x="295" y="143">P₃ V₀</text>
+
+    <!-- Fan arrows UP from shared KV -->
+    <path class="arr-g" d="M175 201L55 152"/>
+    <path class="arr-g" d="M175 201L135 152"/>
+    <path class="arr-g" d="M175 201L215 152"/>
+    <path class="arr-g" d="M175 201L295 152"/>
+
+    <!-- Pill explaining read / broadcast -->
+    <rect x="81" y="168" width="188" height="19" rx="9.5" fill="#ffffff" stroke="#c3dad0"/>
+    <text class="mid-lbl" x="175" y="181">索引 kv = h // 4（或复制 4 份）</text>
+
+    <!-- Shared KV box -->
+    <rect x="92" y="202" width="166" height="33" rx="7" fill="#c7e2d4" stroke="#7ab392" stroke-width="1.4"/>
+    <text class="kv-main" x="175" y="223">共享 K₀, V₀（第 0 组）</text>
+    <text class="shape" x="175" y="250">整层输入 K, V：[B, 2, S, d<tspan dy="2" font-size="8.5">h</tspan><tspan dy="-2">]</tspan></text>
+  </g>
+
+  <!-- Panel B: Backward -->
+  <g transform="translate(388 52)">
+    <rect width="350" height="262" rx="12" fill="#fff" stroke="#d6e4df"/>
+    <text class="head-a" x="175" y="26">B. 反向：4 份梯度 → 求和回 1 份 KV</text>
+    <rect x="80" y="35" width="190" height="19" rx="9.5" fill="#fae6ca"/>
+    <text class="pill-a" x="175" y="48">上游梯度 dO：[B, 8, S, d<tspan dy="2" font-size="8.2">h</tspan><tspan dy="-2">]</tspan></text>
+
+    <!-- 4 upstream gradients dO_0..dO_3 -->
+    <g fill="#ad6419">
+      <rect x="22" y="64" width="66" height="27" rx="6"/>
+      <rect x="102" y="64" width="66" height="27" rx="6"/>
+      <rect x="182" y="64" width="66" height="27" rx="6"/>
+      <rect x="262" y="64" width="66" height="27" rx="6"/>
+    </g>
+    <text class="white" x="55" y="82">dO₀</text>
+    <text class="white" x="135" y="82">dO₁</text>
+    <text class="white" x="215" y="82">dO₂</text>
+    <text class="white" x="295" y="82">dO₃</text>
+
+    <!-- Down arrows -->
+    <path class="arr-a" d="M55 91v20"/>
+    <path class="arr-a" d="M135 91v20"/>
+    <path class="arr-a" d="M215 91v20"/>
+    <path class="arr-a" d="M295 91v20"/>
+
+    <!-- 4 per-head backward grads -->
+    <g fill="#fdf8f0" stroke="#d9b27c" stroke-width="1.2">
+      <rect x="19" y="114" width="72" height="35" rx="6"/>
+      <rect x="99" y="114" width="72" height="35" rx="6"/>
+      <rect x="179" y="114" width="72" height="35" rx="6"/>
+      <rect x="259" y="114" width="72" height="35" rx="6"/>
+    </g>
+    <text class="box-a" x="55" y="129">dK⁽⁰⁾, dV⁽⁰⁾</text><text class="sub-tiny" x="55" y="143">dQ₀ 不求和</text>
+    <text class="box-a" x="135" y="129">dK⁽¹⁾, dV⁽¹⁾</text><text class="sub-tiny" x="135" y="143">dQ₁ 不求和</text>
+    <text class="box-a" x="215" y="129">dK⁽²⁾, dV⁽²⁾</text><text class="sub-tiny" x="215" y="143">dQ₂ 不求和</text>
+    <text class="box-a" x="295" y="129">dK⁽³⁾, dV⁽³⁾</text><text class="sub-tiny" x="295" y="143">dQ₃ 不求和</text>
+
+    <!-- Fan wires DOWN into Sigma node -->
+    <path class="wire-a" d="M55 149L163 174"/>
+    <path class="wire-a" d="M135 149L169 166"/>
+    <path class="wire-a" d="M215 149L181 166"/>
+    <path class="wire-a" d="M295 149L187 174"/>
+
+    <!-- Sigma reduction circle -->
+    <circle cx="175" cy="176" r="13" fill="#fae6ca" stroke="#ad6419" stroke-width="1.8"/>
+    <text class="sigma" x="175" y="181.5">Σ</text>
+    <text class="warn" x="195" y="186">直接相加（非平均）</text>
+
+    <!-- Arrow Sigma -> shared dK, dV -->
+    <path class="arr-a" d="M175 189v10"/>
+
+    <!-- Shared grad box -->
+    <rect x="78" y="202" width="194" height="33" rx="7" fill="#fae6ca" stroke="#d49e54" stroke-width="1.4"/>
+    <text class="dkv-main" x="175" y="222">dK₀ = Σ dK⁽ʰ⁾,  dV₀ = Σ dV⁽ʰ⁾</text>
+    <text class="shape" x="175" y="250">整层梯度 dK, dV：[B, 2, S, d<tspan dy="2" font-size="8.5">h</tspan><tspan dy="-2">]（.sum(dim=2)）</tspan></text>
+  </g>
+
+  <!-- Bottom numeric anchor strip -->
+  <rect x="22" y="325" width="716" height="29" rx="8" fill="#deede7" stroke="#aecabd"/>
+  <text class="strip" x="380" y="343.5">手算例（V₀=[2, 6]ᵀ，看 Q₀、Q₁）：前向 O₀=3, O₁=5 → 反向 dO=1 得 dV⁽⁰⁾=[0.75, 0.25]ᵀ + dV⁽¹⁾=[0.25, 0.75]ᵀ = [1.0, 1.0]ᵀ</text>
+</svg>
