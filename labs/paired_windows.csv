@@ -1,0 +1,9 @@
+window,arm,step,batch_id,tokens,seconds
+tuning,baseline,1,short-a,12000,1.0
+tuning,baseline,2,short-b,18000,1.5
+tuning,candidate,1,short-a,12000,0.8
+tuning,candidate,2,short-b,18000,1.2
+holdout,baseline,1,long-a,24000,2.0
+holdout,baseline,2,long-b,36000,3.0
+holdout,candidate,1,long-a,24000,2.1
+holdout,candidate,2,long-b,36000,3.2

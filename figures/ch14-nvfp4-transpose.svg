@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1050" viewBox="0 0 1080 1050" role="img" aria-labelledby="title desc" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+<title id="title">转置后，共用尺度的成员还是原来那些吗？</title><desc id="desc">一维行分组转置后成员发生变化，因此需要重新量化；二维正方形块转置后保留成员集合但仍需调整码字和尺度的物理地址。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#7890AE"/></marker></defs>
+<rect x="0" y="0" width="1080" height="1050" rx="0" fill="#F6F8FC"/>
+<text x="44" y="62" font-size="34" fill="#14304E" font-weight="700" text-anchor="start">转置后，共用尺度的成员还是原来那些吗？</text>
+<text x="44" y="106" font-size="24" fill="#52657C" font-weight="400" text-anchor="start">先看成员集合，再排码字与尺度表的地址。</text>
+<rect x="44" y="146" width="992" height="399" rx="12" fill="#fff" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="68" y="188" font-size="27" fill="#14304E" font-weight="700" text-anchor="start">一维组：转置后换成员，通常要重新量化</text>
+<text x="68" y="228" font-size="23" fill="#52657C" font-weight="400" text-anchor="start">教学块宽为 2；NVFP4 实际一维块宽为 16。</text>
+<text x="180" y="277" font-size="23" fill="#0D8076" font-weight="700" text-anchor="middle">X：每行一组</text>
+<text x="617" y="277" font-size="23" fill="#0D8076" font-weight="700" text-anchor="middle">Xᵀ：新行混入旧组</text>
+<rect x="90" y="299" width="90" height="61" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="135" y="339" font-size="25" fill="#14304E" font-weight="500" text-anchor="middle">1</text>
+<rect x="180" y="299" width="90" height="61" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="225" y="339" font-size="25" fill="#14304E" font-weight="500" text-anchor="middle">100</text>
+<rect x="90" y="360" width="90" height="61" rx="0" fill="#FFF1DF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="135" y="400" font-size="25" fill="#14304E" font-weight="500" text-anchor="middle">2</text>
+<rect x="180" y="360" width="90" height="61" rx="0" fill="#FFF1DF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="225" y="400" font-size="25" fill="#14304E" font-weight="500" text-anchor="middle">200</text>
+<rect x="527" y="299" width="90" height="61" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="572" y="339" font-size="25" fill="#14304E" font-weight="500" text-anchor="middle">1</text>
+<rect x="617" y="299" width="90" height="61" rx="0" fill="#FFF1DF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="662" y="339" font-size="25" fill="#14304E" font-weight="500" text-anchor="middle">2</text>
+<rect x="527" y="360" width="90" height="61" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="572" y="400" font-size="25" fill="#14304E" font-weight="500" text-anchor="middle">100</text>
+<rect x="617" y="360" width="90" height="61" rx="0" fill="#FFF1DF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="662" y="400" font-size="25" fill="#14304E" font-weight="500" text-anchor="middle">200</text>
+<text x="395" y="325" font-size="23" fill="#14304E" font-weight="600" text-anchor="middle">转置</text>
+<line x1="305" y1="359" x2="488" y2="359" stroke="#0D8076" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="750" y="324" font-size="23" fill="#14304E" font-weight="400" text-anchor="start">旧组峰值</text>
+<text x="750" y="358" font-size="23" fill="#14304E" font-weight="400" text-anchor="start">100、200</text>
+<text x="750" y="392" font-size="23" fill="#14304E" font-weight="400" text-anchor="start">新组峰值</text>
+<text x="750" y="426" font-size="23" fill="#14304E" font-weight="400" text-anchor="start">2、200</text>
+<text x="68" y="470" font-size="23" fill="#0D8076" font-weight="400" text-anchor="start">旧尺度无法只靠转置得到新尺度。</text>
+<text x="68" y="505" font-size="23" fill="#0D8076" font-weight="400" text-anchor="start">转置旧的还原值，仍保留旧量化误差。</text>
+<rect x="44" y="578" width="992" height="371" rx="12" fill="#EAF1FE"/>
+<text x="68" y="621" font-size="27" fill="#14304E" font-weight="700" text-anchor="start">二维方块：16×16 成员转置后仍在同一块</text>
+<text x="68" y="663" font-size="23" fill="#52657C" font-weight="400" text-anchor="start">以下每格代表一个 16×16 块，字母表示该块的尺度。</text>
+<rect x="90" y="693" width="90" height="61" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="135" y="733" font-size="25" fill="#14304E" font-weight="500" text-anchor="middle">a</text>
+<rect x="180" y="693" width="90" height="61" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="225" y="733" font-size="25" fill="#14304E" font-weight="500" text-anchor="middle">b</text>
+<rect x="90" y="754" width="90" height="61" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="135" y="794" font-size="25" fill="#14304E" font-weight="500" text-anchor="middle">c</text>
+<rect x="180" y="754" width="90" height="61" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="225" y="794" font-size="25" fill="#14304E" font-weight="500" text-anchor="middle">d</text>
+<rect x="527" y="693" width="90" height="61" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="572" y="733" font-size="25" fill="#14304E" font-weight="500" text-anchor="middle">a</text>
+<rect x="617" y="693" width="90" height="61" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="662" y="733" font-size="25" fill="#14304E" font-weight="500" text-anchor="middle">c</text>
+<rect x="527" y="754" width="90" height="61" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="572" y="794" font-size="25" fill="#14304E" font-weight="500" text-anchor="middle">b</text>
+<rect x="617" y="754" width="90" height="61" rx="0" fill="#E3F3EF" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="662" y="794" font-size="25" fill="#14304E" font-weight="500" text-anchor="middle">d</text>
+<text x="395" y="719" font-size="23" fill="#14304E" font-weight="600" text-anchor="middle">方块转置</text>
+<line x1="305" y1="753" x2="488" y2="753" stroke="#0D8076" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="750" y="728" font-size="23" fill="#14304E" font-weight="400" text-anchor="start">块 (i,j)</text>
+<text x="750" y="763" font-size="23" fill="#14304E" font-weight="400" text-anchor="start">→ 块 (j,i)</text>
+<text x="750" y="798" font-size="23" fill="#14304E" font-weight="400" text-anchor="start">块内也转置</text>
+<text x="68" y="867" font-size="23" fill="#14304E" font-weight="400" text-anchor="start">同一尺度规则、确定性舍入且无其他变换时，</text>
+<text x="68" y="902" font-size="23" fill="#14304E" font-weight="400" text-anchor="start">对应还原值可以相同；物理布局仍须正确调整。</text>
+<text x="44" y="1000" font-size="22" fill="#52657C" font-weight="400" text-anchor="start">一维与二维的区别在于分组成员；都要匹配实际 GEMM 的存储接口。</text>
+</svg>

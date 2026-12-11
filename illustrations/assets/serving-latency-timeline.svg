@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="171" viewBox="0 0 420 171" role="img" aria-labelledby="title desc">
+  <title id="title">客户端看到的 TTFT、ITL 与 TPOT</title>
+  <desc id="desc">从第零毫秒发出请求起，客户端分别在第 40、55 和 75 毫秒收到输出。首个间隔为 40 毫秒，后两个间隔为 15、20 毫秒，后两个间隔平均 17.5 毫秒。</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #18362e; font-size: 13px; text-anchor: middle }
+    .span { font-weight: 700; fill: #804716 }
+    .first { fill: #206852 }
+    .label { font-size: 12px }
+  </style>
+  <rect x="1" y="1" width="418" height="169" rx="10" fill="#fafbf8" stroke="#d3e0d8"/>
+  <path d="M42,59 H218" fill="none" stroke="#297a60" stroke-width="4"/>
+  <path d="M218,59 H372" fill="none" stroke="#b46620" stroke-width="4"/>
+  <g fill="#fafbf8" stroke-width="2">
+    <circle cx="42" cy="59" r="4" stroke="#297a60"/>
+    <circle cx="218" cy="59" r="4" stroke="#297a60"/>
+    <circle cx="284" cy="59" r="4" stroke="#b46620"/>
+    <circle cx="372" cy="59" r="4" stroke="#b46620"/>
+  </g>
+  <text x="130" y="39" class="span first">TTFT 40 ms</text>
+  <text x="251" y="39" class="span">ITL 15 ms</text>
+  <text x="328" y="39" class="span">ITL 20 ms</text>
+  <text x="42" y="82">0 ms</text>
+  <text x="218" y="82">40 ms</text>
+  <text x="284" y="82">55 ms</text>
+  <text x="372" y="82">75 ms</text>
+  <text x="42" y="102" class="label">发出请求</text>
+  <text x="218" y="102" class="label">收到输出 1</text>
+  <text x="284" y="102" class="label">收到输出 2</text>
+  <text x="372" y="102" class="label">收到输出 3</text>
+  <path d="M218,117 V126 H372 V117 M295,126 V134" fill="none" stroke="#b46620" stroke-width="1.4"/>
+  <text x="295" y="153" class="span">TPOT = (15 + 20) ÷ 2 = 17.5 ms</text>
+</svg>

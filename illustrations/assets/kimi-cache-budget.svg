@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="580" viewBox="0 0 1440 580" role="img" aria-labelledby="title desc">
+<title id="title">混合架构的显存与缓存评估：固定状态与全局缓存对照</title>
+<desc id="desc">对比传统 GQA 每层随长度增长的 KV 缓存与 Kimi K3/K3.1 Pro 93 层混合架构中 69 层固定 KDA 状态加 24 层全局可检索缓存的显存构成。</desc>
+<rect width="1440" height="580" fill="#f4f8f7"/>
+<g font-family="PingFang SC, Noto Sans CJK SC, sans-serif" fill="#163e3b">
+  <text x="44" y="54" font-size="33" font-weight="650">混合架构的显存与缓存评估：拆成“固定”与“增长”两类</text>
+  <text x="44" y="92" font-size="22" fill="#3a5f5b">单请求解码时，69 层 KDA 的历史状态大小固定，24 层全局注意力的历史缓存随上下文长度 T 增长</text>
+
+  <!-- Left Card: Baseline GQA -->
+  <rect x="44" y="130" width="420" height="330" rx="14" fill="#ffffff" stroke="#b6ceca" stroke-width="2"/>
+  <rect x="44" y="130" width="420" height="58" rx="14" fill="#d9e9e4" stroke="#b6ceca" stroke-width="2"/>
+  <rect x="44" y="168" width="420" height="20" fill="#d9e9e4"/>
+  <text x="254" y="169" font-size="24" font-weight="650" text-anchor="middle">传统参考：标准 GQA 层</text>
+  <text x="70" y="226" font-size="20" font-weight="600">单层缓存元素数 = 2 × T × n_KV × d_h</text>
+  <text x="70" y="260" font-size="18" fill="#3a5f5b">• 2：K 和 V 各存一份；T：上下文长度</text>
+  <text x="70" y="292" font-size="18" fill="#3a5f5b">• n_KV：KV 头数；d_h：每个头的维度</text>
+  <rect x="70" y="322" width="368" height="112" rx="10" fill="#e3f1ed" stroke="#b6ceca" stroke-width="1.5"/>
+  <text x="90" y="356" font-size="19" font-weight="600">直观对比（同样 32 个 Q 头）</text>
+  <text x="90" y="388" font-size="18">n_KV = 4 相比 n_KV = 32：</text>
+  <text x="90" y="418" font-size="19" font-weight="600" fill="#97551f">单层 KV 显存直接降为原来的 1/8</text>
+
+  <!-- Right Card: Kimi 93-layer Hybrid -->
+  <rect x="496" y="130" width="900" height="330" rx="14" fill="#ffffff" stroke="#b76925" stroke-width="2"/>
+  <rect x="496" y="130" width="900" height="58" rx="14" fill="#fff0d9" stroke="#b76925" stroke-width="2"/>
+  <rect x="496" y="168" width="900" height="20" fill="#fff0d9"/>
+  <text x="946" y="169" font-size="24" font-weight="650" text-anchor="middle" fill="#97551f">Kimi K3 / K3.1 Pro（93 层）：拆成两类缓存分别计算</text>
+
+  <!-- Sub-box 1: 69 KDA -->
+  <rect x="522" y="210" width="406" height="224" rx="12" fill="#e3f1ed" stroke="#7fb3a8" stroke-width="1.5"/>
+  <text x="544" y="248" font-size="22" font-weight="650">① 69 层 KDA（固定大小）</text>
+  <text x="544" y="286" font-size="18">• 状态矩阵 S（固定 d_v × d_k 大小）</text>
+  <text x="544" y="318" font-size="18">• 短卷积窗口（保留最近几个 token）</text>
+  <rect x="544" y="346" width="362" height="66" rx="8" fill="#ffffff" stroke="#b6ceca" stroke-width="1.5"/>
+  <text x="725" y="386" font-size="19" font-weight="600" text-anchor="middle">单请求的矩阵和窗口大小固定</text>
+
+  <!-- Plus sign -->
+  <text x="946" y="334" font-size="36" font-weight="700" text-anchor="middle" fill="#97551f">+</text>
+
+  <!-- Sub-box 2: 24 Global -->
+  <rect x="966" y="210" width="404" height="224" rx="12" fill="#fff0d9" stroke="#d4a36a" stroke-width="1.5"/>
+  <text x="988" y="248" font-size="22" font-weight="650" fill="#97551f">② 24 层全局层（随长度 T 增长）</text>
+  <text x="988" y="284" font-size="18">• K3（MLA）：每个位置的压缩向量</text>
+  <text x="988" y="312" font-size="18">  + 单独保留的 RoPE 位置编码</text>
+  <text x="988" y="348" font-size="18">• K3.1 Pro（DSA）：完整历史缓存</text>
+  <text x="988" y="376" font-size="18">  + 稀疏索引器缓存（32 头 × 128 维）</text>
+  <text x="988" y="414" font-size="17" font-weight="600" fill="#97551f">每个查询最多选 2048 项，其余留待后续查询</text>
+
+  <!-- Footer -->
+  <rect x="44" y="486" width="1352" height="62" rx="12" fill="#d9e9e4" stroke="#b6ceca" stroke-width="1.5"/>
+  <text x="720" y="511" font-size="20" font-weight="600" text-anchor="middle">单请求从 128K 增至 256K token，示例中的 MLA 缓存从 3.38 增至 6.75 GiB，KDA 递推矩阵仍占 0.13 GiB</text>
+  <text x="720" y="537" font-size="17" text-anchor="middle">两项小计从 3.51 增至 6.88 GiB，短卷积窗口、分页开销和多卡副本另计。</text>
+</g>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="580" viewBox="0 0 1440 580" role="img" aria-labelledby="title desc">
+<title id="title">KDA 跨块梯度回传与多文档边界隔离验收示意图</title>
+<desc id="desc">对比同一文档分块训练时必须保持梯度畅通与不同文档拼接边界处必须切断梯度并重置状态两种场景。</desc>
+<defs>
+  <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#163e3b"/>
+  </marker>
+  <marker id="arr3r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b76925"/>
+  </marker>
+</defs>
+<rect width="1440" height="580" fill="#f4f8f7"/>
+<g font-family="PingFang SC, Noto Sans CJK SC, sans-serif" fill="#163e3b">
+  <text x="44" y="54" font-size="33" font-weight="650">训练验收最容易踩的两个边界坑：跨块梯度 vs 文档隔离</text>
+  <text x="44" y="92" font-size="22" fill="#3a5f5b">同一文档分块时，梯度必须穿过状态交接；不同文档打包拼接时，状态与梯度必须彻底切断</text>
+
+  <!-- Top Scenario: Same Document -->
+  <rect x="44" y="128" width="1352" height="196" rx="14" fill="#ffffff" stroke="#7fb3a8" stroke-width="2"/>
+  <text x="70" y="166" font-size="24" font-weight="650">场景 1：同一篇长文档分块训练（必须连通跨块梯度）</text>
+
+  <rect x="70" y="190" width="330" height="106" rx="10" fill="#e3f1ed" stroke="#163e3b" stroke-width="1.8"/>
+  <text x="235" y="232" font-size="22" font-weight="650" text-anchor="middle">Chunk 1（前半段）</text>
+  <text x="235" y="268" font-size="19" text-anchor="middle" fill="#3a5f5b">写入历史状态，产出末状态 S₁</text>
+
+  <line x1="408" y1="224" x2="544" y2="224" stroke="#163e3b" stroke-width="3" marker-end="url(#arr3)"/>
+  <text x="476" y="212" font-size="18" font-weight="600" text-anchor="middle">前向交接 S₁</text>
+
+  <line x1="544" y1="264" x2="408" y2="264" stroke="#b76925" stroke-width="3" stroke-dasharray="8 5" marker-end="url(#arr3r)"/>
+  <text x="476" y="292" font-size="18" font-weight="600" text-anchor="middle" fill="#97551f">反向梯度回传</text>
+
+  <rect x="554" y="190" width="330" height="106" rx="10" fill="#e3f1ed" stroke="#163e3b" stroke-width="1.8"/>
+  <text x="719" y="232" font-size="22" font-weight="650" text-anchor="middle">Chunk 2（后半段）</text>
+  <text x="719" y="268" font-size="19" text-anchor="middle" fill="#3a5f5b">读取 S₁ 算出输出并计算 Loss</text>
+
+  <rect x="916" y="190" width="452" height="106" rx="10" fill="#fff0d9" stroke="#d4a36a" stroke-width="1.5"/>
+  <text x="938" y="226" font-size="20" font-weight="650" fill="#97551f">验收方法（防静默截断）</text>
+  <text x="938" y="256" font-size="18" fill="#163e3b">• 若交接时误截断梯度，前向仍一致</text>
+  <text x="938" y="282" font-size="18" fill="#163e3b">• 必须比对 Loss 对 Chunk 1 V 投影的非零梯度</text>
+
+  <!-- Bottom Scenario: Packed Docs Boundary -->
+  <rect x="44" y="348" width="1352" height="196" rx="14" fill="#ffffff" stroke="#b76925" stroke-width="2"/>
+  <text x="70" y="386" font-size="24" font-weight="650" fill="#97551f">场景 2：多文档打包拼接（Packed Sequence，边界处必须彻底切断）</text>
+
+  <rect x="70" y="410" width="330" height="106" rx="10" fill="#e3f1ed" stroke="#163e3b" stroke-width="1.8"/>
+  <text x="235" y="452" font-size="22" font-weight="650" text-anchor="middle">文档 A（独立样本）</text>
+  <text x="235" y="488" font-size="19" text-anchor="middle" fill="#3a5f5b">结束于文档边界 EOS</text>
+
+  <!-- Cut barrier -->
+  <line x1="476" y1="406" x2="476" y2="522" stroke="#b76925" stroke-width="4" stroke-dasharray="10 6"/>
+  <rect x="416" y="442" width="120" height="42" rx="8" fill="#fff0d9" stroke="#b76925" stroke-width="2"/>
+  <text x="476" y="470" font-size="19" font-weight="700" text-anchor="middle" fill="#97551f">重置 + 切断</text>
+
+  <rect x="554" y="410" width="330" height="106" rx="10" fill="#d9e9e4" stroke="#163e3b" stroke-width="1.8"/>
+  <text x="719" y="452" font-size="22" font-weight="650" text-anchor="middle">文档 B（全新样本）</text>
+  <text x="719" y="488" font-size="19" text-anchor="middle" fill="#3a5f5b">从零状态 S₀ 开始，不可读文档 A</text>
+
+  <rect x="916" y="410" width="452" height="106" rx="10" fill="#e3f1ed" stroke="#7fb3a8" stroke-width="1.5"/>
+  <text x="938" y="446" font-size="20" font-weight="650">双路径同步重置</text>
+  <text x="938" y="476" font-size="18">• KDA 层：清零递推矩阵 S 与短卷积状态</text>
+  <text x="938" y="502" font-size="18">• 全局层：隔离 / 重置 MLA 与 DSA 的 KV 缓存</text>
+</g>
+</svg>

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="700" viewBox="0 0 1440 700" role="img" aria-labelledby="title desc">
+  <title id="title">U1 整图采样更新：2×2 网格位置不变，每格的值同步更新</title>
+  <desc id="desc">左右并排展示更新前（t=0.5）与更新后（t=0.6）的 2×2 网格。四个网格位置坐标不变，高亮的 (0,0) 格由 0.20 经预测干净值 0.50、速度 0.60、步长 0.1 更新为 0.26，其余三格同步推进。</desc>
+  <defs>
+    <marker id="arrowStep" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#237f72"/>
+    </marker>
+  </defs>
+
+  <rect width="1440" height="700" rx="22" fill="#f4f8f7"/>
+
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#163e3b">
+    <text x="44" y="54" font-size="31" font-weight="700">整图采样：2×2 网格位置不变，每格的值同步前进一步</text>
+    <text x="44" y="92" font-size="21" fill="#3c5d5a">模型运行一次，给网格的 4 个位置各算一组预测；沿用正文 Euler 算例（t = 0.5 → 0.6，步长 Δt = 0.1）。</text>
+
+    <!-- 左侧：更新前 2×2 网格 -->
+    <rect x="44" y="124" width="424" height="456" rx="16" fill="#ffffff" stroke="#d19a56" stroke-width="2"/>
+    <rect x="68" y="144" width="158" height="34" rx="8" fill="#ffebcb"/>
+    <text x="147" y="167" font-size="19" font-weight="700" text-anchor="middle" fill="#8b5017">更新前 · t = 0.5</text>
+    <text x="238" y="167" font-size="18" fill="#6b563c">输入整张带噪网格</text>
+
+    <!-- 2x2 格 (左) -->
+    <!-- (0,0) 高亮 -->
+    <rect x="70" y="200" width="176" height="154" rx="12" fill="#ffebcb" stroke="#c87b28" stroke-width="3"/>
+    <text x="86" y="228" font-size="17" font-weight="600" fill="#8b5017">位置 (0,0)</text>
+    <text x="158" y="286" font-size="36" font-weight="700" text-anchor="middle" fill="#7a420d">0.20</text>
+    <text x="158" y="326" font-size="17" text-anchor="middle" fill="#8b5017">当前坐标值 z₀.₅</text>
+
+    <!-- (0,1) -->
+    <rect x="264" y="200" width="176" height="154" rx="12" fill="#f3f7f6" stroke="#b6ccc6" stroke-width="1.8"/>
+    <text x="280" y="228" font-size="17" font-weight="600" fill="#4f6d69">位置 (0,1)</text>
+    <text x="352" y="286" font-size="30" font-weight="600" text-anchor="middle" fill="#526f6b">0.42</text>
+    <text x="352" y="326" font-size="16" text-anchor="middle" fill="#688480">同步参与前向</text>
+
+    <!-- (1,0) -->
+    <rect x="70" y="372" width="176" height="154" rx="12" fill="#f3f7f6" stroke="#b6ccc6" stroke-width="1.8"/>
+    <text x="86" y="400" font-size="17" font-weight="600" fill="#4f6d69">位置 (1,0)</text>
+    <text x="158" y="458" font-size="30" font-weight="600" text-anchor="middle" fill="#526f6b">-0.15</text>
+    <text x="158" y="498" font-size="16" text-anchor="middle" fill="#688480">同步参与前向</text>
+
+    <!-- (1,1) -->
+    <rect x="264" y="372" width="176" height="154" rx="12" fill="#f3f7f6" stroke="#b6ccc6" stroke-width="1.8"/>
+    <text x="280" y="400" font-size="17" font-weight="600" fill="#4f6d69">位置 (1,1)</text>
+    <text x="352" y="458" font-size="30" font-weight="600" text-anchor="middle" fill="#526f6b">0.31</text>
+    <text x="352" y="498" font-size="16" text-anchor="middle" fill="#688480">同步参与前向</text>
+
+    <text x="256" y="560" font-size="18" text-anchor="middle" fill="#5e4933">4 个 GEN 位置（输出张量占 4 行）</text>
+
+    <!-- 中间：一轮前向 + Euler 公式卡片 -->
+    <rect x="498" y="198" width="444" height="312" rx="16" fill="#ffffff" stroke="#8bb2a4" stroke-width="2"/>
+    <rect x="522" y="218" width="248" height="34" rx="8" fill="#d9eee6"/>
+    <text x="646" y="241" font-size="19" font-weight="700" text-anchor="middle" fill="#1d5c52">一次模型前向 + Euler 更新</text>
+
+    <text x="522" y="286" font-size="19" font-weight="600" fill="#163e3b">以高亮格 (0,0) 的一个坐标为例：</text>
+    <text x="522" y="324" font-size="18" fill="#2d5753">1. 输出头预测干净值：x̂ = 0.50</text>
+    <text x="522" y="362" font-size="18" fill="#2d5753">2. 转为速度：v = (0.50−0.20)/(1−0.5) = 0.60</text>
+    <text x="522" y="400" font-size="18" fill="#2d5753">3. 步长 Δt = 0.1，推进状态：</text>
+    <rect x="522" y="418" width="396" height="44" rx="10" fill="#eef7f4" stroke="#8bb2a4" stroke-width="1.5"/>
+    <text x="720" y="447" font-size="20" font-weight="700" text-anchor="middle" fill="#175c50">z₀.₆ = 0.20 + 0.1 × 0.60 = 0.26</text>
+    <text x="522" y="492" font-size="17" fill="#526870">注：剩余时间 1−t 用于算速度，Δt 用于推进状态</text>
+
+    <!-- 左右连接箭头 -->
+    <line x1="468" y1="354" x2="492" y2="354" stroke="#237f72" stroke-width="3" marker-end="url(#arrowStep)"/>
+    <line x1="942" y1="354" x2="966" y2="354" stroke="#237f72" stroke-width="3" marker-end="url(#arrowStep)"/>
+
+    <!-- 右侧：更新后 2×2 网格 -->
+    <rect x="972" y="124" width="424" height="456" rx="16" fill="#ffffff" stroke="#237f72" stroke-width="2.2"/>
+    <rect x="996" y="144" width="158" height="34" rx="8" fill="#d9eee6"/>
+    <text x="1075" y="167" font-size="19" font-weight="700" text-anchor="middle" fill="#1d5c52">更新后 · t = 0.6</text>
+    <text x="1166" y="167" font-size="18" fill="#3c5d5a">位置不变，数值已更新</text>
+
+    <!-- 2x2 格 (右) -->
+    <!-- (0,0) 高亮 -->
+    <rect x="998" y="200" width="176" height="154" rx="12" fill="#d9eee6" stroke="#237f72" stroke-width="3"/>
+    <text x="1014" y="228" font-size="17" font-weight="600" fill="#1d5c52">位置 (0,0)</text>
+    <text x="1086" y="286" font-size="26" font-weight="700" text-anchor="middle" fill="#114b42">0.20 → 0.26</text>
+    <text x="1086" y="326" font-size="17" text-anchor="middle" fill="#1d5c52" font-weight="600">原位更新为 z₀.₆</text>
+
+    <!-- (0,1) -->
+    <rect x="1192" y="200" width="176" height="154" rx="12" fill="#edf6f3" stroke="#9ac0b6" stroke-width="1.8"/>
+    <text x="1208" y="228" font-size="17" font-weight="600" fill="#3b5e59">位置 (0,1)</text>
+    <text x="1280" y="284" font-size="23" font-weight="600" text-anchor="middle" fill="#2c534e">0.42 → 0.49</text>
+    <text x="1280" y="326" font-size="16" text-anchor="middle" fill="#52726d">示例值同步前移</text>
+
+    <!-- (1,0) -->
+    <rect x="998" y="372" width="176" height="154" rx="12" fill="#edf6f3" stroke="#9ac0b6" stroke-width="1.8"/>
+    <text x="1014" y="400" font-size="17" font-weight="600" fill="#3b5e59">位置 (1,0)</text>
+    <text x="1086" y="456" font-size="22" font-weight="600" text-anchor="middle" fill="#2c534e">-0.15 → -0.06</text>
+    <text x="1086" y="498" font-size="16" text-anchor="middle" fill="#52726d">示例值同步前移</text>
+
+    <!-- (1,1) -->
+    <rect x="1192" y="372" width="176" height="154" rx="12" fill="#edf6f3" stroke="#9ac0b6" stroke-width="1.8"/>
+    <text x="1208" y="400" font-size="17" font-weight="600" fill="#3b5e59">位置 (1,1)</text>
+    <text x="1280" y="456" font-size="23" font-weight="600" text-anchor="middle" fill="#2c534e">0.31 → 0.37</text>
+    <text x="1280" y="498" font-size="16" text-anchor="middle" fill="#52726d">示例值同步前移</text>
+
+    <text x="1184" y="560" font-size="18" text-anchor="middle" fill="#1d5c52">下一轮仍在同一 2×2 网格上继续预测</text>
+
+    <!-- 底部说明栏 -->
+    <rect x="44" y="606" width="1352" height="66" rx="12" fill="#ffffff" stroke="#b9cdcc" stroke-width="1.5"/>
+    <text x="720" y="646" font-size="17.5" text-anchor="middle" fill="#254c48">与文本解码每步追加一个新 token 不同，图像采样每轮原地更新全部网格；多步迭代到 t=1 得到最终图后，才在 interleave_gen 路径重新编码提交给后续对话。</text>
+  </g>
+</svg>

@@ -1,1 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="710" viewBox="0 0 1500 710"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#20756d"/></marker></defs><rect width="100%" height="100%" fill="#fbfdfb"/><g font-family="PingFang SC,Arial,sans-serif"><text x="45" y="59" font-size="35" fill="#174540" font-weight="600" text-anchor="start">遮蔽列改变后，可见行的输出仍应不变</text><text x="45" y="101" font-size="24" fill="#174540" font-weight="400" text-anchor="start">固定 q = [2,0,0,0]，头宽 d = 4；合法位置为 0、1、2，位置 3 始终被 mask。</text><rect x="45" y="144" width="285" height="65" rx="0" fill="#d6ece3" stroke="#aec5be" stroke-width="2"/><text x="63" y="185" font-size="23" fill="#174540" font-weight="600" text-anchor="start">位置 j</text><rect x="330" y="144" width="260" height="65" rx="0" fill="#d6ece3" stroke="#aec5be" stroke-width="2"/><text x="348" y="185" font-size="25" fill="#174540" font-weight="600" text-anchor="start">0</text><rect x="590" y="144" width="260" height="65" rx="0" fill="#d6ece3" stroke="#aec5be" stroke-width="2"/><text x="608" y="185" font-size="25" fill="#174540" font-weight="600" text-anchor="start">1</text><rect x="850" y="144" width="260" height="65" rx="0" fill="#d6ece3" stroke="#aec5be" stroke-width="2"/><text x="868" y="185" font-size="25" fill="#174540" font-weight="600" text-anchor="start">2</text><rect x="1110" y="144" width="345" height="65" rx="0" fill="#d6ece3" stroke="#aec5be" stroke-width="2"/><text x="1128" y="185" font-size="25" fill="#174540" font-weight="600" text-anchor="start">3（不可见）</text><rect x="45" y="209" width="285" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2"/><text x="63" y="250" font-size="23" fill="#174540" font-weight="400" text-anchor="start">分数 q·kⱼ / √d</text><rect x="330" y="209" width="260" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2"/><text x="348" y="250" font-size="25" fill="#174540" font-weight="400" text-anchor="start">0</text><rect x="590" y="209" width="260" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2"/><text x="608" y="250" font-size="25" fill="#174540" font-weight="400" text-anchor="start">1</text><rect x="850" y="209" width="260" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2"/><text x="868" y="250" font-size="25" fill="#174540" font-weight="400" text-anchor="start">2</text><rect x="1110" y="209" width="345" height="65" rx="0" fill="#e9eeec" stroke="#aec5be" stroke-width="2"/><text x="1128" y="250" font-size="25" fill="#174540" font-weight="400" text-anchor="start">100 → −100</text><rect x="45" y="274" width="285" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2"/><text x="63" y="315" font-size="23" fill="#174540" font-weight="400" text-anchor="start">加上 mask 后</text><rect x="330" y="274" width="260" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2"/><text x="348" y="315" font-size="25" fill="#174540" font-weight="400" text-anchor="start">0</text><rect x="590" y="274" width="260" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2"/><text x="608" y="315" font-size="25" fill="#174540" font-weight="400" text-anchor="start">1</text><rect x="850" y="274" width="260" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2"/><text x="868" y="315" font-size="25" fill="#174540" font-weight="400" text-anchor="start">2</text><rect x="1110" y="274" width="345" height="65" rx="0" fill="#e9eeec" stroke="#aec5be" stroke-width="2"/><text x="1128" y="315" font-size="25" fill="#174540" font-weight="400" text-anchor="start">−∞ → −∞</text><rect x="45" y="339" width="285" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2"/><text x="63" y="380" font-size="23" fill="#174540" font-weight="400" text-anchor="start">概率 pⱼ</text><rect x="330" y="339" width="260" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2"/><text x="348" y="380" font-size="25" fill="#174540" font-weight="400" text-anchor="start">0.09003</text><rect x="590" y="339" width="260" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2"/><text x="608" y="380" font-size="25" fill="#174540" font-weight="400" text-anchor="start">0.24473</text><rect x="850" y="339" width="260" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2"/><text x="868" y="380" font-size="25" fill="#174540" font-weight="400" text-anchor="start">0.66524</text><rect x="1110" y="339" width="345" height="65" rx="0" fill="#e9eeec" stroke="#aec5be" stroke-width="2"/><text x="1128" y="380" font-size="25" fill="#174540" font-weight="400" text-anchor="start">0</text><rect x="45" y="404" width="285" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2"/><text x="63" y="445" font-size="23" fill="#174540" font-weight="400" text-anchor="start">V 的首通道</text><rect x="330" y="404" width="260" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2"/><text x="348" y="445" font-size="25" fill="#174540" font-weight="400" text-anchor="start">10</text><rect x="590" y="404" width="260" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2"/><text x="608" y="445" font-size="25" fill="#174540" font-weight="400" text-anchor="start">20</text><rect x="850" y="404" width="260" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2"/><text x="868" y="445" font-size="25" fill="#174540" font-weight="400" text-anchor="start">30</text><rect x="1110" y="404" width="345" height="65" rx="0" fill="#e9eeec" stroke="#aec5be" stroke-width="2"/><text x="1128" y="445" font-size="25" fill="#174540" font-weight="400" text-anchor="start">1000 → −1000</text><rect x="45" y="500" width="1410" height="120" rx="10" fill="#edf5f2" stroke="#aec5be" stroke-width="2"/><text x="70" y="543" font-size="30" fill="#174540" font-weight="600" text-anchor="start">输出首通道 = 10p₀ + 20p₁ + 30p₂ ≈ 25.752</text><text x="70" y="590" font-size="25" fill="#174540" font-weight="400" text-anchor="start">更改位置 3 前后相同；只读取这行输出时，被遮蔽 K₃、V₃ 的梯度也应为零。</text><text x="45" y="667" font-size="24" fill="#174540" font-weight="400" text-anchor="start">必须先屏蔽分数再求 softmax；把概率置零却保留旧分母，会使可见项少分到概率。</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="508" viewBox="0 0 1450 508">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10Z" fill="#20756d" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1450" height="508" fill="#FFFFFF" />
+  <g transform="translate(-25 -132)">
+    <g font-family="PingFang SC,Arial,sans-serif">
+      <rect x="45" y="144" width="285" height="65" rx="0" fill="#d6ece3" stroke="#aec5be" stroke-width="2" />
+      <text x="63" y="185" font-size="23" fill="#174540" font-weight="600" text-anchor="start">位置 j</text>
+      <rect x="330" y="144" width="260" height="65" rx="0" fill="#d6ece3" stroke="#aec5be" stroke-width="2" />
+      <text x="348" y="185" font-size="25" fill="#174540" font-weight="600" text-anchor="start">0</text>
+      <rect x="590" y="144" width="260" height="65" rx="0" fill="#d6ece3" stroke="#aec5be" stroke-width="2" />
+      <text x="608" y="185" font-size="25" fill="#174540" font-weight="600" text-anchor="start">1</text>
+      <rect x="850" y="144" width="260" height="65" rx="0" fill="#d6ece3" stroke="#aec5be" stroke-width="2" />
+      <text x="868" y="185" font-size="25" fill="#174540" font-weight="600" text-anchor="start">2</text>
+      <rect x="1110" y="144" width="345" height="65" rx="0" fill="#d6ece3" stroke="#aec5be" stroke-width="2" />
+      <text x="1128" y="185" font-size="25" fill="#174540" font-weight="600" text-anchor="start">3（不可见）</text>
+      <rect x="45" y="209" width="285" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2" />
+      <text x="63" y="250" font-size="23" fill="#174540" font-weight="400" text-anchor="start">分数 q·kⱼ / √d</text>
+      <rect x="330" y="209" width="260" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2" />
+      <text x="348" y="250" font-size="25" fill="#174540" font-weight="400" text-anchor="start">0</text>
+      <rect x="590" y="209" width="260" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2" />
+      <text x="608" y="250" font-size="25" fill="#174540" font-weight="400" text-anchor="start">1</text>
+      <rect x="850" y="209" width="260" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2" />
+      <text x="868" y="250" font-size="25" fill="#174540" font-weight="400" text-anchor="start">2</text>
+      <rect x="1110" y="209" width="345" height="65" rx="0" fill="#e9eeec" stroke="#aec5be" stroke-width="2" />
+      <text x="1128" y="250" font-size="25" fill="#174540" font-weight="400" text-anchor="start">100 → −100</text>
+      <rect x="45" y="274" width="285" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2" />
+      <text x="63" y="315" font-size="23" fill="#174540" font-weight="400" text-anchor="start">加上 mask 后</text>
+      <rect x="330" y="274" width="260" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2" />
+      <text x="348" y="315" font-size="25" fill="#174540" font-weight="400" text-anchor="start">0</text>
+      <rect x="590" y="274" width="260" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2" />
+      <text x="608" y="315" font-size="25" fill="#174540" font-weight="400" text-anchor="start">1</text>
+      <rect x="850" y="274" width="260" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2" />
+      <text x="868" y="315" font-size="25" fill="#174540" font-weight="400" text-anchor="start">2</text>
+      <rect x="1110" y="274" width="345" height="65" rx="0" fill="#e9eeec" stroke="#aec5be" stroke-width="2" />
+      <text x="1128" y="315" font-size="25" fill="#174540" font-weight="400" text-anchor="start">−∞ → −∞</text>
+      <rect x="45" y="339" width="285" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2" />
+      <text x="63" y="380" font-size="23" fill="#174540" font-weight="400" text-anchor="start">概率 pⱼ</text>
+      <rect x="330" y="339" width="260" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2" />
+      <text x="348" y="380" font-size="25" fill="#174540" font-weight="400" text-anchor="start">0.09003</text>
+      <rect x="590" y="339" width="260" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2" />
+      <text x="608" y="380" font-size="25" fill="#174540" font-weight="400" text-anchor="start">0.24473</text>
+      <rect x="850" y="339" width="260" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2" />
+      <text x="868" y="380" font-size="25" fill="#174540" font-weight="400" text-anchor="start">0.66524</text>
+      <rect x="1110" y="339" width="345" height="65" rx="0" fill="#e9eeec" stroke="#aec5be" stroke-width="2" />
+      <text x="1128" y="380" font-size="25" fill="#174540" font-weight="400" text-anchor="start">0</text>
+      <rect x="45" y="404" width="285" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2" />
+      <text x="63" y="445" font-size="23" fill="#174540" font-weight="400" text-anchor="start">V 的首通道</text>
+      <rect x="330" y="404" width="260" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2" />
+      <text x="348" y="445" font-size="25" fill="#174540" font-weight="400" text-anchor="start">10</text>
+      <rect x="590" y="404" width="260" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2" />
+      <text x="608" y="445" font-size="25" fill="#174540" font-weight="400" text-anchor="start">20</text>
+      <rect x="850" y="404" width="260" height="65" rx="0" fill="white" stroke="#aec5be" stroke-width="2" />
+      <text x="868" y="445" font-size="25" fill="#174540" font-weight="400" text-anchor="start">30</text>
+      <rect x="1110" y="404" width="345" height="65" rx="0" fill="#e9eeec" stroke="#aec5be" stroke-width="2" />
+      <text x="1128" y="445" font-size="25" fill="#174540" font-weight="400" text-anchor="start">1000 → −1000</text>
+      <rect x="45" y="500" width="1410" height="120" rx="10" fill="#edf5f2" stroke="#aec5be" stroke-width="2" />
+      <text x="70" y="543" font-size="30" fill="#174540" font-weight="600" text-anchor="start">输出首通道 = 10p₀ + 20p₁ + 30p₂ ≈ 25.752</text>
+      <text x="70" y="590" font-size="25" fill="#174540" font-weight="400" text-anchor="start">更改位置 3 前后相同；只读取这行输出时，被遮蔽 K₃、V₃ 的梯度也应为零。</text>
+    </g>
+  </g>
+</svg>

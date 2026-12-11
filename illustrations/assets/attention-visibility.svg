@@ -1,0 +1,402 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1648" height="923" viewBox="0 0 1648 923" role="img" aria-labelledby="title desc" version="1.1">
+  <title id="title">视觉编码器与语言主干的可见范围</title>
+  <desc id="desc">行 Q 表示查询，列 K 表示键。左侧 P0—P15 是 patch 编号，所有 patch 在同一图片内双向可见；右侧是十位置语言序列的因果范围，橙框标出视觉位置 2—5。蓝色表示允许读取，灰色表示屏蔽。</desc>
+  <rect x="0" y="0" width="1648" height="923" fill="#FFFFFF" />
+  <g transform="translate(-50 -23)">
+    <text x="470" y="80" fill="#107F7A" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="33" font-weight="600" text-anchor="middle" dominant-baseline="central">视觉编码器：图内双向</text>
+    <text x="1390" y="80" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="33" font-weight="600" text-anchor="middle" dominant-baseline="central">语言主干：因果可见</text>
+    <rect x="210" y="210" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="245" y="210" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="280" y="210" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="315" y="210" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="350" y="210" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="385" y="210" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="420" y="210" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="455" y="210" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="490" y="210" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="525" y="210" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="560" y="210" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="595" y="210" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="630" y="210" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="665" y="210" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="700" y="210" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="735" y="210" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="210" y="245" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="245" y="245" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="280" y="245" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="315" y="245" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="350" y="245" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="385" y="245" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="420" y="245" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="455" y="245" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="490" y="245" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="525" y="245" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="560" y="245" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="595" y="245" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="630" y="245" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="665" y="245" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="700" y="245" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="735" y="245" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="210" y="280" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="245" y="280" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="280" y="280" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="315" y="280" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="350" y="280" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="385" y="280" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="420" y="280" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="455" y="280" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="490" y="280" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="525" y="280" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="560" y="280" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="595" y="280" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="630" y="280" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="665" y="280" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="700" y="280" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="735" y="280" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="210" y="315" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="245" y="315" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="280" y="315" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="315" y="315" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="350" y="315" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="385" y="315" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="420" y="315" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="455" y="315" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="490" y="315" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="525" y="315" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="560" y="315" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="595" y="315" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="630" y="315" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="665" y="315" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="700" y="315" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="735" y="315" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="210" y="350" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="245" y="350" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="280" y="350" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="315" y="350" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="350" y="350" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="385" y="350" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="420" y="350" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="455" y="350" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="490" y="350" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="525" y="350" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="560" y="350" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="595" y="350" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="630" y="350" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="665" y="350" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="700" y="350" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="735" y="350" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="210" y="385" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="245" y="385" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="280" y="385" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="315" y="385" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="350" y="385" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="385" y="385" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="420" y="385" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="455" y="385" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="490" y="385" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="525" y="385" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="560" y="385" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="595" y="385" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="630" y="385" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="665" y="385" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="700" y="385" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="735" y="385" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="210" y="420" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="245" y="420" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="280" y="420" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="315" y="420" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="350" y="420" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="385" y="420" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="420" y="420" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="455" y="420" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="490" y="420" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="525" y="420" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="560" y="420" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="595" y="420" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="630" y="420" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="665" y="420" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="700" y="420" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="735" y="420" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="210" y="455" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="245" y="455" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="280" y="455" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="315" y="455" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="350" y="455" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="385" y="455" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="420" y="455" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="455" y="455" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="490" y="455" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="525" y="455" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="560" y="455" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="595" y="455" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="630" y="455" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="665" y="455" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="700" y="455" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="735" y="455" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="210" y="490" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="245" y="490" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="280" y="490" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="315" y="490" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="350" y="490" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="385" y="490" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="420" y="490" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="455" y="490" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="490" y="490" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="525" y="490" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="560" y="490" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="595" y="490" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="630" y="490" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="665" y="490" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="700" y="490" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="735" y="490" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="210" y="525" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="245" y="525" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="280" y="525" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="315" y="525" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="350" y="525" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="385" y="525" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="420" y="525" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="455" y="525" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="490" y="525" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="525" y="525" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="560" y="525" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="595" y="525" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="630" y="525" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="665" y="525" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="700" y="525" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="735" y="525" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="210" y="560" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="245" y="560" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="280" y="560" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="315" y="560" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="350" y="560" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="385" y="560" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="420" y="560" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="455" y="560" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="490" y="560" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="525" y="560" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="560" y="560" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="595" y="560" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="630" y="560" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="665" y="560" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="700" y="560" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="735" y="560" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="210" y="595" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="245" y="595" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="280" y="595" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="315" y="595" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="350" y="595" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="385" y="595" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="420" y="595" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="455" y="595" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="490" y="595" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="525" y="595" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="560" y="595" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="595" y="595" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="630" y="595" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="665" y="595" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="700" y="595" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="735" y="595" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="210" y="630" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="245" y="630" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="280" y="630" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="315" y="630" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="350" y="630" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="385" y="630" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="420" y="630" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="455" y="630" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="490" y="630" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="525" y="630" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="560" y="630" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="595" y="630" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="630" y="630" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="665" y="630" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="700" y="630" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="735" y="630" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="210" y="665" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="245" y="665" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="280" y="665" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="315" y="665" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="350" y="665" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="385" y="665" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="420" y="665" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="455" y="665" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="490" y="665" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="525" y="665" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="560" y="665" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="595" y="665" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="630" y="665" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="665" y="665" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="700" y="665" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="735" y="665" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="210" y="700" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="245" y="700" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="280" y="700" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="315" y="700" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="350" y="700" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="385" y="700" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="420" y="700" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="455" y="700" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="490" y="700" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="525" y="700" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="560" y="700" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="595" y="700" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="630" y="700" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="665" y="700" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="700" y="700" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="735" y="700" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="210" y="735" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="245" y="735" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="280" y="735" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="315" y="735" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="350" y="735" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="385" y="735" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="420" y="735" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="455" y="735" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="490" y="735" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="525" y="735" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="560" y="735" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="595" y="735" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="630" y="735" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="665" y="735" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="700" y="735" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <rect x="735" y="735" width="32" height="32" rx="0" fill="#E2F4EF" stroke="#C1DED9" stroke-width="1" />
+    <text x="160" y="225" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">P0</text>
+    <text x="160" y="750" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">P15</text>
+    <text x="225" y="165" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">P0</text>
+    <text x="750" y="165" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">P15</text>
+    <text x="105" y="490" fill="#107F7A" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="29" font-weight="600" text-anchor="middle" dominant-baseline="central">Q</text>
+    <text x="490" y="145" fill="#107F7A" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="29" font-weight="600" text-anchor="middle" dominant-baseline="central">K</text>
+    <text x="1055" y="235" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">0</text>
+    <text x="1125" y="165" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">0</text>
+    <rect x="1100" y="210" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1156" y="210" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1212" y="210" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1268" y="210" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1324" y="210" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1380" y="210" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1436" y="210" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1492" y="210" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1548" y="210" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1604" y="210" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <text x="1055" y="291" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">1</text>
+    <text x="1181" y="165" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">1</text>
+    <rect x="1100" y="266" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1156" y="266" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1212" y="266" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1268" y="266" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1324" y="266" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1380" y="266" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1436" y="266" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1492" y="266" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1548" y="266" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1604" y="266" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <text x="1055" y="347" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">2</text>
+    <text x="1237" y="165" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">2</text>
+    <rect x="1100" y="322" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1156" y="322" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1212" y="322" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1268" y="322" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1324" y="322" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1380" y="322" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1436" y="322" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1492" y="322" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1548" y="322" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1604" y="322" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <text x="1055" y="403" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">3</text>
+    <text x="1293" y="165" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">3</text>
+    <rect x="1100" y="378" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1156" y="378" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1212" y="378" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1268" y="378" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1324" y="378" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1380" y="378" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1436" y="378" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1492" y="378" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1548" y="378" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1604" y="378" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <text x="1055" y="459" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">4</text>
+    <text x="1349" y="165" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">4</text>
+    <rect x="1100" y="434" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1156" y="434" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1212" y="434" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1268" y="434" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1324" y="434" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1380" y="434" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1436" y="434" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1492" y="434" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1548" y="434" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1604" y="434" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <text x="1055" y="515" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">5</text>
+    <text x="1405" y="165" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">5</text>
+    <rect x="1100" y="490" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1156" y="490" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1212" y="490" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1268" y="490" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1324" y="490" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1380" y="490" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1436" y="490" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1492" y="490" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1548" y="490" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1604" y="490" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <text x="1055" y="571" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">6</text>
+    <text x="1461" y="165" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">6</text>
+    <rect x="1100" y="546" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1156" y="546" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1212" y="546" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1268" y="546" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1324" y="546" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1380" y="546" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1436" y="546" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1492" y="546" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1548" y="546" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1604" y="546" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <text x="1055" y="627" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">7</text>
+    <text x="1517" y="165" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">7</text>
+    <rect x="1100" y="602" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1156" y="602" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1212" y="602" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1268" y="602" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1324" y="602" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1380" y="602" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1436" y="602" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1492" y="602" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1548" y="602" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1604" y="602" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <text x="1055" y="683" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">8</text>
+    <text x="1573" y="165" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">8</text>
+    <rect x="1100" y="658" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1156" y="658" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1212" y="658" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1268" y="658" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1324" y="658" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1380" y="658" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1436" y="658" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1492" y="658" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1548" y="658" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1604" y="658" width="53" height="53" rx="0" fill="#E8ECF1" stroke="#CAD4DF" stroke-width="1" />
+    <text x="1055" y="739" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">9</text>
+    <text x="1629" y="165" fill="#54677C" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">9</text>
+    <rect x="1100" y="714" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1156" y="714" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1212" y="714" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1268" y="714" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1324" y="714" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1380" y="714" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1436" y="714" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1492" y="714" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1548" y="714" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1604" y="714" width="53" height="53" rx="0" fill="#E8F1FE" stroke="#CAD4DF" stroke-width="1" />
+    <rect x="1208" y="318" width="228" height="228" rx="0" fill="none" stroke="#B96420" stroke-width="5" />
+    <text x="1000" y="490" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="29" font-weight="600" text-anchor="middle" dominant-baseline="central">Q</text>
+    <text x="1380" y="145" fill="#2865B0" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="29" font-weight="600" text-anchor="middle" dominant-baseline="central">K</text>
+    <text x="1400" y="830" fill="#B96420" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="27" font-weight="400" text-anchor="middle" dominant-baseline="central">橙框：四个视觉位置</text>
+    <rect x="330" y="870" width="45" height="35" rx="0" fill="#E2F4EF" stroke="#B8C5D4" stroke-width="1" />
+    <text x="465" y="888" fill="#17324D" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="400" text-anchor="middle" dominant-baseline="central">图内可见</text>
+    <rect x="930" y="870" width="45" height="35" rx="0" fill="#E8F1FE" stroke="#B8C5D4" stroke-width="1" />
+    <text x="1065" y="888" fill="#17324D" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="400" text-anchor="middle" dominant-baseline="central">因果可见</text>
+    <rect x="1430" y="870" width="45" height="35" rx="0" fill="#E8ECF1" stroke="#B8C5D4" stroke-width="1" />
+    <text x="1565" y="888" fill="#17324D" font-family="'Heiti SC','Heiti TC','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="400" text-anchor="middle" dominant-baseline="central">屏蔽</text>
+  </g>
+</svg>

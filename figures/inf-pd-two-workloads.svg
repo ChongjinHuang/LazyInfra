@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 402" role="img" aria-labelledby="title desc">
+  <title id="title">固定 16 卡（4 实例）下两类负载的 P/D 池服务率匹配对照</title>
+  <desc id="desc">左右两栏采用相同的 req/s 比例尺。左栏长输入短输出 3P:1D：P 池 3 实例合计 12.00 req/s 为瓶颈池，D 池 1 实例 13.50 req/s，两池高度匹配，80% 余量 Goodput 约 9.6 req/s。右栏短输入长输出 1P:3D：1 台 P 实例高达 31.25 req/s，而 3 台 D 实例合计仅 8.94 req/s 为瓶颈池，导致 P 池 71.4% 算力永久闲余，80% 余量 Goodput 仅 7.2 req/s。</desc>
+  <style>
+    text { font: 13px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17372f; }
+    .title { font-size: 16px; font-weight: 700; }
+    .head { font-size: 14px; font-weight: 700; }
+    .code { font-family: ui-monospace, Menlo, "PingFang SC", monospace; font-size: 12px; font-weight: 600; }
+    .small { font-size: 12px; fill: #4e6059; }
+    .center { text-anchor: middle; dominant-baseline: central; }
+    .accent { fill: #9a4a3a; font-weight: 700; }
+    .green { fill: #225d4e; font-weight: 700; }
+    .amber { fill: #8c5a1f; font-weight: 700; }
+    .panel { fill: #ffffff; stroke: #c2d4ca; stroke-width: 1.3; }
+    .p-bar { fill: #f4d9ad; stroke: #b07d38; stroke-width: 1.4; }
+    .d-bar { fill: #d5ebe0; stroke: #5d947c; stroke-width: 1.4; }
+    .bottleneck { stroke: #9a4a3a; stroke-width: 2.2; }
+    .idle-bar { fill: #f8ece9; stroke: #c9897b; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .spare-bar { fill: #eef6f1; stroke: #8ab7a2; stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .axis { stroke: #c7d6cc; stroke-width: 1.1; }
+    .limit { stroke: #9a4a3a; stroke-width: 1.6; stroke-dasharray: 4 3; }
+  </style>
+
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="878" height="400" rx="10" fill="#f4f8f3" stroke="#c7d6cc"/>
+  <text class="title" x="24" y="30">固定 16 卡的 P/D 池服务率匹配：3P:1D vs 1P:3D</text>
+
+  <!-- Legend -->
+  <rect class="p-bar" x="546" y="15" width="16" height="14" rx="3"/>
+  <text class="small" x="567" y="26">P 池有效</text>
+  <rect class="d-bar" x="634" y="15" width="16" height="14" rx="3"/>
+  <text class="small" x="655" y="26">D 池有效</text>
+  <rect class="idle-bar" x="722" y="15" width="16" height="14" rx="3"/>
+  <text class="small" x="743" y="26">被较慢池拖累的闲余</text>
+
+  <!-- Shared scale: 1 req/s = 10 px, x0 = 104 (left) / x0 = 528 (right), max 32 req/s = 320 px -->
+
+  <!-- Left Panel: Group A (4096 -> 128, 3P : 1D) -->
+  <rect class="panel" x="20" y="48" width="412" height="314" rx="8"/>
+  <text class="head green" x="36" y="72">组 A：长输入短输出（4096 → 128）· 3P : 1D</text>
+  <text class="small" x="36" y="92">单 P = 4.00 req/s，单 D = 13.50 req/s（理论比 3.38 : 1）</text>
+
+  <!-- Gridlines Left (x0 = 102, 10 px per req/s: 0, 10, 20, 30) -->
+  <line class="axis" x1="102" y1="112" x2="102" y2="236"/>
+  <line class="axis" x1="202" y1="112" x2="202" y2="236"/>
+  <line class="axis" x1="302" y1="112" x2="302" y2="236"/>
+  <line class="axis" x1="402" y1="112" x2="402" y2="236"/>
+  <text class="small center" x="102" y="248">0</text>
+  <text class="small center" x="202" y="248">10</text>
+  <text class="small center" x="302" y="248">20</text>
+  <text class="small center" x="402" y="248">30 req/s</text>
+
+  <!-- P Pool Bar (3P = 12.00 req/s -> 120 px) -->
+  <text class="code" x="36" y="139">P 池 (3台)</text>
+  <rect class="p-bar bottleneck" x="102" y="120" width="120" height="32" rx="4"/>
+  <text class="code amber center" x="162" y="136">12.00</text>
+  <text class="code accent" x="230" y="140">← 较慢池（瓶颈）</text>
+
+  <!-- D Pool Bar (1D = 13.50 req/s -> 120 px used + 15 px spare) -->
+  <text class="code" x="36" y="191">D 池 (1台)</text>
+  <rect class="d-bar" x="102" y="172" width="120" height="32" rx="4"/>
+  <rect class="spare-bar" x="222" y="172" width="15" height="32" rx="3"/>
+  <text class="code green center" x="162" y="188">12.00</text>
+  <text class="small" x="246" y="192">上限 13.50（仅 11% 余量）</text>
+
+  <!-- Vertical Bottleneck Line at 12.00 (x = 222) -->
+  <line class="limit" x1="222" y1="108" x2="222" y2="236"/>
+  <text class="small accent" x="228" y="226">集群满载上限 12.00 req/s</text>
+
+  <!-- Left Summary Box -->
+  <rect x="36" y="266" width="380" height="80" rx="6" fill="#edf6f1" stroke="#8ab7a2"/>
+  <text class="code green" x="48" y="286">双池高度均衡：min(12.00, 13.50) = 12.00 req/s</text>
+  <text class="small" x="48" y="308">• 按 80% 突发余量，90% 达标 Goodput ≈ 9.6 req/s</text>
+  <text class="small" x="48" y="328">• 对比 4 实例分块同部署（6.7 req/s）：胜出 +43%</text>
+
+  <!-- Right Panel: Group B (512 -> 1024, 1P : 3D) -->
+  <rect class="panel" x="448" y="48" width="412" height="314" rx="8"/>
+  <text class="head accent" x="464" y="72">组 B：短输入长输出（512 → 1024）· 1P : 3D</text>
+  <text class="small" x="464" y="92">单 P = 31.25 req/s，单 D = 2.98 req/s（理论比 1 : 10.5）</text>
+
+  <!-- Gridlines Right (x0 = 530, 10 px per req/s: 0, 10, 20, 30) -->
+  <line class="axis" x1="530" y1="112" x2="530" y2="236"/>
+  <line class="axis" x1="630" y1="112" x2="630" y2="236"/>
+  <line class="axis" x1="730" y1="112" x2="730" y2="236"/>
+  <line class="axis" x1="830" y1="112" x2="830" y2="236"/>
+  <text class="small center" x="530" y="248">0</text>
+  <text class="small center" x="630" y="248">10</text>
+  <text class="small center" x="730" y="248">20</text>
+  <text class="small center" x="830" y="248">30 req/s</text>
+
+  <!-- P Pool Bar (1P = 31.25 req/s -> 89.4 px used + 223.1 px idle) -->
+  <text class="code" x="464" y="139">P 池 (1台)</text>
+  <rect class="p-bar" x="530" y="120" width="89" height="32" rx="4"/>
+  <text class="code amber center" x="574" y="136">8.94</text>
+  <rect class="idle-bar" x="619" y="120" width="223" height="32" rx="4"/>
+  <text class="code accent center" x="730" y="136">闲余 22.31（71.4% 闲置）</text>
+
+  <!-- D Pool Bar (3D = 8.94 req/s -> 89.4 px) -->
+  <text class="code" x="464" y="191">D 池 (3台)</text>
+  <rect class="d-bar bottleneck" x="530" y="172" width="89" height="32" rx="4"/>
+  <text class="code green center" x="574" y="188">8.94</text>
+  <text class="code accent" x="628" y="192">← 较慢池（瓶颈，仅用 12 卡）</text>
+
+  <!-- Vertical Bottleneck Line at 8.94 (x = 619) -->
+  <line class="limit" x1="619" y1="108" x2="619" y2="236"/>
+  <text class="small accent" x="626" y="226">集群满载上限 8.94 req/s（P 上限 31.25）</text>
+
+  <!-- Right Summary Box -->
+  <rect x="464" y="266" width="380" height="80" rx="6" fill="#fbece8" stroke="#c9897b"/>
+  <text class="code accent" x="476" y="286">离散配比碎片：min(31.25, 8.94) = 8.94 req/s</text>
+  <text class="small" x="476" y="308">• 按 80% 余量，90% 达标 Goodput 仅 ≈ 7.2 req/s</text>
+  <text class="small" x="476" y="328">• 4 实例分块同部署全员做 Decode 达 8.9 req/s（+24%）</text>
+
+  <!-- Footer Note -->
+  <text class="small" x="24" y="386">两栏采用相同横轴刻度（0–30+ req/s）。集群稳态上限由 min(N_P·μ_P, N_D·μ_D,req) 决定，小规模集群运行短输入长输出时易被离散粒度拖累。</text>
+</svg>

@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 302" role="img" aria-labelledby="title desc">
+  <title id="title">MHA、GQA、MQA 与 MLA 的缓存结构对比</title>
+  <desc id="desc">以 8 个查询头为例并排对比四种方案。MHA 每个查询头各存 1 组独立 K 和 V，共 8 组 512 字节；GQA 每 4 个查询头共享 1 组，共 2 组 128 字节；MQA 全部 8 个查询头共享 1 组，共 64 字节；MLA 不存展开后的 K 和 V，只存 1 份共用的低秩潜向量加一小段位置向量，用时通过矩阵还原或吸收，共 64 字节。</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, sans-serif; fill: #173c35; text-anchor: middle }
+    .title { font-size: 20.5px; font-weight: 700; text-anchor: start }
+    .tag-right { font-size: 12.5px; fill: #4d6b62; text-anchor: end }
+    .head { font-size: 16px; font-weight: 700 }
+    .pill-txt { font-size: 10.5px; font-weight: 700 }
+    .q-lbl { font-size: 10.5px; fill: #1d725b }
+    .kv-lbl { font-size: 10px; font-weight: 700; fill: #12332c }
+    .cap { font-size: 12.5px; font-weight: 700 }
+    .sub { font-size: 11.5px; fill: #4d6b62 }
+    .wire { stroke: #6f8a80; stroke-width: 1.4; fill: none }
+    .wire-m { stroke: #9b8058; stroke-width: 1.3; fill: none }
+    .cache-box { fill: #f5f9f7; stroke: #8cb3a2; stroke-width: 1.3; stroke-dasharray: 4 2.5 }
+    .cache-mla { fill: #fdf8f0; stroke: #d49e54; stroke-width: 1.3; stroke-dasharray: 4 2.5 }
+    .leg { font-size: 11.5px; fill: #4d6b62; text-anchor: start }
+    .pill-base { fill: #46635a }
+    .pill-share { fill: #1d725b }
+    .pill-mla { fill: #884d14 }
+    .latent-txt { font-size: 11px; font-weight: 700; fill: #4d2b08 }
+    .rope-txt { font-size: 11px; font-weight: 700; fill: #ffffff }
+    .proj-txt { font-size: 9.5px; font-weight: 700; fill: #46635a }
+  </style>
+
+  <!-- Outer canvas -->
+  <rect width="760" height="302" rx="16" fill="#f5f9f7"/>
+  <text class="title" x="22" y="36">四种方案如何缩小缓存：前三种“共享头”，MLA“压向量”</text>
+  <text class="tag-right" x="738" y="35">以 8 个 Q 头为例</text>
+
+  <!-- Panel 1: MHA -->
+  <g transform="translate(22 52)">
+    <rect width="170" height="214" rx="11" fill="#fff" stroke="#d6e4df"/>
+    <text class="head" x="85" y="27">MHA</text>
+    <rect x="35" y="35" width="100" height="19" rx="9.5" fill="#e9f1ee"/>
+    <text class="pill-txt pill-base" x="85" y="48">基线 · 各自独立</text>
+    <text class="q-lbl" x="85" y="69">8 个 Q 头（不缓存）</text>
+    <!-- 8 Q heads -->
+    <g fill="#1d725b">
+      <rect x="15" y="75" width="14" height="15" rx="3"/>
+      <rect x="33" y="75" width="14" height="15" rx="3"/>
+      <rect x="51" y="75" width="14" height="15" rx="3"/>
+      <rect x="69" y="75" width="14" height="15" rx="3"/>
+      <rect x="87" y="75" width="14" height="15" rx="3"/>
+      <rect x="105" y="75" width="14" height="15" rx="3"/>
+      <rect x="123" y="75" width="14" height="15" rx="3"/>
+      <rect x="141" y="75" width="14" height="15" rx="3"/>
+    </g>
+    <!-- Wires -->
+    <path class="wire" d="M22 90v32M40 90v32M58 90v32M76 90v32M94 90v32M112 90v32M130 90v32M148 90v32"/>
+    <!-- Cache box -->
+    <rect class="cache-box" x="10" y="116" width="150" height="46" rx="7"/>
+    <!-- 8 K + 8 V -->
+    <g fill="#82b09c">
+      <rect x="15" y="122" width="14" height="15" rx="2.5"/>
+      <rect x="33" y="122" width="14" height="15" rx="2.5"/>
+      <rect x="51" y="122" width="14" height="15" rx="2.5"/>
+      <rect x="69" y="122" width="14" height="15" rx="2.5"/>
+      <rect x="87" y="122" width="14" height="15" rx="2.5"/>
+      <rect x="105" y="122" width="14" height="15" rx="2.5"/>
+      <rect x="123" y="122" width="14" height="15" rx="2.5"/>
+      <rect x="141" y="122" width="14" height="15" rx="2.5"/>
+    </g>
+    <g fill="#c1ddd0">
+      <rect x="15" y="140" width="14" height="15" rx="2.5"/>
+      <rect x="33" y="140" width="14" height="15" rx="2.5"/>
+      <rect x="51" y="140" width="14" height="15" rx="2.5"/>
+      <rect x="69" y="140" width="14" height="15" rx="2.5"/>
+      <rect x="87" y="140" width="14" height="15" rx="2.5"/>
+      <rect x="105" y="140" width="14" height="15" rx="2.5"/>
+      <rect x="123" y="140" width="14" height="15" rx="2.5"/>
+      <rect x="141" y="140" width="14" height="15" rx="2.5"/>
+    </g>
+    <text class="cap" x="85" y="184">存 8 组 K / V</text>
+    <text class="sub" x="85" y="201">n<tspan dy="2.5" font-size="9">kv</tspan><tspan dy="-2.5"> = 8 · 512 B</tspan></text>
+  </g>
+
+  <!-- Panel 2: GQA -->
+  <g transform="translate(204 52)">
+    <rect width="170" height="214" rx="11" fill="#fff" stroke="#d6e4df"/>
+    <text class="head" x="85" y="27">GQA</text>
+    <rect x="35" y="35" width="100" height="19" rx="9.5" fill="#deede7"/>
+    <text class="pill-txt pill-share" x="85" y="48">分组 · 组内共享</text>
+    <text class="q-lbl" x="85" y="69">每 4 个 Q 头为一组</text>
+    <!-- 8 Q heads -->
+    <g fill="#1d725b">
+      <rect x="15" y="75" width="14" height="15" rx="3"/>
+      <rect x="33" y="75" width="14" height="15" rx="3"/>
+      <rect x="51" y="75" width="14" height="15" rx="3"/>
+      <rect x="69" y="75" width="14" height="15" rx="3"/>
+      <rect x="87" y="75" width="14" height="15" rx="3"/>
+      <rect x="105" y="75" width="14" height="15" rx="3"/>
+      <rect x="123" y="75" width="14" height="15" rx="3"/>
+      <rect x="141" y="75" width="14" height="15" rx="3"/>
+    </g>
+    <!-- Wires fanning to 2 groups -->
+    <path class="wire" d="M22 90L49 122M40 90L49 122M58 90L49 122M76 90L49 122"/>
+    <path class="wire" d="M94 90L121 122M112 90L121 122M130 90L121 122M148 90L121 122"/>
+    <!-- Cache box -->
+    <rect class="cache-box" x="10" y="116" width="150" height="46" rx="7"/>
+    <!-- 2 KV groups -->
+    <rect x="33" y="122" width="32" height="15" rx="3" fill="#82b09c"/>
+    <text class="kv-lbl" x="49" y="133">K₀</text>
+    <rect x="33" y="140" width="32" height="15" rx="3" fill="#c1ddd0"/>
+    <text class="kv-lbl" x="49" y="151">V₀</text>
+    <rect x="105" y="122" width="32" height="15" rx="3" fill="#82b09c"/>
+    <text class="kv-lbl" x="121" y="133">K₁</text>
+    <rect x="105" y="140" width="32" height="15" rx="3" fill="#c1ddd0"/>
+    <text class="kv-lbl" x="121" y="151">V₁</text>
+    <text class="cap" x="85" y="184">存 2 组 K / V</text>
+    <text class="sub" x="85" y="201">n<tspan dy="2.5" font-size="9">kv</tspan><tspan dy="-2.5"> = 2 · 128 B（省 75%）</tspan></text>
+  </g>
+
+  <!-- Panel 3: MQA -->
+  <g transform="translate(386 52)">
+    <rect width="170" height="214" rx="11" fill="#fff" stroke="#d6e4df"/>
+    <text class="head" x="85" y="27">MQA</text>
+    <rect x="35" y="35" width="100" height="19" rx="9.5" fill="#deede7"/>
+    <text class="pill-txt pill-share" x="85" y="48">单组 · 全部共享</text>
+    <text class="q-lbl" x="85" y="69">8 个 Q 头共用一组</text>
+    <!-- 8 Q heads -->
+    <g fill="#1d725b">
+      <rect x="15" y="75" width="14" height="15" rx="3"/>
+      <rect x="33" y="75" width="14" height="15" rx="3"/>
+      <rect x="51" y="75" width="14" height="15" rx="3"/>
+      <rect x="69" y="75" width="14" height="15" rx="3"/>
+      <rect x="87" y="75" width="14" height="15" rx="3"/>
+      <rect x="105" y="75" width="14" height="15" rx="3"/>
+      <rect x="123" y="75" width="14" height="15" rx="3"/>
+      <rect x="141" y="75" width="14" height="15" rx="3"/>
+    </g>
+    <!-- Wires fanning to 1 group -->
+    <path class="wire" d="M22 90L85 122M40 90L85 122M58 90L85 122M76 90L85 122M94 90L85 122M112 90L85 122M130 90L85 122M148 90L85 122"/>
+    <!-- Cache box -->
+    <rect class="cache-box" x="10" y="116" width="150" height="46" rx="7"/>
+    <!-- 1 KV group -->
+    <rect x="66" y="122" width="38" height="15" rx="3" fill="#82b09c"/>
+    <text class="kv-lbl" x="85" y="133">K₀</text>
+    <rect x="66" y="140" width="38" height="15" rx="3" fill="#c1ddd0"/>
+    <text class="kv-lbl" x="85" y="151">V₀</text>
+    <text class="cap" x="85" y="184">存 1 组 K / V</text>
+    <text class="sub" x="85" y="201">n<tspan dy="2.5" font-size="9">kv</tspan><tspan dy="-2.5"> = 1 · 64 B（省 87.5%）</tspan></text>
+  </g>
+
+  <!-- Panel 4: MLA -->
+  <g transform="translate(568 52)">
+    <rect width="170" height="214" rx="11" fill="#fff" stroke="#d6e4df"/>
+    <text class="head" x="85" y="27">MLA</text>
+    <rect x="33" y="35" width="104" height="19" rx="9.5" fill="#fae6ca"/>
+    <text class="pill-txt pill-mla" x="85" y="48">低秩 · 压缩向量</text>
+    <text class="q-lbl" x="85" y="69">用时还原出各头 K / V</text>
+    <!-- 8 Q heads -->
+    <g fill="#1d725b">
+      <rect x="15" y="75" width="14" height="15" rx="3"/>
+      <rect x="33" y="75" width="14" height="15" rx="3"/>
+      <rect x="51" y="75" width="14" height="15" rx="3"/>
+      <rect x="69" y="75" width="14" height="15" rx="3"/>
+      <rect x="87" y="75" width="14" height="15" rx="3"/>
+      <rect x="105" y="75" width="14" height="15" rx="3"/>
+      <rect x="123" y="75" width="14" height="15" rx="3"/>
+      <rect x="141" y="75" width="14" height="15" rx="3"/>
+    </g>
+    <!-- Shared bus so all 8 Q heads receive both content & RoPE -->
+    <path class="wire" d="M22 90v3M40 90v3M58 90v3M76 90v3M94 90v3M112 90v3M130 90v3M148 90v3M22 93H148"/>
+    <path class="wire-m" d="M60 93v4"/>
+    <path class="wire" d="M135.5 93v4"/>
+    <!-- Up-projection / absorption bar (content only) -->
+    <rect x="13" y="96" width="94" height="16" rx="4" fill="#fdf8f0" stroke="#dfc195"/>
+    <text class="proj-txt pill-mla" x="60" y="107.5">还原/吸收 K,V</text>
+    <!-- Direct RoPE badge -->
+    <rect x="114" y="96" width="43" height="16" rx="4" fill="#e9f3ef" stroke="#a6c7b9"/>
+    <text class="proj-txt pill-share" x="135.5" y="107.5">位置共享</text>
+    <!-- Wires into cache box -->
+    <path class="wire-m" d="M60 112v10"/>
+    <path class="wire" d="M135.5 112v10"/>
+    <!-- Cache box -->
+    <rect class="cache-mla" x="10" y="119" width="150" height="43" rx="7"/>
+    <rect x="18" y="128" width="88" height="25" rx="4" fill="#e2ae6b"/>
+    <text class="latent-txt" x="62" y="144">潜向量 c（d<tspan dy="2" font-size="8.5">c</tspan><tspan dy="-2">）</tspan></text>
+    <text x="112" y="144" font-size="11" font-weight="700" fill="#6d5638">+</text>
+    <rect x="118" y="128" width="34" height="25" rx="4" fill="#2e7d67"/>
+    <text class="rope-txt" x="135" y="144">d<tspan dy="2" font-size="8.5">r</tspan></text>
+    <text class="cap" x="85" y="184">存 1 份潜向量 + 位置</text>
+    <text class="sub" x="85" y="201">d<tspan dy="2.5" font-size="9">c</tspan><tspan dy="-2.5">+d</tspan><tspan dy="2.5" font-size="9">r</tspan><tspan dy="-2.5"> · 64 B（省 87.5%）</tspan></text>
+  </g>
+
+  <!-- Bottom legend -->
+  <g transform="translate(76 278)">
+    <rect x="0" y="0" width="18" height="12" rx="3" fill="#f5f9f7" stroke="#8cb3a2" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <text class="leg" x="24" y="10">虚线框 = 实际写入显存</text>
+    <rect x="172" y="0" width="12" height="12" rx="2.5" fill="#82b09c"/>
+    <text class="leg" x="189" y="10">键 K</text>
+    <rect x="234" y="0" width="12" height="12" rx="2.5" fill="#c1ddd0"/>
+    <text class="leg" x="251" y="10">值 V</text>
+    <rect x="296" y="0" width="12" height="12" rx="2.5" fill="#e2ae6b"/>
+    <text class="leg" x="313" y="10">共用潜向量（同时还原 K、V）</text>
+    <rect x="492" y="0" width="12" height="12" rx="2.5" fill="#2e7d67"/>
+    <text class="leg" x="509" y="10">共用 RoPE 位置项</text>
+  </g>
+</svg>

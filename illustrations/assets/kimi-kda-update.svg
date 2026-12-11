@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="580" viewBox="0 0 1440 580" role="img" aria-labelledby="title desc">
+<title id="title">KDA 状态矩阵的“读-改-写”四步手算图解</title>
+<desc id="desc">用极简 1x2 状态矩阵 [2, 4] 演示 KDA 如何按列衰减、预测旧值、计算误差并按写入强度更新，最后由查询读取输出。</desc>
+<defs>
+  <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#163e3b"/>
+  </marker>
+</defs>
+<rect width="1440" height="580" fill="#f4f8f7"/>
+<g font-family="PingFang SC, Noto Sans CJK SC, sans-serif" fill="#163e3b">
+  <text x="44" y="54" font-size="33" font-weight="650">KDA 的一次“读-改-写”：固定大小的记忆表怎样更新？</text>
+  <text x="44" y="92" font-size="22" fill="#3a5f5b">输入示例：旧状态 S = [2, 4]，按列衰减 α = [1/2, 1/4]，当前键 k = [1, 0]，当前 token 的值 v = 3，写入强度 β = 1/2</text>
+
+  <!-- Step 1: Old State (x=44, w=232, cx=160) -->
+  <rect x="44" y="130" width="232" height="310" rx="14" fill="#ffffff" stroke="#b6ceca" stroke-width="2"/>
+  <text x="160" y="168" font-size="22" font-weight="650" text-anchor="middle">① 旧状态 S</text>
+  <text x="160" y="198" font-size="17" text-anchor="middle" fill="#3a5f5b">每列记一个键方向</text>
+  <rect x="76" y="226" width="84" height="84" fill="#e3f1ed" stroke="#163e3b" stroke-width="2"/>
+  <rect x="160" y="226" width="84" height="84" fill="#e3f1ed" stroke="#163e3b" stroke-width="2"/>
+  <text x="118" y="279" font-size="34" font-weight="650" text-anchor="middle">2</text>
+  <text x="202" y="279" font-size="34" font-weight="650" text-anchor="middle">4</text>
+  <text x="118" y="338" font-size="17" text-anchor="middle" fill="#3a5f5b">第 1 列</text>
+  <text x="202" y="338" font-size="17" text-anchor="middle" fill="#3a5f5b">第 2 列</text>
+  <text x="160" y="406" font-size="18" text-anchor="middle" fill="#97551f">乘 α = [1/2, 1/4]</text>
+
+  <line x1="282" y1="270" x2="306" y2="270" stroke="#163e3b" stroke-width="3" marker-end="url(#arr2)"/>
+
+  <!-- Step 2: Decayed State (x=312, w=232, cx=428) -->
+  <rect x="312" y="130" width="232" height="310" rx="14" fill="#ffffff" stroke="#b6ceca" stroke-width="2"/>
+  <text x="428" y="168" font-size="22" font-weight="650" text-anchor="middle">② 按列衰减 S̄</text>
+  <text x="428" y="198" font-size="17" text-anchor="middle" fill="#3a5f5b">各列按不同速度遗忘</text>
+  <rect x="344" y="226" width="84" height="84" fill="#d9e9e4" stroke="#163e3b" stroke-width="2"/>
+  <rect x="428" y="226" width="84" height="84" fill="#d9e9e4" stroke="#163e3b" stroke-width="2"/>
+  <text x="386" y="279" font-size="34" font-weight="650" text-anchor="middle">1</text>
+  <text x="470" y="279" font-size="34" font-weight="650" text-anchor="middle">1</text>
+  <text x="386" y="338" font-size="17" text-anchor="middle" fill="#3a5f5b">2 × 1/2</text>
+  <text x="470" y="338" font-size="17" text-anchor="middle" fill="#3a5f5b">4 × 1/4</text>
+  <text x="428" y="406" font-size="18" text-anchor="middle">S̄ = S diag(α)</text>
+
+  <line x1="550" y1="270" x2="574" y2="270" stroke="#163e3b" stroke-width="3" marker-end="url(#arr2)"/>
+
+  <!-- Step 3: Predict & Error (x=580, w=276, cx=718) -->
+  <rect x="580" y="130" width="276" height="310" rx="14" fill="#fff0d9" stroke="#b76925" stroke-width="2"/>
+  <text x="718" y="168" font-size="22" font-weight="650" text-anchor="middle" fill="#97551f">③ 试读并算误差</text>
+  <text x="718" y="198" font-size="17" text-anchor="middle" fill="#97551f">先考考旧记忆猜得准不准</text>
+  <rect x="600" y="220" width="236" height="52" rx="8" fill="#ffffff" stroke="#d4a36a" stroke-width="1.5"/>
+  <text x="718" y="253" font-size="18" text-anchor="middle">旧预测：S̄ k = 1</text>
+  <rect x="600" y="286" width="236" height="52" rx="8" fill="#ffffff" stroke="#d4a36a" stroke-width="1.5"/>
+  <text x="718" y="319" font-size="18" text-anchor="middle">误差：3 − 1 = 2</text>
+  <text x="718" y="380" font-size="18" font-weight="600" text-anchor="middle" fill="#97551f">按 β = 1/2 写回一半误差</text>
+  <text x="718" y="410" font-size="18" text-anchor="middle" fill="#97551f">仅第 1 列 +1，第 2 列不动</text>
+
+  <line x1="862" y1="270" x2="886" y2="270" stroke="#163e3b" stroke-width="3" marker-end="url(#arr2)"/>
+
+  <!-- Step 4: New State (x=892, w=248, cx=1016) -->
+  <rect x="892" y="130" width="248" height="310" rx="14" fill="#ffffff" stroke="#b6ceca" stroke-width="2"/>
+  <text x="1016" y="168" font-size="22" font-weight="650" text-anchor="middle">④ 新状态 S'</text>
+  <text x="1016" y="198" font-size="17" text-anchor="middle" fill="#3a5f5b">矩阵尺寸完全不变</text>
+  <rect x="932" y="226" width="84" height="84" fill="#fff0d9" stroke="#b76925" stroke-width="2.5"/>
+  <rect x="1016" y="226" width="84" height="84" fill="#d9e9e4" stroke="#163e3b" stroke-width="2"/>
+  <text x="974" y="279" font-size="34" font-weight="650" text-anchor="middle" fill="#97551f">2</text>
+  <text x="1058" y="279" font-size="34" font-weight="650" text-anchor="middle">1</text>
+  <text x="974" y="338" font-size="16" text-anchor="middle" fill="#97551f">1+1（更新）</text>
+  <text x="1058" y="338" font-size="16" text-anchor="middle" fill="#3a5f5b">保持 1</text>
+  <text x="1016" y="406" font-size="17" text-anchor="middle">S' = S̄ + β(v − S̄k)kᵀ</text>
+
+  <line x1="1146" y1="270" x2="1170" y2="270" stroke="#163e3b" stroke-width="3" marker-end="url(#arr2)"/>
+
+  <!-- Step 5: Query Output (x=1176, w=220, cx=1286) -->
+  <rect x="1176" y="130" width="220" height="310" rx="14" fill="#e3f1ed" stroke="#163e3b" stroke-width="2"/>
+  <text x="1286" y="168" font-size="22" font-weight="650" text-anchor="middle">⑤ 查询输出 o</text>
+  <text x="1286" y="198" font-size="17" text-anchor="middle" fill="#3a5f5b">o = S' q</text>
+  <rect x="1198" y="222" width="176" height="76" rx="8" fill="#ffffff" stroke="#b6ceca" stroke-width="1.5"/>
+  <text x="1286" y="253" font-size="17" text-anchor="middle">取 q = k = [1, 0]</text>
+  <text x="1286" y="283" font-size="22" font-weight="650" text-anchor="middle">o = 2</text>
+  <rect x="1198" y="316" width="176" height="76" rx="8" fill="#fff0d9" stroke="#b76925" stroke-width="1.5"/>
+  <text x="1286" y="347" font-size="17" text-anchor="middle" fill="#97551f">换用 q = [1, 1]</text>
+  <text x="1286" y="377" font-size="22" font-weight="650" text-anchor="middle" fill="#97551f">o = 2 + 1 = 3</text>
+
+  <!-- Footer -->
+  <rect x="44" y="472" width="1352" height="70" rx="12" fill="#e3f1ed" stroke="#b6ceca" stroke-width="1.5"/>
+  <text x="720" y="514" font-size="22" font-weight="600" text-anchor="middle">键 k 决定纠正量沿哪个方向写入，查询 q 决定从更新后的矩阵中读出什么。</text>
+</g>
+</svg>

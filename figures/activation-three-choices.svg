@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="438" viewBox="0 0 1000 438" role="img" aria-labelledby="title desc">
+  <title id="title">反向还要用的中间结果，放在哪里？</title>
+  <desc id="desc">从上到下是同一份激活的三种处理方式，每一行从左往右读。。保存在卡上要占显存，重算要付计算时间，卸载要留足往返传输的时间。</desc>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="1000" height="438" rx="0" fill="#fbfaf5" stroke="none"/>
+    <rect x="32" y="30" width="6" height="34" rx="2" fill="#9b5217" stroke="none"/>
+    <text x="53" y="57" font-size="32" fill="#173540" text-anchor="start" font-weight="700">反向还要用的中间结果，放在哪里？</text>
+    <text x="34" y="94" font-size="20" fill="#53666c" text-anchor="start" font-weight="400">从上到下是同一份激活的三种处理方式，每一行从左往右读。</text>
+    <text x="281" y="140" font-size="20" fill="#53666c" text-anchor="middle" font-weight="600">前向算完</text>
+    <text x="558" y="140" font-size="20" fill="#53666c" text-anchor="middle" font-weight="600">等待反向</text>
+    <text x="836" y="140" font-size="20" fill="#53666c" text-anchor="middle" font-weight="600">反向需要时</text>
+    <text x="34" y="193" font-size="22" fill="#173540" text-anchor="start" font-weight="700">保存</text>
+    <rect x="181" y="167" width="200" height="42" rx="5" fill="#e2eeeb" stroke="none"/>
+    <text x="281" y="195" font-size="19" fill="#173540" text-anchor="middle" font-weight="600">留在显存</text>
+    <text x="418" y="196" font-size="26" fill="#53666c" text-anchor="middle" font-weight="400">→</text>
+    <rect x="458" y="167" width="200" height="42" rx="5" fill="#e2eeeb" stroke="none"/>
+    <text x="558" y="195" font-size="19" fill="#173540" text-anchor="middle" font-weight="600">显存持续占用</text>
+    <text x="695" y="196" font-size="26" fill="#53666c" text-anchor="middle" font-weight="400">→</text>
+    <rect x="735" y="167" width="200" height="42" rx="5" fill="#e2eeeb" stroke="none"/>
+    <text x="835" y="195" font-size="19" fill="#173540" text-anchor="middle" font-weight="600">直接读取</text>
+    <text x="34" y="261" font-size="22" fill="#173540" text-anchor="start" font-weight="700">重算</text>
+    <rect x="181" y="235" width="200" height="42" rx="5" fill="#e2eeeb" stroke="none"/>
+    <text x="281" y="263" font-size="19" fill="#173540" text-anchor="middle" font-weight="600">保留边界输入</text>
+    <text x="418" y="264" font-size="26" fill="#53666c" text-anchor="middle" font-weight="400">→</text>
+    <rect x="458" y="235" width="200" height="42" rx="5" fill="#e2eeeb" stroke="none"/>
+    <text x="558" y="263" font-size="19" fill="#173540" text-anchor="middle" font-weight="600">中间值可释放</text>
+    <text x="695" y="264" font-size="26" fill="#53666c" text-anchor="middle" font-weight="400">→</text>
+    <rect x="735" y="235" width="200" height="42" rx="5" fill="#e2eeeb" stroke="none"/>
+    <text x="835" y="263" font-size="19" fill="#173540" text-anchor="middle" font-weight="600">再算一段前向</text>
+    <text x="34" y="329" font-size="22" fill="#173540" text-anchor="start" font-weight="700">卸载</text>
+    <rect x="181" y="303" width="200" height="42" rx="5" fill="#f6e5ce" stroke="none"/>
+    <text x="281" y="331" font-size="19" fill="#173540" text-anchor="middle" font-weight="600">拷到主机内存</text>
+    <text x="418" y="332" font-size="26" fill="#53666c" text-anchor="middle" font-weight="400">→</text>
+    <rect x="458" y="303" width="200" height="42" rx="5" fill="#f6e5ce" stroke="none"/>
+    <text x="558" y="331" font-size="19" fill="#173540" text-anchor="middle" font-weight="600">在主机上保存</text>
+    <text x="695" y="332" font-size="26" fill="#53666c" text-anchor="middle" font-weight="400">→</text>
+    <rect x="735" y="303" width="200" height="42" rx="5" fill="#f6e5ce" stroke="none"/>
+    <text x="835" y="331" font-size="19" fill="#173540" text-anchor="middle" font-weight="600">拷回 GPU 再读</text>
+    <line x1="34" y1="375" x2="966" y2="375" stroke="#bccdca" stroke-width="1.5"/>
+    <text x="34" y="412" font-size="19" fill="#146c70" text-anchor="start" font-weight="600">保存在卡上要占显存，重算要付计算时间，卸载要留足往返传输的时间。</text>
+  </g>
+</svg>

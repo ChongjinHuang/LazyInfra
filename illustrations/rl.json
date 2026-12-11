@@ -26,19 +26,6 @@
     "anchor_id": "fig-7-1-4"
   },
   {
-    "section": "20.2",
-    "heading": "行为概率与训练概率不同时怎样校正",
-    "file": "rl-7-1-02-case.webp",
-    "caption": "截断采样让 C 的行为概率为零。若只有 C 得分，已采到的 A、B 即使重新加权，也无法补回目标策略中 C 的贡献。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创 · AI 辅助绘制",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "第三项在截断后失去采样支持",
-    "anchor_id": "fig-7-1-5"
-  },
-  {
     "section": "19.2",
     "heading": "同一动作上的四个 logprob",
     "file": "rl-7-1-02.webp",
@@ -130,123 +117,6 @@
     "anchor_id": "fig-7-1-1"
   },
   {
-    "section": "20.1",
-    "heading": "谁循环、谁评分、谁负责可训练 token",
-    "file": "rl-7-2-01-case.webp",
-    "caption": "两次尝试即使同题也应有独立写入空间和会话标识。按任务名称而非尝试标识合并，可能把正确的分数接到另一条回答。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创 · AI 辅助绘制",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "同题四次尝试可共享只读题面，各有标识和可写环境",
-    "anchor_id": "fig-7-2-2"
-  },
-  {
-    "section": "20.1",
-    "heading": "谁循环、谁评分、谁负责可训练 token",
-    "file": "rl-7-2-01.webp",
-    "caption": "一次尝试中，智能体发出动作 a_t，环境与工具返回观测 o_t，两者共同构成交互轨迹。图中从环境与工具连到评分器的箭头表示送评路径，评分器的具体输入字段由任务定义。评分或验证产生终局奖励 r_T，用于策略更新。",
-    "source": "https://github.com/natolambert/rlhf-book/blob/b0926fd5f57c64295a086ebabcd8a04e4c71cce7/book/images/tool_use_rl_loop.png",
-    "author": "Nathan Lambert",
-    "license": "MIT",
-    "license_url": "https://github.com/natolambert/rlhf-book/blob/b0926fd5f57c64295a086ebabcd8a04e4c71cce7/LICENSE-CODE",
-    "method": "source",
-    "anchor_text": "月报题要求读取沙箱的两份文件并计算销售额增幅。一次 rollout 从派发到尝试结束。Agent 执行器运行工具调用并将",
-    "anchor_id": "fig-7-2-3"
-  },
-  {
-    "section": "20.1",
-    "heading": "一条带工具的序列怎样变成监督位置",
-    "file": "rl-7-2-02-case.webp",
-    "caption": "空心位置表示第二轮动作没有对应行为概率。需要该字段的训练路径应先标记缺失，再按组策略补采或隔离。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创 · AI 辅助绘制",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "两轮各生成两个动作，第二轮缺分",
-    "anchor_id": "fig-7-2-4"
-  },
-  {
-    "section": "20.1",
-    "heading": "一条带工具的序列怎样变成监督位置",
-    "file": "rl-7-2-02.webp",
-    "caption": "橙色的调用与回答是动作目标，灰色的提示与工具观察是上下文。读所选动作的概率时，向左移一个位置去找对应 logits。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创 · AI 辅助绘制",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "A₂ 的目标下标是 3，由第 2 行预测",
-    "anchor_id": "fig-7-2-5"
-  },
-  {
-    "section": "20.1",
-    "heading": "问：vLLM 流式生成，Gateway 也逐 token append 吗？",
-    "file": "rl-7-2-03-case.webp",
-    "caption": "累计快照应保留最终版本或只写新增后缀；增量事件才逐块追加。两种协议的正确结果都是三个 token。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创 · AI 辅助绘制",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "累计事件误拼会得六项，增量事件只取末项则丢两项",
-    "anchor_id": "fig-7-2-6"
-  },
-  {
-    "section": "20.1",
-    "heading": "问：vLLM 流式生成，Gateway 也逐 token append 吗？",
-    "file": "rl-7-2-03.webp",
-    "caption": "三个快照依次包含 A、AB、ABC。每次接收都写整段会重复 A 和 B；按最终快照取 ABC，或逐轮只追加高亮后缀。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创 · AI 辅助绘制",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "累计快照 A、AB、ABC 每次只增加一个 token",
-    "anchor_id": "fig-7-2-7"
-  },
-  {
-    "section": "20.1",
-    "heading": "问：谁启动 Agent？Verl 能否绕过 Mimo 直接对接 harness？",
-    "file": "rl-7-2-04-case.webp",
-    "caption": "原生 runner 与外部 harness 可以共享生成网关；动作循环由谁持有，决定发生中断时应恢复哪一份状态。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创 · AI 辅助绘制",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "按循环的归属恢复相应的执行状态",
-    "anchor_id": "fig-7-2-8"
-  },
-  {
-    "section": "20.1",
-    "heading": "问：谁启动 Agent？Verl 能否绕过 Mimo 直接对接 harness？",
-    "file": "rl-7-2-04.webp",
-    "caption": "顺着 harness、sandbox、engine 和 grader 的边读图：负责组织执行的进程和返回模型 token 的引擎承担不同职责，最终成绩还要经过评分器。",
-    "source": "https://github.com/natolambert/rlhf-book/blob/b0926fd5f57c64295a086ebabcd8a04e4c71cce7/book/images/eval_components_tikz.png",
-    "author": "Nathan Lambert",
-    "license": "MIT",
-    "license_url": "https://github.com/natolambert/rlhf-book/blob/b0926fd5f57c64295a086ebabcd8a04e4c71cce7/LICENSE-CODE",
-    "method": "source",
-    "anchor_text": "绑定 session Gateway，保存原始动作和分数",
-    "anchor_id": "fig-7-2-9"
-  },
-  {
-    "section": "20.1",
-    "heading": "",
-    "file": "rl-7-2-opening.webp",
-    "caption": "生成引擎采样得到实际动作 token，Gateway 按 Session ID 将它们写入 Token Log。Sandbox 中的验证器产生任务结果，并按同一 Session ID 写入 Outcome Log。两条日志按该编号合并成训练行。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创 · AI 辅助绘制",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "生成记录保存真实输入、被选 token、概率与版本",
-    "anchor_id": "fig-7-2-1"
-  },
-  {
     "section": "19.3",
     "heading": "PPO：从策略梯度到 clipped surrogate",
     "file": "review1-rlp-ppo-clip.svg",
@@ -332,111 +202,6 @@
     "anchor_id": "fig-7-3-1"
   },
   {
-    "section": "20.2",
-    "heading": "按阶段分解吞吐",
-    "file": "rl-7-4-01-extra.webp",
-    "caption": "switch 让分离异步部署中的训练 GPU 在等样本时临时加入生成，再切回训练；no-switch 不进行这种借用。左图 gen 是训练器等样本时间，右图是 actor 更新耗时。图源比较 3×8 张 H100 上的前 100 步，须连同切换和整步时间解释收益。",
-    "source": "https://github.com/verl-project/verl/blob/453954b3cb68575803ba4ff769032dda655b8f99/docs/advance/images/v1_trainer/switch_timing_components.png",
-    "author": "veRL 项目贡献者",
-    "license": "Apache-2.0",
-    "license_url": "https://github.com/verl-project/verl/blob/453954b3cb68575803ba4ff769032dda655b8f99/LICENSE",
-    "method": "source",
-    "anchor_text": "比较 veRL 的 switch/no-switch 时",
-    "anchor_id": "fig-7-4-2"
-  },
-  {
-    "section": "20.2",
-    "heading": "按阶段分解吞吐",
-    "file": "rl-7-4-01.webp",
-    "caption": "闸口代表评分阶段。正文算例中，生成每秒完成 40 条、评分每秒完成 20 条、训练容量为每秒 25 条。背压生效前，评分入口每秒净积压约 20 条；长期吞吐由评分容量限制。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创 · AI 辅助绘制",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "闸口前的积压对应评分入口的队列",
-    "anchor_id": "fig-7-4-3"
-  },
-  {
-    "section": "20.2",
-    "heading": "异步样本的版本和概率",
-    "file": "rl-7-4-02-extra.webp",
-    "caption": "两张子图分别比较 rollout 与 actor 的概率差均值和概率相关系数。概率差更小、相关系数更接近 1，可作为评分一致性的观测；图中没有吞吐指标，吞吐需另行测量。",
-    "source": "https://github.com/verl-project/verl/blob/453954b3cb68575803ba4ff769032dda655b8f99/docs/advance/images/v1_trainer/v1_modes_policy_alignment.png",
-    "author": "veRL 项目贡献者",
-    "license": "Apache-2.0",
-    "license_url": "https://github.com/verl-project/verl/blob/453954b3cb68575803ba4ff769032dda655b8f99/LICENSE",
-    "method": "source",
-    "anchor_text": "下图比较生成端与训练端的概率差均值及概率相关系数",
-    "anchor_id": "fig-7-4-4",
-    "alt": "两张子图分别比较 rollout 与 actor 的概率差均值和概率相关系数。概率差更小、相关系数更接近 1，可作为评分一致性的观测；图中没有吞吐指标，吞吐需另行测量。"
-  },
-  {
-    "section": "20.2",
-    "heading": "异步样本的版本和概率",
-    "file": "rl-7-4-02.webp",
-    "caption": "固定图源实现的 span 为轨迹最新版本减最早版本再加 1，是含端点的区间宽度。staleness 与 worst 分别从统计基准 global_steps−1 减去最新、最早采样版本，mean/max 再按轨迹汇总。版本跨度和等待滞后分别描述两种离策略现象，动作概率仍需单独核对。",
-    "source": "https://github.com/verl-project/verl/blob/453954b3cb68575803ba4ff769032dda655b8f99/docs/advance/images/v1_trainer/v1_modes_offpolicy.png",
-    "author": "veRL 项目贡献者",
-    "license": "Apache-2.0",
-    "license_url": "https://github.com/verl-project/verl/blob/453954b3cb68575803ba4ff769032dda655b8f99/LICENSE",
-    "method": "source",
-    "anchor_text": "按训练与生成的部署模式查看离策略统计",
-    "anchor_id": "fig-7-4-5"
-  },
-  {
-    "section": "20.4",
-    "heading": "从一次提交恢复训练",
-    "file": "rl-7-4-03.webp",
-    "caption": "把本次接受的输入组和相应更新后的检查点绑定到同一个持久提交。故障发生在提交前或提交后，恢复时整组的重放决定应不同。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创 · AI 辅助绘制",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "它将检查点与消费集合绑定",
-    "anchor_id": "fig-7-4-6"
-  },
-  {
-    "section": "20.3",
-    "heading": "扩展：学生前缀上的教师监督",
-    "file": "rl-7-4-04-extra.webp",
-    "caption": "师生对同一前缀给出完整词表分布，图中采用教师到学生的前向 KL，求和下标 i 遍历词表。τ 是 softmax 温度；τ>1 会软化分布。教师与已采出的前缀固定，梯度只更新学生。正文两词算例取 τ=1。",
-    "source": "https://github.com/natolambert/rlhf-book/blob/b0926fd5f57c64295a086ebabcd8a04e4c71cce7/book/images/knowledge_distillation_tikz.png",
-    "author": "Nathan Lambert",
-    "license": "MIT",
-    "license_url": "https://github.com/natolambert/rlhf-book/blob/b0926fd5f57c64295a086ebabcd8a04e4c71cce7/LICENSE-CODE",
-    "method": "source",
-    "anchor_text": "冻结教师读取学生实际访问的同一上下文",
-    "anchor_id": "fig-7-4-7"
-  },
-  {
-    "section": "20.3",
-    "heading": "扩展：学生前缀上的教师监督",
-    "file": "rl-7-4-04.webp",
-    "caption": "先让学生采出一条前缀，再让冻结教师读取这条前缀提供目标。这里的监督对象是学生实际访问的位置。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创 · AI 辅助绘制",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "让学生按自身策略采样",
-    "anchor_id": "fig-7-4-8"
-  },
-  {
-    "section": "20.2",
-    "heading": "",
-    "file": "rl-7-4-opening.webp",
-    "caption": "veRL 三种模式分别为同步、共址异步、分离异步。gen 曲线是训练器等下一批可训练数据的时间，old_log_prob 是旧策略重算，update_actor 是策略更新；分离生成器仍在图外并发工作。该对照采用四节点预算，资源成本还需计入全部设备。",
-    "source": "https://github.com/verl-project/verl/blob/453954b3cb68575803ba4ff769032dda655b8f99/docs/advance/images/v1_trainer/v1_modes_timing_components.png",
-    "author": "veRL 项目贡献者",
-    "license": "Apache-2.0",
-    "license_url": "https://github.com/verl-project/verl/blob/453954b3cb68575803ba4ff769032dda655b8f99/LICENSE",
-    "method": "source",
-    "anchor_text": "部署对照要同时比较关键路径、接纳样本数和硬件份额",
-    "anchor_id": "fig-7-4-1"
-  },
-  {
     "section": "25.1",
     "heading": "从训练 checkpoint 到 rollout 版本切换",
     "file": "rl-7-5-01.webp",
@@ -477,7 +242,7 @@
   },
   {
     "section": "25.1",
-    "heading": "问：官方 veRL 的 Megatron 和 FSDP 分别用什么接入？",
+    "heading": "问：官方 veRL 的 Megatron 和 FSDP 分别怎样接入并验证？",
     "file": "rl-7-5-04.webp",
     "caption": "按训练引擎的真实入口识别 Megatron Bridge 或 FSDP 包装路径。两条路径都可在一层特殊投影上用固定输入检查逻辑权重是否对齐。",
     "source": "",
@@ -511,7 +276,7 @@
     "license": "MIT",
     "license_url": "https://github.com/natolambert/rlhf-book/blob/b0926fd5f57c64295a086ebabcd8a04e4c71cce7/LICENSE-CODE",
     "method": "source",
-    "anchor_text": "看图中从动作优势返回策略的虚线",
+    "anchor_text": "看下方策略更新示意图中从动作优势返回策略的虚线",
     "anchor_id": "fig-9-1-3"
   },
   {
@@ -524,7 +289,7 @@
     "license": "本书原创确定性 SVG",
     "license_url": "",
     "method": "svg",
-    "anchor_text": "图中蓝色和橙色分别标出旧版和新版的合格区间",
+    "anchor_text": "图中蓝色和橙色分别标出了旧版和新版的合格区间",
     "anchor_id": "fig-9-1-4",
     "alt": "两版评分为 −0.69315 与 −0.64440，各容差 ±0.004 nat，区间分离。下方另设中心只差 0.003 的反例，同一读数可能同时落入两版区间；需换更敏感的探针或依据实测误差重定容差。",
     "anchor_aliases": [
@@ -541,7 +306,7 @@
     "license": "本书原创确定性 SVG",
     "license_url": "",
     "method": "svg",
-    "anchor_text": "异常热路径会读到 v0 的前缀状态",
+    "anchor_text": "一旦出现异常热路径，就会读到 v0 的前缀状态",
     "anchor_id": "fig-9-1-5",
     "alt": "真实模型分别验证 v1 冷重算、v1 缓存命中及误用 v0 KV 的故障路径。冷、热路固定同一输入与评分设置；若更新没有改变 KV，仅凭分数一致无法证明版本隔离，还须查看缓存条目版本与实际命中记录。"
   },
@@ -549,7 +314,7 @@
     "section": "25.2",
     "heading": "",
     "file": "review1-rlp-publish-versions.svg",
-    "caption": "初始化发布 v0，第一次更新后发布 v1，第二次更新后发布 v2。同步闭环中的两轮实际采样分别使用 v0 和 v1；每次发布均须确认各服务副本的分片、缓存状态和就绪记录。",
+    "caption": "初始化发布 v0，第一次更新后发布 v1，第二次更新后发布 v2。按该同步时序，两轮采样预期分别使用 v0 和 v1。核实某次采样用了哪版，还需核对该请求实际命中的副本及其服务版本。",
     "source": "",
     "author": "AI Infra 知识全解",
     "license": "本书原创确定性 SVG",
@@ -557,7 +322,7 @@
     "method": "svg",
     "anchor_text": "初始化加两次更新可对应三次发布",
     "anchor_id": "fig-9-1-1",
-    "alt": "初始化发布 v0，第一次更新后发布 v1，第二次更新后发布 v2。同步闭环中的两轮实际采样分别使用 v0 和 v1；每次发布均须确认各服务副本的分片、缓存状态和就绪记录。",
+    "alt": "初始化发布 v0，第一次更新后发布 v1，第二次更新后发布 v2。按该同步时序，两轮采样预期分别使用 v0 和 v1。核实某次采样用了哪版，还需核对该请求实际命中的副本及其服务版本。",
     "anchor_aliases": [
       "fig-9-1-7"
     ]
@@ -593,13 +358,13 @@
     "section": "25.3",
     "heading": "用分阶段计数定位代理与评分故障",
     "file": "rl-9-2-02-case.webp",
-    "caption": "把未发出首次请求和已生成但评分缺失分开计数。二者都可能让训练样本变少，负责修复的组件却不同。",
+    "caption": "把未发出首次请求和已生成但评分缺失分开计数。二者都可能让训练样本变少，负责修复的组件却不同。图中 Invalid 表示评分尚缺，原候选暂不入组。取回原回执，或对同一提交物补评成功后，原候选即可入组。",
     "source": "",
     "author": "AI Infra 知识全解",
     "license": "本书原创 · AI 辅助绘制",
     "license_url": "",
     "method": "imagegen",
-    "anchor_text": "分开计数未发出首请求与已生成但缺少评分的尝试",
+    "anchor_text": "“未发出首次请求”和“已生成回答但缺少评分”两类失败分开计数",
     "anchor_id": "fig-9-2-3"
   },
   {
@@ -665,13 +430,13 @@
     "section": "25.4",
     "heading": "压缩、编辑和分支怎样切成训练行",
     "file": "rl-9-3-01.webp",
-    "caption": "两行的动作 A 相同，前缀却分别含 X 和 Y。最终整理出的文本若改变可见前缀，在它上面重算的分数就不是原采样请求的分数。",
+    "caption": "P 是共同前缀，X 和 Y 是两种不同的后续上下文，A 是同一个待评分动作。两行分别在 P X 和 P Y 下给 A 打分。正文用压缩前后的前缀演算这种差异。",
     "source": "",
     "author": "AI Infra 知识全解",
     "license": "本书原创 · AI 辅助绘制",
     "license_url": "",
     "method": "imagegen",
-    "anchor_text": "分别在含 X、含 Y 的两个前缀下评分",
+    "anchor_text": "这里比较的是固定 P 下的动作条件概率",
     "anchor_id": "fig-9-3-4"
   },
   {
@@ -692,15 +457,15 @@
     "section": "25.4",
     "heading": "用请求记录区分前缀失配和缓存未命中",
     "file": "review2-rlp-compression-routes.svg",
-    "caption": "错误主入口把压缩子请求拿去匹配主 Agent 的会话前缀，固定历史案例因此持续等待。正确路径使用独立 /compression，摘要返回后主策略再以真实新前缀继续。另查缓存指标才能判断 KV 命中。",
+    "caption": "用压缩请求 ID 对齐两端记录，先看服务端何时接收、开始和结束，再查调用方何时收到摘要、主会话何时恢复生成。",
     "source": "",
     "author": "AI Infra 知识全解",
     "license": "本书原创确定性 SVG",
     "license_url": "",
     "method": "svg",
-    "anchor_text": "压缩回退到主模型入口后，请求前缀与主会话失配",
+    "anchor_text": "给每一次压缩调用分配独立的请求 ID",
     "anchor_id": "fig-9-3-3",
-    "alt": "错误主入口把压缩子请求拿去匹配主 Agent 的会话前缀，固定历史案例因此持续等待。正确路径使用独立 /compression，摘要返回后主策略再以真实新前缀继续。另查缓存指标才能判断 KV 命中。"
+    "alt": "压缩请求依次经过调用方发出、服务端处理、调用方收到摘要和主会话继续生成四个阶段。服务端的接收、开始和结束时间可以区分排队与处理耗时。"
   },
   {
     "section": "25.4",
@@ -1222,15 +987,16 @@
   {
     "section": "R.4",
     "heading": "两台机器各有八卡，为什么要数共享网口",
-    "file": "rl-r-4-02.webp",
-    "caption": "四个 GPU 各发送 64 MiB，共有 256 MiB 数据沿同一方向通过共享 NIC 上联。图中的 256 MiB 表示本次传输的总数据量。估算这批数据通过上联所需的时间，应使用上联在该方向的可用带宽。接收方等最后一个分片到达后继续执行。",
+    "file": "appendix-r-shared-nic.webp",
+    "caption": "四个 rank 各发 64 MiB。共用一个出口时最忙路径有 256 MiB。两两均分和三一偏斜时，最忙路径分别有 128 MiB 和 192 MiB。以每条独立路径单向 20 GB/s 计算，传输下界依次为 13.42、6.71、10.07 ms。",
     "source": "",
     "author": "AI Infra 知识全解",
-    "license": "本书原创 · AI 辅助绘制",
+    "license": "本书原创",
     "license_url": "",
-    "method": "imagegen",
+    "method": "diagram",
     "anchor_text": "共用网口单向负载为 256 MiB",
-    "anchor_id": "fig-R-4-3"
+    "anchor_id": "fig-R-4-3",
+    "alt": "三排对照。共用路径 A 时，rank 0 到 3 都走 A。均分时 rank 0、1 走 A，rank 2、3 走 B。偏斜时前三个 rank 走 A，rank 3 走 B。三种布局最忙路径的载荷分别为 256、128、192 MiB。"
   },
   {
     "section": "R.4",
@@ -1299,7 +1065,7 @@
     "license": "本书原创确定性 SVG",
     "license_url": "",
     "method": "svg",
-    "anchor_text": "核验任务：发布回执是否与实际评分一致。",
+    "anchor_text": "先拿能区分新旧权重的固定动作",
     "anchor_id": "fig-R-6-3",
     "alt": "同一输入三路评分：训练端 v0 的原始概率为 0.5，训练端 v1 与应加载 v1 的服务副本均为 0.52498。新版对数概率约 −0.64440，与旧版 −0.69315 可用容差区分。",
     "adaptation": "依据本节给定输入与独立复算结果绘制，非实测截图"
@@ -1314,7 +1080,7 @@
     "license": "本书原创 · AI 辅助绘制",
     "license_url": "",
     "method": "imagegen",
-    "anchor_text": "按表依次推进六个关口。每关使用同一份可重放输入，保留预期结果与实际结果；偏差从首个未通过关口回查。",
+    "anchor_text": "单卡到多机的校验顺序",
     "anchor_id": "fig-R-6-1"
   }
 ]
