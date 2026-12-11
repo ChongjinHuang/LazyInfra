@@ -14,16 +14,21 @@
   },
   {
     "section": "17.1",
-    "heading": "两条样本怎样组成一个 packed 输入",
+    "heading": "序列打包与文档边界",
     "file": "d2l-lang-model-data.svg",
-    "caption": "每一对训练序列中，目标都是输入向右取下一个位置。打包时把这幅图分别应用于每篇文档，段末不能意外得到下一篇的首词标签。",
+    "caption": "字符级输入与目标错开一位。打包时对每篇文档单独应用该关系，文档末行不预测下一篇的首词。",
     "source": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/img/lang-model-data.svg",
     "author": "Zhang、Lipton、Li、Smola《动手学深度学习》",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "method": "source",
-    "anchor_text": "表中的 target 已与预测行对齐",
-    "anchor_id": "fig-0-1-6"
+    "anchor_id": "fig-0-1-6",
+    "alt": "英文字符序列与向后取一位的目标序列，用于说明标签移位。",
+    "anchor_aliases": [
+      "fig-17-1-1"
+    ],
+    "placement": "markdown",
+    "directory": "figures"
   },
   {
     "section": "1.1",

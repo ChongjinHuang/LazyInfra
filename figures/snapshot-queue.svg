@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700" role="img" aria-labelledby="title desc">
+<title id="title">快照排队与两份缓冲的复用</title><desc id="desc">每5秒发起请求，单份写入8秒。前三份等待0、3、6秒；第4次请求在15秒到达，16秒才能获得缓冲。</desc>
+<rect width="1000" height="700" fill="#FFFFFF"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L8 5L1 9" fill="none" stroke="context-stroke" stroke-width="1.4"/></marker>
+<symbol id="docs" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H32L39 15V40H13Z"/><path d="M32 8V15H39M8 14V44H30M19 22H32M19 28H32M19 34H27"/></g></symbol>
+<symbol id="file" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H29L38 13V44H10Z"/><path d="M29 4V13H38M17 21H30M17 28H30M17 35H25"/></g></symbol>
+<symbol id="grid" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="13" height="13" rx="3"/><rect x="27" y="7" width="13" height="13" rx="3"/><rect x="7" y="27" width="13" height="13" rx="3"/><rect x="27" y="27" width="13" height="13" rx="3"/></g></symbol>
+<symbol id="chip" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="10" width="28" height="28" rx="5"/><rect x="18" y="18" width="12" height="12" rx="2"/><path d="M17 4V10M24 4V10M31 4V10M17 38V44M24 38V44M31 38V44M4 17H10M4 24H10M4 31H10M38 17H44M38 24H44M38 31H44"/></g></symbol>
+<symbol id="chart" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6V41H43M15 32V25M24 32V19M33 32V12M12 17L23 10L29 14L40 5"/></g></symbol>
+<symbol id="disk" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="36" height="34" rx="5"/><path d="M6 29H42"/><circle cx="24" cy="18" r="6"/><path d="M24 18L30 12M13 35H16M21 35H24"/></g></symbol>
+<symbol id="buffer" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="13" width="38" height="24" rx="4"/><path d="M11 19H17V30H11ZM23 19H29V30H23ZM35 19H37M35 25H37M11 8V13M19 8V13M29 8V13M37 8V13M11 37V42M19 37V42M29 37V42M37 37V42"/></g></symbol>
+<symbol id="check" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 24L19 34L39 13"/></g></symbol>
+<symbol id="clock" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M24 13V24L32 29"/></g></symbol>
+<symbol id="folder" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13V9H19L24 15H43V39H5ZM5 15H43"/></g></symbol>
+<symbol id="lock" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="21" width="30" height="22" rx="4"/><path d="M15 21V13A9 9 0 0 1 33 13V21M24 29V35"/></g></symbol>
+<symbol id="unlock" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="21" width="30" height="22" rx="4"/><path d="M15 21V13A9 9 0 0 1 32 9M24 29V35"/></g></symbol>
+<symbol id="book" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 12C17 7 9 7 4 10V37C10 34 18 35 24 40C30 35 38 34 44 37V10C39 7 31 7 24 12V40M10 16L18 17M10 23L18 24M30 17L38 16M30 24L38 23"/></g></symbol>
+<symbol id="plus" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="29" height="31" rx="4"/><path d="M12 16H24M12 23H21M12 30H19M36 25V41M28 33H44"/></g></symbol>
+<symbol id="expand" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9H32M5 16H24M5 23H35M5 30H27M5 37H32M39 9V39M35 13L39 9L43 13M35 35L39 39L43 35"/></g></symbol>
+<symbol id="shuffle" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12H13C23 12 25 36 35 36H43M37 30L43 36L37 42M5 36H13C17 36 19 32 22 25M27 16C30 12 32 12 36 12H43M37 6L43 12L37 18"/></g></symbol>
+<symbol id="restore" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18A17 17 0 1 1 7 30M8 7V18H19M24 14V24L31 29"/></g></symbol>
+<symbol id="filter" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7H43L29 25V39L19 43V25Z"/></g></symbol>
+<symbol id="sliders" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12H17M27 12H43M5 25H29M39 25H43M5 38H10M20 38H43"/><circle cx="22" cy="12" r="5"/><circle cx="34" cy="25" r="5"/><circle cx="15" cy="38" r="5"/></g></symbol>
+<symbol id="copy" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="16" width="24" height="27" rx="3"/><path d="M31 10V5H7V32H11"/></g></symbol>
+<symbol id="database" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10V36C7 44 41 44 41 36V10M7 23C7 31 41 31 41 23"/></g></symbol>
+</defs>
+<use href="#clock" x="24" y="17" width="34" height="34" color="#BC773D"/>
+<text x="70" y="43" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="24" font-weight="600" fill="#24394B" text-anchor="start">每 5 秒请求 · 每份写入 8 秒</text>
+<circle cx="725" cy="31" r="4" fill="#24394B" stroke="none" stroke-width="1.3"/>
+<text x="739" y="38" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="17" font-weight="400" fill="#657787" text-anchor="start">请求</text>
+<path d="M802 31L822 31" fill="none" stroke="#BC773D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="832" y="38" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="17" font-weight="400" fill="#BC773D" text-anchor="start">等待</text>
+<path d="M892 31L912 31" fill="none" stroke="#168A80" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="922" y="38" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="17" font-weight="400" fill="#168A80" text-anchor="start">写入</text>
+<text x="32" y="94" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" font-weight="400" fill="#657787" text-anchor="start">时间 / 秒</text>
+<path d="M205 100L925 100" fill="none" stroke="#DEE5EA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M205 95L205 106" fill="none" stroke="#DEE5EA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="205" y="84" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="17" font-weight="400" fill="#657787" text-anchor="middle">0</text>
+<path d="M355 95L355 106" fill="none" stroke="#DEE5EA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="355" y="84" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="17" font-weight="400" fill="#657787" text-anchor="middle">5</text>
+<path d="M445 95L445 106" fill="none" stroke="#DEE5EA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="445" y="84" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="17" font-weight="400" fill="#657787" text-anchor="middle">8</text>
+<path d="M505 95L505 106" fill="none" stroke="#DEE5EA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="505" y="84" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="17" font-weight="400" fill="#657787" text-anchor="middle">10</text>
+<path d="M655 95L655 106" fill="none" stroke="#DEE5EA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="655" y="84" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="17" font-weight="400" fill="#657787" text-anchor="middle">15</text>
+<path d="M685 95L685 106" fill="none" stroke="#DEE5EA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="685" y="84" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="17" font-weight="400" fill="#657787" text-anchor="middle">16</text>
+<path d="M805 95L805 106" fill="none" stroke="#DEE5EA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="805" y="84" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="17" font-weight="400" fill="#657787" text-anchor="middle">20</text>
+<path d="M925 95L925 106" fill="none" stroke="#DEE5EA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="925" y="84" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="17" font-weight="400" fill="#657787" text-anchor="middle">24</text>
+<use href="#file" x="25" y="142" width="34" height="34" color="#8066A4"/>
+<text x="71" y="167" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="22" font-weight="500" fill="#24394B" text-anchor="start">快照 1</text>
+<rect x="205" y="148" width="240" height="40" rx="4" fill="#EAF5F2" stroke="none" stroke-width="1.4"/>
+<text x="325.0" y="174" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="21" font-weight="400" fill="#168A80" text-anchor="middle">0–8 秒</text>
+<circle cx="205" cy="148" r="4" fill="#24394B" stroke="none" stroke-width="1.3"/>
+<use href="#file" x="25" y="227" width="34" height="34" color="#8066A4"/>
+<text x="71" y="252" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="22" font-weight="500" fill="#24394B" text-anchor="start">快照 2</text>
+<rect x="355" y="233" width="90" height="40" rx="4" fill="#FFF3E5" stroke="none" stroke-width="1.4"/>
+<text x="400.0" y="259" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="19" font-weight="400" fill="#BC773D" text-anchor="middle">3 秒</text>
+<rect x="445" y="233" width="240" height="40" rx="4" fill="#EAF5F2" stroke="none" stroke-width="1.4"/>
+<text x="565.0" y="259" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="21" font-weight="400" fill="#168A80" text-anchor="middle">8–16 秒</text>
+<circle cx="355" cy="233" r="4" fill="#24394B" stroke="none" stroke-width="1.3"/>
+<use href="#file" x="25" y="312" width="34" height="34" color="#8066A4"/>
+<text x="71" y="337" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="22" font-weight="500" fill="#24394B" text-anchor="start">快照 3</text>
+<rect x="505" y="318" width="180" height="40" rx="4" fill="#FFF3E5" stroke="none" stroke-width="1.4"/>
+<text x="595.0" y="344" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="19" font-weight="400" fill="#BC773D" text-anchor="middle">6 秒</text>
+<rect x="685" y="318" width="240" height="40" rx="4" fill="#EAF5F2" stroke="none" stroke-width="1.4"/>
+<text x="805.0" y="344" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="21" font-weight="400" fill="#168A80" text-anchor="middle">16–24 秒</text>
+<circle cx="505" cy="318" r="4" fill="#24394B" stroke="none" stroke-width="1.3"/>
+<path d="M28 385L972 385" fill="none" stroke="#DEE5EA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="425" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="24" font-weight="600" fill="#24394B" text-anchor="start">第 4 次请求：等待缓冲释放</text>
+<text x="970" y="425" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" font-weight="400" fill="#657787" text-anchor="end">15–16 秒局部放大</text>
+<text x="40" y="468" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="20" font-weight="500" fill="#24394B" text-anchor="start">15 秒 · 两份缓冲已满</text>
+<rect x="40" y="490" width="150" height="137" rx="8" fill="white" stroke="#DEE5EA" stroke-width="1.4"/>
+<use href="#file" x="57" y="508" width="42" height="42" color="#168A80"/>
+<text x="128" y="536" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="19" font-weight="500" fill="#168A80" text-anchor="middle">快照 2</text>
+<use href="#disk" x="63" y="561" width="27" height="27" color="#168A80"/>
+<text x="134" y="582" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="17" font-weight="400" fill="#168A80" text-anchor="middle">写入中</text>
+<text x="115" y="611" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="16" font-weight="400" fill="#657787" text-anchor="middle">2 GiB</text>
+<rect x="212" y="490" width="150" height="137" rx="8" fill="white" stroke="#DEE5EA" stroke-width="1.4"/>
+<use href="#file" x="229" y="508" width="42" height="42" color="#BC773D"/>
+<text x="300" y="536" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="19" font-weight="500" fill="#BC773D" text-anchor="middle">快照 3</text>
+<use href="#clock" x="235" y="561" width="27" height="27" color="#BC773D"/>
+<text x="306" y="582" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="17" font-weight="400" fill="#BC773D" text-anchor="middle">等待写入</text>
+<text x="287" y="611" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="16" font-weight="400" fill="#657787" text-anchor="middle">2 GiB</text>
+<text x="585" y="468" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="20" font-weight="500" fill="#24394B" text-anchor="start">16 秒 · 复用已释放的缓冲</text>
+<rect x="585" y="490" width="150" height="137" rx="8" fill="white" stroke="#DEE5EA" stroke-width="1.4"/>
+<use href="#file" x="602" y="508" width="42" height="42" color="#BC773D"/>
+<text x="673" y="536" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="19" font-weight="500" fill="#BC773D" text-anchor="middle">快照 4</text>
+<use href="#clock" x="608" y="561" width="27" height="27" color="#BC773D"/>
+<text x="679" y="582" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="17" font-weight="400" fill="#BC773D" text-anchor="middle">等待写入</text>
+<text x="660" y="611" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="16" font-weight="400" fill="#657787" text-anchor="middle">2 GiB</text>
+<rect x="757" y="490" width="150" height="137" rx="8" fill="white" stroke="#DEE5EA" stroke-width="1.4"/>
+<use href="#file" x="774" y="508" width="42" height="42" color="#168A80"/>
+<text x="845" y="536" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="19" font-weight="500" fill="#168A80" text-anchor="middle">快照 3</text>
+<use href="#disk" x="780" y="561" width="27" height="27" color="#168A80"/>
+<text x="851" y="582" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="17" font-weight="400" fill="#168A80" text-anchor="middle">开始写入</text>
+<text x="832" y="611" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="16" font-weight="400" fill="#657787" text-anchor="middle">2 GiB</text>
+<path d="M390 553L552 553" fill="none" stroke="#BC773D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="471" y="531" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" font-weight="400" fill="#168A80" text-anchor="middle">快照 2 写完</text>
+<text x="471" y="586" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="17" font-weight="400" fill="#BC773D" text-anchor="middle">请求 4 等待 1 秒</text>
+<text x="200" y="665" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="19" font-weight="400" fill="#657787" text-anchor="middle">两份缓冲共占 4 GiB</text>
+<text x="748" y="665" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" font-weight="400" fill="#657787" text-anchor="middle">快照 4 等到 24 秒才开始写入</text>
+</svg>

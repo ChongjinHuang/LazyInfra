@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="title desc">
+<title id="title">从检查点接续线性预热</title><desc id="desc">横轴是已完成的参数更新次数，纵轴是学习率。预热一千次从零升至万分之一，五百次处保存后继续原进度；错误地从零重启会落后于原计划。</desc>
+<rect width="960" height="460" fill="#FFFFFF"/>
+<text x="28" y="47" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="22" fill="#263B49" text-anchor="start" font-weight="400">学习率</text>
+<text x="505" y="60" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="22" fill="#263B49" text-anchor="middle" font-weight="400">第 500 次更新后恢复</text>
+<path d="M680 33 L714 33" stroke="#18847C" stroke-width="3" fill="none"/>
+<text x="727" y="40" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="19" fill="#18847C" text-anchor="start" font-weight="400">接续原进度</text>
+<path d="M680 65 L714 65" stroke="#BA702E" stroke-width="3" fill="none" stroke-dasharray="6 5"/>
+<text x="727" y="72" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="19" fill="#BA702E" text-anchor="start" font-weight="400">错误重启预热</text>
+<path d="M150 360.0 L860 360.0" stroke="#DCE3E7" stroke-width="1.4" fill="none"/>
+<text x="130" y="366.0" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="19" fill="#65717A" text-anchor="end" font-weight="400">0</text>
+<path d="M150 235.0 L860 235.0" stroke="#DCE3E7" stroke-width="1.4" fill="none"/>
+<text x="130" y="241.0" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="19" fill="#65717A" text-anchor="end" font-weight="400">0.00005</text>
+<path d="M150 110.0 L860 110.0" stroke="#DCE3E7" stroke-width="1.4" fill="none"/>
+<text x="130" y="116.0" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="19" fill="#65717A" text-anchor="end" font-weight="400">0.0001</text>
+<path d="M150 90 L150 360" stroke="#65717A" stroke-width="1.4" fill="none"/>
+<path d="M150 360 L877 360" stroke="#65717A" stroke-width="1.4" fill="none"/>
+<path d="M150.0 360 L150.0 368" stroke="#65717A" stroke-width="1.4" fill="none"/>
+<text x="150.0" y="395" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="21" fill="#65717A" text-anchor="middle" font-weight="400">0</text>
+<path d="M505.0 360 L505.0 368" stroke="#65717A" stroke-width="1.4" fill="none"/>
+<text x="505.0" y="395" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="21" fill="#65717A" text-anchor="middle" font-weight="400">500</text>
+<path d="M860.0 360 L860.0 368" stroke="#65717A" stroke-width="1.4" fill="none"/>
+<text x="860.0" y="395" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="21" fill="#65717A" text-anchor="middle" font-weight="400">1000</text>
+<path d="M505.0 95 L505.0 360" stroke="#DCE3E7" stroke-width="1.4" fill="none" stroke-dasharray="6 5"/>
+<path d="M150.0 360.0 L505.0 235.0" stroke="#376DA5" stroke-width="3" fill="none"/>
+<path d="M505.0 235.0 L860.0 110.0" stroke="#18847C" stroke-width="3" fill="none"/>
+<path d="M505.0 360.0 L860.0 235.0" stroke="#BA702E" stroke-width="3" fill="none" stroke-dasharray="6 5"/>
+<circle cx="505.0" cy="235.0" r="4" fill="#376DA5"/>
+<circle cx="860.0" cy="110.0" r="4" fill="#18847C"/>
+<circle cx="505.0" cy="360.0" r="4" fill="#BA702E"/>
+<circle cx="860.0" cy="235.0" r="4" fill="#BA702E"/>
+<text x="480" y="215" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="22" fill="#376DA5" text-anchor="end" font-weight="400">0.00005</text>
+<text x="860" y="300" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="21" fill="#BA702E" text-anchor="end" font-weight="400">0.00005</text>
+<text x="505" y="439" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="22" fill="#263B49" text-anchor="middle" font-weight="400">已完成参数更新次数</text>
+</svg>

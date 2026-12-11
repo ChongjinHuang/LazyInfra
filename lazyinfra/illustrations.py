@@ -67,8 +67,13 @@ class PlateLibrary:
         anchors = set()
         for path in sorted(self.directory.parent.glob("*.json")):
             for row in json.loads(path.read_text(encoding="utf-8")):
+                if row.get("placement", "after") not in {"after", "markdown"}:
+                    raise ValueError(f"Invalid illustration placement in {path}: {row['placement']}")
+                directory = row.get("directory", "illustrations/assets")
+                if directory not in {"illustrations/assets", "figures"}:
+                    raise ValueError(f"Invalid illustration directory in {path}: {directory}")
                 name = row["file"]
-                if Path(name).name != name or not (self.directory / name).is_file():
+                if Path(name).name != name or not (root / directory / name).is_file():
                     raise ValueError(f"Missing or invalid illustration {name!r} in {path}")
                 if name in files:
                     raise ValueError(f"Repeated illustration in chapter manifests: {name}")
@@ -83,7 +88,7 @@ class PlateLibrary:
                     if anchor in anchors or not re.fullmatch(r"fig-[A-Za-z0-9]+-\d+-\d+", anchor):
                         raise ValueError(f"Repeated or invalid published figure link: {anchor}")
                     anchors.add(anchor)
-                row["dimensions"] = image_size(self.directory / name)
+                row["dimensions"] = image_size(root / directory / name)
                 self.groups[row["section"], row["heading"]].append(row)
 
     def install(self, dest, extra_files=()):
@@ -103,7 +108,8 @@ class PlateLibrary:
         credits.extend(f"{name}\n\n{content}" for content, name in license_texts.items())
         notice = output_path(dest, "illustration-notices.txt")
         write_if_changed(notice, encode_text("\n\n".join(credits) + "\n"))
-        files = {self.directory / row["file"] for group in self.groups.values() for row in group}
+        files = {self.directory / row["file"] for group in self.groups.values() for row in group
+                 if row.get("directory") != "figures"}
         files.update(extra_files)
         for file in sorted(files):
             copy_asset(file, output_path(dest, Path("plates") / file.name))
@@ -125,7 +131,24 @@ class PlateLibrary:
         self.used.add((section, heading))
         blocks = markdown_blocks(markdown)
         positions = defaultdict(list)
+        direct_images = {}
+        folded = set()
         for row in rows:
+            if row.get("placement") == "markdown":
+                name = re.escape(row["file"])
+                image = re.compile(r'\[!\[[^\n]*?\]\(\.\./figures/' + name
+                                   + r'\)\]\(\.\./figures/' + name + r'\)')
+                matches = list(image.finditer(markdown))
+                if len(matches) != 1:
+                    raise ValueError(f'{section} {row["file"]}: expected one Markdown image, got {len(matches)}')
+                match = matches[0]
+                block = next((start, end) for start, end in blocks
+                             if start <= match.start() and match.end() <= end)
+                direct_images[row["file"]] = match[0]
+                if markdown[block[0]:block[1]].lstrip().startswith(":::flow "):
+                    folded.add(row["file"])
+                positions[block[1]].append(row)
+                continue
             phrase = row["anchor_text"]
             matches = [end for start, end in blocks if phrase in markdown[start:end]]
             if len(matches) != 1:
@@ -134,7 +157,21 @@ class PlateLibrary:
         output = []
         start = 0
         for end, group in sorted(positions.items()):
-            passage = render_prose(markdown[start:end]).rstrip()
+            source = markdown[start:end]
+            for row in group:
+                if row["file"] in direct_images:
+                    source = source.replace(direct_images[row["file"]], "", 1)
+            passage = render_prose(source).rstrip()
+            if any(row["file"] in folded for row in group):
+                if not all(row["file"] in folded for row in group):
+                    raise ValueError(f"Mixed illustration placements at {section} {heading}")
+                before, separator, steps = passage.rpartition("</summary>")
+                if not separator or not steps.endswith("</ol></details>"):
+                    raise ValueError(f"Expected a rendered flow example at {section} {heading}")
+                # Keep the native plate and its number inside the collapsed example.
+                output.append(before + separator + "".join(self.plate(row) for row in group) + steps)
+                start = end
+                continue
             links = []
             for row in group:
                 anchor = row["anchor_id"]
@@ -154,6 +191,7 @@ class PlateLibrary:
     def plate(row):
         anchor = row["anchor_id"]
         name = quote(row["file"])
+        image = name if row.get("directory") == "figures" else f"plates/{name}"
         label = f"@@PLATE:{anchor}@@"
         dimensions = row["dimensions"]
         size = f' width="{dimensions[0]}" height="{dimensions[1]}"' if dimensions else ""
@@ -175,11 +213,11 @@ class PlateLibrary:
             if row.get("license"):
                 credit += " · " + citation(row["license"], row.get("license_url"))
         return (
-            f'<figure class="book-plate" id="{anchor}">{aliases}<a class="plate-image" href="plates/{name}" target="_blank" '
-            f'aria-label="放大{label}，在新标签页打开"><img src="plates/{name}" '
+            f'<figure class="book-plate" id="{anchor}">{aliases}<a class="plate-image" href="{image}" target="_blank" '
+            f'aria-label="放大{label}，在新标签页打开"><img src="{image}" '
             f'alt="{escape(row.get("alt") or row["caption"], quote=True)}"{size} loading="lazy" decoding="async"></a>'
             f'<figcaption><b>{label}</b>　{note}<small>{credit} · '
-            f'<a class="plate-zoom" href="plates/{name}" target="_blank" '
+            f'<a class="plate-zoom" href="{image}" target="_blank" '
             f'aria-label="查看{label}大图，在新标签页打开">查看大图</a></small></figcaption></figure>'
         )
 

@@ -48,6 +48,7 @@ main{min-width:0}
 .reader th{background:#eeece4;color:var(--ink)}
 .reader td,.reader th{border-color:var(--line)}
 .reader .flow{background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1rem 0;border-radius:0}
+.reader #packing-visibility-matrix + .diagram-schedule > figcaption{font-weight:400}
 .reader .step-notes{color:var(--muted);font: .91rem/1.7 var(--sans);padding:.35rem 0 .35rem .85rem;border-left:2px solid var(--line);margin:1rem 0}
 .step-notes summary{cursor:pointer}
 .step-notes small{font:inherit;display:inline;margin-left:.6em}

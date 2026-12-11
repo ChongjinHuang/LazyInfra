@@ -38,3 +38,5 @@ GitHub Actions 对 `main` 和 `dev` 使用同一条构建命令。`main` 发布�
 | `.github/workflows/pages-preview.yml` | 推送 `dev` 后构建可下载的预览包 |
 
 图片的逐项出处和许可随站点中的 `illustration-notices.txt` 一起发布。
+
+第 17 章在 Markdown 中以 `[![图意](../figures/name.svg)](../figures/name.svg)` 显式引用配图，图片仅存放在 `figures/`。对应的插图 JSON 使用 `"placement": "markdown"`、`"directory": "figures"`，保留图注、来源和图片锚点；构建时按 Markdown 中的引用位置生成现有样式的编号插图。
