@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 414" role="img" aria-labelledby="title desc">
+  <title id="title">单步调度双红线：计算预算富余时的 KV 页块击穿、LIFO 抢占与准入控制</title>
+  <desc id="desc">上半部分对照两道物理红线：计算 token 预算仅用去 10 个 Decode token、余量充足，但 1000 个 KV 物理页块已占 995 块、仅剩 5 块空闲。下半部分展示 10 条活跃 Decode 中有 7 条下一步跨入新块，需求 7 大于空闲 5，触发 LIFO 驱逐末尾请求 R10 释放页块并退回 Waiting 队首重算，最后 Waiting 队列按剩余空闲页块决定是否准入。</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#225d4e"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#9a4a3a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font: 13px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17372f; }
+    .title { font-size: 16px; font-weight: 700; }
+    .head { font-size: 14px; font-weight: 700; }
+    .code { font-family: ui-monospace, Menlo, "PingFang SC", monospace; font-size: 12px; font-weight: 600; }
+    .small { font-size: 12px; fill: #4e6059; }
+    .center { text-anchor: middle; dominant-baseline: central; }
+    .accent { fill: #9a4a3a; font-weight: 700; }
+    .green { fill: #225d4e; font-weight: 700; }
+    .amber { fill: #8c5a1f; font-weight: 700; }
+    .blue { fill: #2f5568; font-weight: 700; }
+    .panel { fill: #ffffff; stroke: #c2d4ca; stroke-width: 1.3; }
+    .ok-box { fill: #dfefe6; stroke: #5f9a81; stroke-width: 1.3; }
+    .warn-box { fill: #fcf1df; stroke: #c08c47; stroke-width: 1.3; }
+    .err-box { fill: #fbece8; stroke: #c9897b; stroke-width: 1.5; }
+    .wait-box { fill: #e7eff3; stroke: #7697aa; stroke-width: 1.3; }
+    .edge { fill: none; stroke: #225d4e; stroke-width: 1.8; marker-end: url(#arr); }
+    .edge-r { fill: none; stroke: #9a4a3a; stroke-width: 1.8; marker-end: url(#arr-r); }
+  </style>
+
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="878" height="412" rx="10" fill="#f4f8f3" stroke="#c7d6cc"/>
+  <text class="title" x="24" y="30">单步调度的双红线：计算 Token 预算富余时，KV 页块仍可能击穿并触发抢占</text>
+
+  <!-- Top Strip: Two Resource Gauges -->
+  <!-- Gauge 1: Compute Token Budget -->
+  <rect class="panel" x="20" y="46" width="412" height="78" rx="8"/>
+  <text class="head" x="34" y="68">红线 ① 计算步 Token 预算（token_budget）</text>
+  <text class="code green" x="346" y="68">额度充足 ✓</text>
+  <rect x="34" y="80" width="384" height="24" rx="5" fill="#edf4f0" stroke="#9ec0b0"/>
+  <rect x="34" y="80" width="44" height="24" rx="5" fill="#5f9a81"/>
+  <text class="code center" x="56" y="92" fill="#ffffff">10</text>
+  <text class="small center" x="248" y="92">剩余大量 Token 预算（仍可塞入 Prefill 分块）</text>
+  <text class="small" x="34" y="117">10 条活跃 Decode 本步仅消耗 10 个 token</text>
+
+  <!-- Gauge 2: KV Block Pool -->
+  <rect class="panel" x="448" y="46" width="412" height="78" rx="8"/>
+  <text class="head" x="462" y="68">红线 ② KV 物理页块池（1,000 块 × 16 tok）</text>
+  <text class="code accent" x="772" y="68">水位击穿 ✗</text>
+  <rect x="462" y="80" width="384" height="24" rx="5" fill="#fbece8" stroke="#c9897b"/>
+  <rect x="462" y="80" width="356" height="24" rx="5" fill="#d9a870"/>
+  <text class="code center" x="640" y="92" fill="#17372f">已占 995 块（99.5%）</text>
+  <text class="code accent center" x="832" y="92">5</text>
+  <text class="small accent" x="462" y="117">空闲仅 N_free = 5 块，但下一步需 ΔN_need = 7 块（缺 2 块）</text>
+
+  <!-- Bottom 3-Column Flow -->
+  <!-- Column 1: Running Queue (10 Decode Requests) -->
+  <rect class="panel" x="20" y="138" width="268" height="238" rx="8"/>
+  <text class="head" x="34" y="162">1. Running 队列（10 条 Decode）</text>
+
+  <rect class="ok-box" x="34" y="176" width="240" height="44" rx="6"/>
+  <text class="code green" x="46" y="194">R1 – R3（3 条）</text>
+  <text class="small" x="46" y="212">末块未满（L mod 16 ≠ 0）→ 需 0 块</text>
+
+  <rect class="warn-box" x="34" y="228" width="240" height="48" rx="6"/>
+  <text class="code amber" x="46" y="246">R4 – R9（6 条跨块）</text>
+  <text class="small" x="46" y="264">恰好写满末块（L mod 16 = 0）→ 需 +6 块</text>
+
+  <rect class="err-box" x="34" y="284" width="240" height="50" rx="6"/>
+  <text class="code accent" x="46" y="302">R10（最晚入队 · 跨块 +1）</text>
+  <text class="small" x="46" y="320">总需 7 块 &gt; 空闲 5 块 → 选为 LIFO 受害者</text>
+
+  <text class="code accent center" x="154" y="356">ΔN_need = 7 &gt; N_free = 5</text>
+
+  <!-- Arrow Col 1 -> Col 2 -->
+  <path class="edge-r" d="M288 256 H316"/>
+
+  <!-- Column 2: LIFO Preemption & Recovery -->
+  <rect class="panel" x="318" y="138" width="256" height="238" rx="8"/>
+  <text class="head" x="332" y="162">2. 触发抢占（LIFO 驱逐重算）</text>
+
+  <rect class="err-box" x="332" y="176" width="228" height="52" rx="6"/>
+  <text class="code accent" x="344" y="195">① 驱逐末尾请求 R10</text>
+  <text class="small" x="344" y="214">立刻回收 R10 全部已占 KV 页块</text>
+
+  <rect class="ok-box" x="332" y="238" width="228" height="52" rx="6"/>
+  <text class="code green" x="344" y="257">② 保障其余 9 条继续 Decode</text>
+  <text class="small" x="344" y="276">空闲池回升，R4–R9 顺利分配新块</text>
+
+  <rect class="wait-box" x="332" y="300" width="228" height="62" rx="6"/>
+  <text class="code blue" x="344" y="319">③ 退回 Waiting 队首重算</text>
+  <text class="small" x="344" y="337">将 R10 已生成 token 拼回 Prompt</text>
+  <text class="small" x="344" y="353">待显存空出后分块重跑 Prefill</text>
+
+  <!-- Arrow Col 2 -> Col 3 -->
+  <path class="edge" d="M574 256 H602"/>
+
+  <!-- Column 3: Waiting Queue & Admission -->
+  <rect class="panel" x="604" y="138" width="256" height="238" rx="8"/>
+  <text class="head" x="618" y="162">3. Waiting 队列与显存准入</text>
+
+  <rect class="wait-box" x="618" y="176" width="228" height="56" rx="6"/>
+  <text class="code blue" x="630" y="195">队首：R10（被抢占 · 待重算）</text>
+  <text class="small" x="630" y="214">后续：R11、R12（新到达请求）</text>
+
+  <rect x="618" y="242" width="228" height="44" rx="6" fill="#f4f8f3" stroke="#9ec0b0"/>
+  <text class="code center" x="732" y="257">准入判定（用剩余预算切块）</text>
+  <text class="code center" x="732" y="274">free_blocks &gt;= need_blocks ?</text>
+
+  <rect class="ok-box" x="618" y="294" width="228" height="30" rx="5"/>
+  <text class="small green center" x="732" y="309">是 → 分配页块，按剩余预算切块准入</text>
+
+  <rect class="err-box" x="618" y="332" width="228" height="30" rx="5"/>
+  <text class="small accent center" x="732" y="347">否 → 哪怕算力富余也暂缓准入</text>
+
+  <!-- Footer Note -->
+  <text class="small" x="24" y="398">因为输出长度不可预知，请求入队时显存未满，运行中仍可能因多条请求同步跨块而击穿 KV 池；调度循环必须每步同时检查算力与页块。</text>
+</svg>

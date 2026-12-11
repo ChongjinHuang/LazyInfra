@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 272" role="img" aria-labelledby="t d">
+<title id="t">在线在策略训练：异步采训三段式闭环全流程</title>
+<desc id="d">左侧采集侧包含推理引擎、Agent与沙盒、评分器或教师，产出带版本号的训练样本送入中间的训练队列，右侧训练器按批领取样本更新权重并定期存检查点，上方虚线将新版权重同步回推理引擎。</desc>
+<style>
+  text{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;fill:#173d35;text-anchor:middle}
+  text.left-title{text-anchor:start}
+</style>
+<defs>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+    <path d="M0 0.5L6 3.5L0 6.5" fill="none" stroke="#266859" stroke-width="1.8"/>
+  </marker>
+</defs>
+<rect width="760" height="272" rx="8" fill="#f7faf6"/>
+
+<!-- Left Group: Rollout Side (Producer) -->
+<rect x="24" y="76" width="216" height="178" rx="10" fill="#fff" stroke="#266859" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text class="left-title" x="38" y="96" font-size="12" font-weight="700" fill="#266859">采集侧（生产者）</text>
+
+<!-- Sub-box 1: Inference Engine -->
+<rect x="42" y="108" width="180" height="38" rx="6" fill="#e2f0d6" stroke="#266859" stroke-width="1.4"/>
+<text x="132" y="132" font-size="14" font-weight="700">推理引擎</text>
+
+<!-- Sub-box 2: Agent & Sandbox -->
+<rect x="42" y="156" width="180" height="38" rx="6" fill="#fff" stroke="#9bb4a9" stroke-width="1.4"/>
+<text x="132" y="180" font-size="14" font-weight="650">Agent 与沙盒</text>
+
+<!-- Sub-box 3: Verifier / Teacher -->
+<rect x="42" y="204" width="180" height="38" rx="6" fill="#f9ebd2" stroke="#c7954a" stroke-width="1.4"/>
+<text x="132" y="228" font-size="14" font-weight="650" fill="#7c4f13">评分器 / 教师</text>
+
+<!-- Arrow 1: Rollout -> Queue -->
+<line x1="240" y1="168" x2="314" y2="168" stroke="#266859" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="278" y="156" font-size="11" font-weight="650" fill="#266859">训练样本</text>
+<text x="278" y="186" font-size="11" fill="#47665e">带版本号</text>
+
+<!-- Middle Box: Training Queue -->
+<rect x="320" y="122" width="152" height="92" rx="8" fill="#fff" stroke="#266859" stroke-width="1.5"/>
+<text x="396" y="146" font-size="11" font-weight="700" fill="#47665e">消息缓冲池</text>
+<text x="396" y="172" font-size="16" font-weight="700">训练队列</text>
+<text x="396" y="196" font-size="12" fill="#47665e">解耦采训节奏</text>
+
+<!-- Arrow 2: Queue -> Trainer -->
+<line x1="472" y1="168" x2="546" y2="168" stroke="#266859" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="510" y="156" font-size="11" font-weight="650" fill="#266859">按批领取</text>
+<text x="510" y="186" font-size="11" fill="#47665e">(Batch)</text>
+
+<!-- Right Box: Trainer (Consumer) -->
+<rect x="552" y="108" width="184" height="120" rx="8" fill="#dbeedc" stroke="#266859" stroke-width="1.6"/>
+<text x="644" y="134" font-size="11" font-weight="700" fill="#266859">消费者</text>
+<text x="644" y="162" font-size="16" font-weight="700">训练器</text>
+<text x="644" y="188" font-size="12" fill="#173d35">更新出新版本权重</text>
+<text x="644" y="210" font-size="11" fill="#47665e">定期存检查点</text>
+
+<!-- Top feedback loop: Weight Sync (Trainer -> Inference Engine) -->
+<path d="M644 108 V38 H198 V102" fill="none" stroke="#266859" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<rect x="322" y="24" width="196" height="26" rx="5" fill="#f7faf6"/>
+<text x="420" y="42" font-size="13" font-weight="700" fill="#266859">权重同步（新版本推回）</text>
+</svg>

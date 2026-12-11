@@ -1,0 +1,7 @@
+QLoRA: Efficient Finetuning of Quantized LLMs, Figure 1
+Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer (2023)
+
+Source: https://arxiv.org/html/2305.14314v1#S1.F1
+Original image: https://arxiv.org/html/2305.14314v1/qlora.png
+License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+Asset: qlora-paper-figure-1.webp. The original PNG is encoded as lossless WebP with its pixels intact.
