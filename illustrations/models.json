@@ -730,7 +730,7 @@
   },
   {
     "section": "23.1",
-    "heading": "",
+    "heading": "先判断“新”在哪里",
     "file": "r2-adaptation-three-inputs.svg",
     "caption": "样本与模板形成输入张量，配置与 spec 构造模块，checkpoint 转换向其中写入参数。参数目标必须先存在，输入与已加载的模型才进入同一次前向；三条关系分别核对。",
     "alt": "样本与模板形成输入张量，配置与 spec 构造模块，checkpoint 转换向其中写入参数。参数目标必须先存在，输入与已加载的模型才进入同一次前向；三条关系分别核对。",
@@ -740,7 +740,7 @@
     "license": "本书原创插图",
     "license_url": "",
     "reference": "https://ai-infra-atlas.scse1082.chatgpt.site/adaptation#topic-4-6",
-    "anchor_text": "它们回答的问题不同",
+    "anchor_text": "这条路径也划分了适配职责",
     "anchor_id": "fig-4-6-1"
   },
   {
