@@ -6,7 +6,7 @@
 
 ## 25.1 训练端与生成端对齐：权重转换与 Logprob
 
-训练端把权重交给生成端做 rollout（按当前策略采集轨迹，见[§19.2](rl.md#192-在线-rl-状态机actorcriticreference-与-rewardverifier)）时，要依次核对全局权重坐标、固定动作的概率和发布版本。训练端和副本 A 即使都到了 v2，副本 B 仍可能停留在 v1，须逐个定向验证。
+核对 [rollout](rl.md#192-在线-rl-状态机actorcriticreference-与-rewardverifier) 的概率时，先确认实际接单的副本加载了训练端的同一版权重：训练端和副本 A 即使都到了 v2，副本 B 仍可能停留在 v1。固定输入前缀和目标动作，先比较两端在采样处理前给该动作的原始 logprob，再按采样时的温度和截断设置复算行为 logprob。若原始分数已有偏差，逐项查权重转换、量化精度、同批请求和专家路由；若只有行为分数对不上，先查采样配置和接口返回的概率口径。
 
 ### 从训练 checkpoint 到 rollout 版本切换
 
@@ -122,7 +122,7 @@ Megatron 先查模块规格与配置、词表、融合投影、专家的布局�
 
 训练端完成更新后，生成端仍可能持有旧权重，或者用旧权重留下的前缀缓存继续生成。只看第二轮答案是否正确，难以区分这些错误与正常的采样波动。因此先固定同一提示和已生成回答（completion），比较训练端与生成端给这些 token 的概率；再用完整题目组做真实更新；最后逐个服务副本确认第二轮请求使用新版。
 
-这个顺序分别验证“同一模型能否算出一致分数”“训练是否改变模型”“新模型是否实际被请求使用”。准备实际生成的 token、逐 token 行为 logprob 和组边界。定义见[训练角色](rl.md#192-在线-rl-状态机actorcriticreference-与-rewardverifier)、[目标函数与归约](rl.md#193-ppo-的-gae-与-clipgrpo-的组内优势与损失归约)和[Rollout 样本](agent-rollout.md#201-rollout-调度工具日志训练行与动作掩码)。新模型先过[训练侧验收](training-onboarding.md#242-从-cpu单卡到多机对齐失败案例与恢复)。
+这个顺序分别验证“同一模型能否算出一致分数”“训练是否改变模型”“新模型是否实际被请求使用”。准备实际生成的 token、逐 token 行为 logprob 和组边界。定义见[训练角色](rl.md#192-在线-rl-状态机actorcriticreference-与-rewardverifier)、[目标函数与归约](rl.md#193-ppo-的-gae-与-clipgrpo-的组内优势与损失归约)和[Rollout 样本中的动作与掩码](agent-rollout.md#一条带工具的序列怎样变成监督位置)。新模型先过[训练侧验收](training-onboarding.md#242-从-cpu单卡到多机对齐失败案例与恢复)。
 
 每次采样记录实际使用的权重版本。初始化加两次更新可对应三次发布。
 
@@ -209,7 +209,7 @@ v0 采样和评分后，训练器开始第一轮更新。发布后的 v1 接过�
 
 **固定输入评分。** 用 [25.1 的对齐方法](rl-onboarding.md#固定一条轨迹核对行为概率)为实际部署的模型建立同版基线。留下完整前缀、目标动作和评分设置，发布 v1 后沿用这一输入逐副本重放。
 
-**真实更新。** 固定题目、奖励、组、回放记录、动作数和优势，记录梯度与权重增量，对照未切分 batch。异常时查 microbatch 或 session 的分母。若轨迹写入队列时[用零填充缺失的行为 logprob](https://gitlab.bj.sensetime.com/lm-toolchain/verl/-/blob/c317faadc88f274a43be722a1363fe0a4458290e/recipe_custom/agent/session_worker/worker.py#L1437-1440)，须在填充前标记缺失，按训练契约过滤后重查题组和分母，因为真实的零 logprob 对应 $p=1$。
+**真实更新。** 固定题目、奖励、组、回放记录、动作数和优势，记录梯度与权重增量，对照未切分 batch。异常时查 microbatch 或 session 的分母。入队前逐个核对有效动作是否有采样时的 logprob。真实的 logprob 为 0 表示动作概率为 1，因此要单独标记缺失值。按训练契约过滤样本后，重新核对题组大小和损失分母。[veRL 工具循环的可选动作分数](https://github.com/verl-project/verl/blob/781052063c338cdc911e585a6404e96cfeb04681/verl/experimental/agent_loop/tool_agent_loop.py#L263-L286)
 
 **发布与第二轮采样。** 用临时 HF snapshot 和受控 reload 建立参考，计入落盘与重载时间。再验在线 shard/IPC，记录准备、校验、提交和就绪时刻、分片布局、逐 worker 回执及 KV 状态。原地覆盖部分失败时暂停采样，恢复一致版本后再接单。要同时服务旧版就保留独立旧副本并绑定请求。
 
@@ -219,7 +219,9 @@ v0 采样和评分后，训练器开始第一轮更新。发布后的 v1 接过�
 
 打开[两轮八条奖励记录（CSV）](../labs/rl-smoke-scores.csv)，按 `step,group` 分组。每步两题，每题两次尝试，八条终答都与标准答案一致。表中有字符数和奖励，复算见 [§25.5](rl-onboarding.md#255-全答对的-grpo-组为何仍可能有梯度)。确认某一步执行了优化器更新，需要该步的执行记录。若要确认某个输出头的参数确实发生变化，可对固定的张量坐标比较更新前后的值，并标明逻辑层名和分片坐标。
 
-定制 Verl 提交 `c4c9bde2` 的[同步训练器初始化](https://gitlab.bj.sensetime.com/lm-toolchain/verl/-/blob/c4c9bde2ade96b85d2495121dd81807d54d1e89b/verl/trainer/ppo/v1/trainer_sync.py#L31-33)和[定制训练器步末回调](https://gitlab.bj.sensetime.com/lm-toolchain/verl/-/blob/c4c9bde2ade96b85d2495121dd81807d54d1e89b/recipe_custom/trainer/v1/sync_trainer.py#L697-700)分别调用权重同步。按该实现，若完成初始化并执行两次更新，预期触发三次同步。[版本图](rl-onboarding.md#fig-9-1-1)按这个顺序将初始化、第一次和第二次更新对应到 v0、v1 和 v2，第二轮请求预期使用 v1。要验证一次具体运行，需核对同步完成回执，并将第二轮的请求 ID 关联到实际接单的副本和服务版本。
+veRL 的同步训练器在初始化结束时调用一次权重同步，每个训练步结束时再调用一次。因此，完成初始化和两个训练步，预期会有三次同步调用。[同步训练器的两个回调](https://github.com/verl-project/verl/blob/781052063c338cdc911e585a6404e96cfeb04681/verl/trainer/ppo/v1/trainer_sync.py#L31-L38)
+
+[版本图](rl-onboarding.md#fig-9-1-1)按这个顺序将初始化、第一次和第二次更新对应到 v0、v1 和 v2，第二轮请求预期使用 v1。要验证一次具体运行，需核对同步完成回执，并将第二轮的请求 ID 关联到实际接单的副本和服务版本。
 
 **异步续写时，一条回答可能有两个行为版本。** veRL V1 异步训练允许保留中断前已生成的 token 及其 logprob，再用已保留的前缀恢复生成。以下用一个验收示例说明如何记录切换位置。
 
@@ -239,7 +241,7 @@ v0 采样和评分后，训练器开始第一轮更新。发布后的 v1 接过�
 
 <span id="rl-onboarding-scheduling-reference"></span>
 
-闭环通过后再比较训练与生成的资源调度；veRL 将闲置训练 GPU 暂借给生成的 switch 实验见[§20.2 的分阶段吞吐分析](agent-rollout.md#按阶段分解吞吐)，其速度与奖励曲线不能替代这里的逐副本发布验收。
+逐副本确认采样版本后，可以再比较调度效率。veRL 的 switch 实验让空闲的训练 GPU 暂时参与生成：在相同训练窗口内比较启用和关闭切换时的吞吐与奖励曲线。[veRL 的 switch 实验](https://github.com/verl-project/verl/blob/453954b3cb68575803ba4ff769032dda655b8f99/docs/advance/v1_async_trainer.md#separate_async-switching)
 
 **验收范围。** 八条 CSV 记录可用于核对奖励。验收外部 harness 与训练端的联调时，沿同一任务关联生成请求、导出的轨迹和消费它的训练步。高并发、跨机与沙箱故障恢复分别在对应的部署条件下验收。
 
@@ -247,9 +249,9 @@ v0 采样和评分后，训练器开始第一轮更新。发布后的 v1 接过�
 
 先确认 turns（对话轮数）的计数口径：有的系统收到首个生成 token 就计轮，有的等完整响应写入才计轮。后一种情况下，0 turns 仍可能已经发生推理计算。按请求发出、首 token、完整响应三阶段，查同一尝试的 Gateway 和 Router 记录。已有生成而无奖励时，转查工具执行与 verifier。
 
-下文沿用[§20.1 的月报任务](agent-rollout.md#201-rollout-调度工具日志训练行与动作掩码)：沙箱已挂载两份获准读取的月报文件，Agent 须用工具读取上月与本月销售额，再按「（本月销售额 − 上月销售额）÷ 上月销售额」提交增幅；这个例子约定上月销售额为正。文件中的数值只有工具返回后才进入模型上下文，评分器则从原文件独立计算期望答案。这样，模型能生成、工具能取回数据和评分器能完成判分，就是三个可分别验证的阶段。
+下文沿用[§20.1 的月报任务](agent-rollout.md#谁循环谁评分谁负责可训练-token)：沙箱已挂载两份获准读取的月报文件，Agent 须用工具读取上月与本月销售额，再按「（本月销售额 − 上月销售额）÷ 上月销售额」提交增幅；这个例子约定上月销售额为正。文件中的数值只有工具返回后才进入模型上下文，评分器则从原文件独立计算期望答案。这样，模型能生成、工具能取回数据和评分器能完成判分，就是三个可分别验证的阶段。
 
-session worker 派发一次尝试（attempt），沙箱隔离任务。题目、候选槽位与尝试号沿用[身份层级约定](agent-rollout.md#题目槽位尝试与训练行)。harness 请求 Gateway，Router 选实例，引擎生成后由网关转回。查零轮时找创建、启动、接收、首 token 的最后一个成功事件。
+一道题可以预留多个候选槽位，每个槽位只接纳一份有效结果。session worker 每次从初态重新执行任务，都在隔离沙箱中发起新的尝试（attempt）；重试可以换 attempt，但仍填原槽位。查询已有评分回执时沿用原 attempt。harness 请求 Gateway，Router 选实例，引擎生成后由网关转回。查零轮时找创建、启动、接收、首 token 的最后一个成功事件。
 
 读取挂载的月报无需访问外部服务。只有工具要向外部服务取数时，才需另查工具进程的网络出口。Verifier 查提交物，训练侧按尝试把有效奖励与动作配对。
 
@@ -286,7 +288,7 @@ session worker 派发一次尝试（attempt），沙箱隔离任务。题目、�
 
 **检查子进程的代理配置。** 训练进程与沙箱子进程可能处在不同的网络环境。先检查子进程实际拿到的代理配置，再确认发请求的 HTTP 客户端是否读取了这些配置。支持 `NO_PROXY` 的客户端用它匹配需要绕过代理的直连目标。不同运行库对环境变量大小写和代理例外规则的处理可能不同，验证时应使用实际发请求的库。[curl 官方文档](https://everything.curl.dev/usingcurl/proxies/env.html)
 
-在 [mimoagent 的固定版本](https://github.com/XiaomiMiMo/mimoagent/blob/c3df8469f250b15e7906487a6d52be4c1827a509/src/mimoagent/agents/blackbox/harness_base.py#L333-L345)中，harness 先为模型服务主机和回环地址设置代理例外，再合入 `extra_env`，同名字段可被覆盖。定制 Verl 的 [E2B 启动配置](https://gitlab.bj.sensetime.com/lm-toolchain/verl/-/blob/c317faadc88f274a43be722a1363fe0a4458290e/recipe_custom/scripts/e2b_agent/agent_loop_config.yaml#L59-62)向子进程传递代理变量，而 [AWM runner 的内部 Gateway 客户端](https://gitlab.bj.sensetime.com/lm-toolchain/verl/-/blob/c317faadc88f274a43be722a1363fe0a4458290e/recipe_custom/agent/runners/awm_sandbox_runner.py#L287-290)显式使用 `trust_env=False`。判断某条请求是否使用代理时，要看发出该请求的客户端。
+在 [mimoagent 的固定版本](https://github.com/XiaomiMiMo/mimoagent/blob/c3df8469f250b15e7906487a6d52be4c1827a509/src/mimoagent/agents/blackbox/harness_base.py#L333-L345)中，harness 先为模型服务主机和回环地址设置代理例外，再合入 `extra_env`，同名字段可被覆盖。再看子进程中实际发请求的客户端。例如 HTTPX 默认读取环境代理配置，创建客户端时指定 `trust_env=False` 则会忽略这些变量。排查时分别核对模型请求和工具请求采用的客户端配置。[HTTPX 环境变量示例](https://github.com/encode/httpx/blob/0.28.1/docs/environment_variables.md#L1-L33)
 
 内部直连被代理拦截时，用实际镜像、启动器和客户端确认直连规则命中，再发固定短 prompt。只留目标类别、匹配、失败阶段和耗时。工具外部出口须在工具进程另测，单次模型直连无法估计外部代理历史故障率。
 
@@ -326,7 +328,7 @@ veRL 在使用规则奖励或为奖励模型配置独立资源池时，支持一
 固定任务、组号与逻辑槽位｜标记本次 attempt > 查询提交回执｜判断外部操作是否已生效 > 恢复或重新执行｜保留各自的环境和行为版本 > 唯一提交｜以任务、组号和槽位为键，校验选中 attempt 与回执 > 训练消费｜核对奖励、动作和组大小
 :::
 
-**先判断故障能否重试，再决定是否恢复会话。** 一份[定制 Verl 的 harness 适配记录](https://gitlab.bj.sensetime.com/lm-toolchain/verl/-/blob/c317faadc88f274a43be722a1363fe0a4458290e/docs/remote-agent-harness-adaptation.md#L201-228)记载过这样的错误。只要有 session，执行器便跳过故障分类，连确定性的错误也重新执行。若月报工具拒绝了不合法的参数，原样重试仍会失败，应把错误交回调用方。若读取许可测试文件时遇到临时限流，且原会话可恢复，则在预算内退避后重试该读取，保留已完成的工作。总尝试次数包含首次调用。约定最多尝试 1 次时，外层和客户端都不得额外重试。
+**先判断故障能否重试，再决定是否恢复会话。** 若月报工具拒绝了不合法的参数，原样重试仍会失败，应把错误交回调用方。若读取许可测试文件时遇到临时限流，且原会话可恢复，则在预算内退避后重试该读取，保留已完成的工作。总尝试次数包含首次调用。约定最多尝试 1 次时，外层和客户端都不得额外重试。
 
 若工具操作有副作用且回执未知，重试前要通过任务协议查询原操作是否生效。若无法确认，则按任务约定隔离该候选或整组，并记录原因。本节先验证同版恢复：保留原上下文、已执行工具的状态和同一行为版本，继续原尝试。如果上下文或工具状态无法还原，就从指定的初始环境重新采样并保留新轨迹。把旧请求重新作为一条用户消息（user message）插入上下文，会改变后续 token 的条件概率。
 
@@ -343,8 +345,6 @@ veRL 在使用规则奖励或为奖励模型配置独立资源池时，支持一
 脚本拒收缺少选中回执或选中回执评分冲突的组。另看两个选中评分都为一的情形，组内总体标准差为零。实验将两个相对优势显式置零，同时保留完整的有效样本计数，以区分奖励相等与应有评分尚未收到。对照 [§19.3 的 GRPO loss](rl.md#193-ppo-的-gae-与-clipgrpo-的组内优势与损失归约)，先核对组成员和标准差口径，再看优势如何进入动作损失及其归约。
 
 **核对补采对训练数据的影响。** 比较两次训练时，同时看原始任务数、有效组数、补采数、被接纳的部分轨迹以及各失败阶段的比例。若长工具调用更易超时，保留的样本会偏向短任务，吞吐提高可能来自样本分布的变化。核对本次部署的 worker 版本和生效配置，再用一条超时用例检查部分轨迹是否进入训练队列，分别核对 worker 的超时取消与评分器实际给出的零分。若任务恢复后出现新分支，按[分支与动作归属](rl-onboarding.md#254-harness-压缩编辑和分支后的轨迹重建)核对每一行实际使用的前缀与评分。
-
-在历史 Verl 快照 `c317faad` 中，session worker [默认关闭 `penalize_failed_sessions`](https://gitlab.bj.sensetime.com/lm-toolchain/verl/-/blob/c317faadc88f274a43be722a1363fe0a4458290e/recipe_custom/agent/session_worker/worker.py#L485)。开启后，若 runner 内部超时以普通异常返回，且 Gateway 仍交出非空的已收尾轨迹，就可能进入惩罚评分路径。若 worker 自身的会话时限触发任务取消，则进入[记录失败快照并抛出异常的路径](https://gitlab.bj.sensetime.com/lm-toolchain/verl/-/blob/c317faadc88f274a43be722a1363fe0a4458290e/recipe_custom/agent/session_worker/worker.py#L1139-1171)。注入这两类超时时，分别对照实际异常类型、轨迹数与 penalty 标志。
 
 ### 问：沙箱创建成功，为什么 Agent 仍可能 0 turns？
 
@@ -419,9 +419,7 @@ A 的其余 token 也各自使用采样时的完整前缀，其中包括 A 已�
 
 按任务、尝试、轨迹、父分支、请求用途和版本记录每个请求。用送入引擎的 token ID 核对训练行前缀。要判断实际复用了多少 KV，再看推理引擎对这次请求记录的缓存命中量和输入长度。首 token 慢时拆排队、prefill 和交付。工具 schema、模板、参数序列化和角色均可能改变真实前缀。
 
-**Gateway 匹配与回退**。在定制 Verl 提交 `c317faad` 中，Gateway 对重复 tool calls、部分 assistant name 差异和空助手占位有[明确的合并规则](https://gitlab.bj.sensetime.com/lm-toolchain/verl/-/blob/c317faadc88f274a43be722a1363fe0a4458290e/recipe_custom/agent/gateway/prefix_miss_helper.py#L239-287)。匹配到规则后可能直接沿用已保存的 token，因此应对照引擎看到的实际序列核查导出结果。该快照中，找不到可接续轨迹时会[完整编码当前请求](https://gitlab.bj.sensetime.com/lm-toolchain/verl/-/blob/c317faadc88f274a43be722a1363fe0a4458290e/recipe_custom/agent/gateway/gateway.py#L380-414)。其中的 [`_compute_cached_tokens`](https://gitlab.bj.sensetime.com/lm-toolchain/verl/-/blob/c317faadc88f274a43be722a1363fe0a4458290e/recipe_custom/agent/gateway/gateway.py#L301-314) 按前缀匹配情况返回上一轮 prompt 长度或 0。这个值来自 Gateway 的请求记录，单凭它无法确认这些 KV 在本次推理时仍驻留或实际被命中。
-
-**上游实现对照。** veRL Uni-Agent 在 2026 年发布的轨迹管理方案中区分了历史接续与历史改写。以月报题为例，若第二次请求在 P、A 后追加工具观测 O，Gateway 可以沿用第一次采样的 A 的原始 token，只为新增上下文补上 token，再记录新生成的 B。若调用方把历史改成 P+C，且没有匹配的轨迹可接续，则另开一条链，在 P+C 下记录 B。原链上 A 的前缀仍是 P。导出时逐个对照两次生成请求，就能发现 A 被覆盖或 B 接错前缀。[veRL Uni-Agent 发布说明](https://verl-project.github.io/posts/2026-09-23-uni-agent-v0-1-0/)
+**用月报题核对轨迹归属。** 第一次请求在 P 下生成工具调用 A。若第二次请求追加工具观测 O，Gateway 可以接续原轨迹，在 P、A、O 下记录新生成的 B。如果调用方将历史改成 P+C，并从这里开始一条新分支，就应在 P+C 下记录 B，保留 A 最初采样时的前缀 P。逐个对照实际请求，可以查出 A 是否被覆盖、B 是否接错前缀。Uni-Agent 支持在共享前缀上延长轨迹或创建分支，每条分支按实际生成的动作归属训练。推理时复用了多少 KV，还要查该请求在引擎端的缓存命中记录。[Uni-Agent 轨迹与分支](https://github.com/verl-project/uni-agent/blob/b826787d39fa6e4edf1ce0e017c90682d23ed89c/docs/source/concepts/gateway-and-trajectories.md#multiple-turns-and-trees) · [veRL 缓存命中用例](https://github.com/verl-project/verl/blob/c012b10a498d1fa65002fc20f8ece00392a4fc69/tests/workers/rollout/rollout_vllm/test_vllm_prefix_cache_versioning.py#L48-L117)
 
 **定位导出重建的首个分歧。** 记录该动作之前的原始前缀、位置编码和模板 revision。先查隐式特殊 token 引入的位移，再在固定参数下复算 logits。压缩前后各查首个有效动作。
 
@@ -429,13 +427,9 @@ A 的其余 token 也各自使用采样时的完整前缀，其中包括 A 已�
 
 若原工具结果应进入下一请求，逐次对照真实与导出的工具内容。若经压缩，先查压缩器是否收到各自结果，再查主模型是否复现收到的输入。有损摘要可能使两次输入同为 C。
 
-**压缩请求超时**。[定制 Verl 的适配文档](https://gitlab.bj.sensetime.com/lm-toolchain/verl/-/blob/c317faadc88f274a43be722a1363fe0a4458290e/docs/remote-agent-harness-adaptation.md#L88-92)记录了 TradeCraft 的一个故障案例。压缩回退到主模型入口后，请求前缀与主会话失配，Agent 一直等到超时。其他运行中，一次前缀失配本身不能说明超时原因。先查请求实际走了哪个入口、日志标记的是主策略还是压缩，以及请求因何结束。对照同一请求在引擎端和调用端的时间记录，定位等待发生在哪个阶段。
+**主会话在等摘要，时间花在哪一步？** 给压缩调用分配请求 ID，在调用方记录发出请求和收到摘要的时刻，在服务端用同一 ID 记录接收、开始处理和结束的时刻。把主会话恢复生成的下一次请求关联回这次压缩。
 
-:::flow 从等待超时追到压缩子请求
-记录尝试与请求类型｜找主策略和压缩器的调用 > 检查实际处理入口｜压缩是否进入了主会话匹配 > 比较前缀与工具 schema｜定位首次偏离 > 对照同一请求的两端记录｜核对引擎接收、开始处理和结束的时刻，以及调用端收到结果或超时的时刻 > 按正确入口复跑｜确认压缩完成、主策略恢复生成，再核对动作、掩码、行为版本与评分
-:::
-
-在上述配置下，确认压缩误走主入口后，将请求指回独立的 `/compression`。用一个短任务触发一次压缩，确认压缩请求到达对应入口并完成、主策略恢复生成，再核对导出的动作、掩码、行为版本与评分。
+如果服务端收到了请求，先用同一时钟下的接收、开始和结束时间拆出排队与处理耗时。若服务端已完成而调用方超时，再查响应交付和调用方的等待期限。若调用方已收到摘要，继续核对下一次生成请求是否带上了该摘要，以及新动作是否归入正确的训练行。
 
 **核对请求用途与事件顺序**。若主策略、子 Agent 和摘要模型共用一个 endpoint，应在调用处传递用途标记并写入日志。仅凭 prompt 文本难以可靠判断哪个策略在采样。工具返回和本轮发起的后台任务完成事件应按实际因果顺序进入后续上下文，周期心跳等干扰项则应记录来源。mimoagent 的原生 `codex-agent` 与外部 CLI 的 `codex` 对应不同 runner。发生超时时，还应核对最终选用的实现。
 
@@ -465,7 +459,7 @@ A 的其余 token 也各自使用采样时的完整前缀，其中包括 A 已�
 
 对全对组，调小长度奖励系数会同比缩小奖励差和标准差。只要标准差仍远大于稳定项，归一化后的优势幅度就几乎不变。可撤掉长度奖励复测，也可调小系数，再核对实际优势幅度是否下降。如果回答变短后更容易在难题上提前结束，就按题目难度对照正确率、回答长度和终止原因。
 
-**先合并奖励，还是先比较每项奖励？** 上例先把正确性与长度分相加，再按同题总分计算优势。[GDPO（ICML 2026）](https://proceedings.mlr.press/v306/liu26aa.html) 把这两步换了顺序。[定制 Verl 的实现](https://gitlab.bj.sensetime.com/lm-toolchain/verl/-/blob/c4c9bde2ade96b85d2495121dd81807d54d1e89b/verl/trainer/ppo/core_algos.py#L451-468)先分别计算各项奖励的组内优势，再按权重相加，最后在有效动作上做整体标准化。把第一题拆成两项，正确性为 1 和 1，中心化后都是 0。能区分两条回答的只有长度项。这样的对照需要保留每条回答的奖励分项，本次记录没有表明训练启用了 GDPO。
+**先合并奖励，还是先比较每项奖励？** 上例先把正确性与长度分相加，再按同题总分计算优势。[GDPO（ICML 2026）](https://proceedings.mlr.press/v306/liu26aa.html) 把这两步换了顺序。[veRL 的 GDPO 实现](https://github.com/verl-project/verl/blob/781052063c338cdc911e585a6404e96cfeb04681/verl/trainer/ppo/core_algos.py#L413-L468)先分别计算各项奖励的组内优势，再按权重相加，最后在有效动作上做整体标准化。把第一题拆成两项，正确性为 1 和 1，中心化后都是 0。能区分两条回答的只有长度项。这样的对照需要保留每条回答的奖励分项，本次记录没有表明训练启用了 GDPO。
 
 **核对两步记录。** 第二步的四条回答也按题目分成两组，字符数分别为 249、535 和 486、619。用 CSV 中的最终答案和标准答案判断是否匹配，再用字符数逐行复算奖励，与表中的 `recorded_score` 核对。八条复算结果与 `recorded_score` 的最大绝对误差小于 $6\times10^{-8}$。
 
