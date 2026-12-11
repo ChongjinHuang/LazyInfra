@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 366" role="img" aria-labelledby="title desc">
+  <title id="title">朴素串行推理时间线与 TTFT、ITL、TPOT、E2EL 指标边界</title>
+  <desc id="desc">单实例串行执行两条请求 R1 和 R2。R1 在 0 ms 到达，Prefill 占 40 ms 交付首 token y1，随后 4 次 Decode 各 15 ms 在 55、70、85、100 ms 交付 y2 至 y5。R2 在 20 ms 到达，因串行阻塞需排队 80 ms 至 100 ms 才开始 Prefill，TTFT 为 120 ms，E2EL 为 180 ms。</desc>
+  <defs>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#225d4e"/>
+    </marker>
+    <marker id="arr-g-s" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M10 0L0 5L10 10Z" fill="#225d4e"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#9a4a3a"/>
+    </marker>
+    <marker id="arr-r-s" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M10 0L0 5L10 10Z" fill="#9a4a3a"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#3a6073"/>
+    </marker>
+    <marker id="arr-b-s" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M10 0L0 5L10 10Z" fill="#3a6073"/>
+    </marker>
+  </defs>
+  <style>
+    text { font: 13px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17372f; }
+    .title { font-size: 16px; font-weight: 700; }
+    .head { font-size: 14px; font-weight: 650; }
+    .code { font-family: ui-monospace, Menlo, "PingFang SC", monospace; font-size: 12px; font-weight: 600; }
+    .small { font-size: 12px; fill: #4e6059; }
+    .center { text-anchor: middle; dominant-baseline: central; }
+    .accent { fill: #9a4a3a; font-weight: 650; }
+    .blue { fill: #2f5568; font-weight: 650; }
+    .green { fill: #225d4e; font-weight: 650; }
+    .prefill { fill: #f8e8cf; stroke: #ac8151; stroke-width: 1.5; }
+    .decode { fill: #d9ece2; stroke: #5f9a81; stroke-width: 1.5; }
+    .queue { fill: #fbece8; stroke: #c9897b; stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .tick { stroke: #c5d4cb; stroke-width: 1; stroke-dasharray: 3 3; }
+  </style>
+
+  <rect x="1" y="1" width="878" height="364" rx="10" fill="#f4f8f3" stroke="#c7d6cc"/>
+  <text class="title" x="24" y="28">朴素串行推理：两条请求的时间线与延迟指标边界（单位：ms）</text>
+
+  <!-- Time axis grid: x = 110 + t * 3.6 (0 to 200 ms => x = 110 to 830) -->
+  <line class="tick" x1="110" y1="68" x2="110" y2="322"/>
+  <line class="tick" x1="182" y1="68" x2="182" y2="322"/>
+  <line class="tick" x1="254" y1="68" x2="254" y2="322"/>
+  <line class="tick" x1="470" y1="68" x2="470" y2="322"/>
+  <line class="tick" x1="614" y1="68" x2="614" y2="322"/>
+  <line class="tick" x1="830" y1="68" x2="830" y2="322"/>
+
+  <!-- Row 1: R1 -->
+  <text class="head" x="24" y="122">请求 R1</text>
+  <text class="small" x="24" y="140">t = 0 到达</text>
+
+  <!-- R1 TPOT bracket (top tier) -->
+  <line x1="256" y1="66" x2="468" y2="66" stroke="#3a6073" stroke-width="1.5" marker-start="url(#arr-b-s)" marker-end="url(#arr-b)"/>
+  <text class="code blue center" x="362" y="53">TPOT₁ = 4 段 ITL 均值 (15 ms)</text>
+
+  <!-- R1 TTFT & ITL brackets (second tier) -->
+  <line x1="112" y1="88" x2="252" y2="88" stroke="#9a4a3a" stroke-width="1.5" marker-start="url(#arr-r-s)" marker-end="url(#arr-r)"/>
+  <text class="code accent center" x="182" y="75">TTFT₁ = 40 ms</text>
+  <line x1="256" y1="88" x2="306" y2="88" stroke="#225d4e" stroke-width="1.5" marker-start="url(#arr-g-s)" marker-end="url(#arr-g)"/>
+  <text class="code green" x="314" y="92">← 单段 ITL = 15 ms</text>
+
+  <!-- R1 boxes -->
+  <rect class="prefill" x="110" y="102" width="144" height="38" rx="5"/>
+  <text class="center head" x="182" y="121">Prefill (40)</text>
+  <rect class="decode" x="254" y="102" width="54" height="38" rx="4"/>
+  <text class="code center" x="281" y="121">D₂</text>
+  <rect class="decode" x="308" y="102" width="54" height="38" rx="4"/>
+  <text class="code center" x="335" y="121">D₃</text>
+  <rect class="decode" x="362" y="102" width="54" height="38" rx="4"/>
+  <text class="code center" x="389" y="121">D₄</text>
+  <rect class="decode" x="416" y="102" width="54" height="38" rx="4"/>
+  <text class="code center" x="443" y="121">D₅</text>
+
+  <!-- Token delivery dots for R1 -->
+  <circle cx="254" cy="148" r="4" fill="#9a4a3a"/>
+  <text class="code accent center" x="254" y="161">y₁</text>
+  <circle cx="308" cy="148" r="3.5" fill="#225d4e"/>
+  <text class="code center" x="308" y="161">y₂</text>
+  <circle cx="362" cy="148" r="3.5" fill="#225d4e"/>
+  <text class="code center" x="362" y="161">y₃</text>
+  <circle cx="416" cy="148" r="3.5" fill="#225d4e"/>
+  <text class="code center" x="416" y="161">y₄</text>
+  <circle cx="470" cy="148" r="4" fill="#225d4e"/>
+  <text class="code green center" x="470" y="161">y₅(EOS)</text>
+
+  <!-- R1 E2EL bracket -->
+  <line x1="112" y1="178" x2="468" y2="178" stroke="#225d4e" stroke-width="1.6" marker-start="url(#arr-g-s)" marker-end="url(#arr-g)"/>
+  <text class="code green center" x="290" y="190">E2EL₁ = 100 ms</text>
+
+  <!-- Row 2: R2 -->
+  <text class="head" x="24" y="244">请求 R2</text>
+  <text class="small" x="24" y="262">t = 20 到达</text>
+
+  <!-- R2 TTFT bracket -->
+  <line x1="184" y1="214" x2="612" y2="214" stroke="#9a4a3a" stroke-width="1.5" marker-start="url(#arr-r-s)" marker-end="url(#arr-r)"/>
+  <text class="code accent center" x="398" y="203">TTFT₂ = 排队 80 + Prefill 40 = 120 ms</text>
+
+  <!-- R2 boxes -->
+  <rect class="queue" x="182" y="226" width="288" height="38" rx="5"/>
+  <text class="accent center" x="326" y="245">队头阻塞等待 (80 ms)</text>
+  <rect class="prefill" x="470" y="226" width="144" height="38" rx="5"/>
+  <text class="center head" x="542" y="245">Prefill (40)</text>
+  <rect class="decode" x="614" y="226" width="54" height="38" rx="4"/>
+  <text class="code center" x="641" y="245">D₂</text>
+  <rect class="decode" x="668" y="226" width="54" height="38" rx="4"/>
+  <text class="code center" x="695" y="245">D₃</text>
+  <rect class="decode" x="722" y="226" width="54" height="38" rx="4"/>
+  <text class="code center" x="749" y="245">D₄</text>
+  <rect class="decode" x="776" y="226" width="54" height="38" rx="4"/>
+  <text class="code center" x="803" y="245">D₅</text>
+
+  <!-- Token delivery dots for R2 -->
+  <circle cx="614" cy="272" r="4" fill="#9a4a3a"/>
+  <text class="code accent center" x="614" y="284">y₁</text>
+  <circle cx="830" cy="272" r="4" fill="#225d4e"/>
+  <text class="code green center" x="822" y="284">y₅(EOS)</text>
+
+  <!-- R2 E2EL bracket -->
+  <line x1="184" y1="300" x2="828" y2="300" stroke="#225d4e" stroke-width="1.6" marker-start="url(#arr-g-s)" marker-end="url(#arr-g)"/>
+  <text class="code green center" x="506" y="312">E2EL₂ = 200 − 20 = 180 ms（其中 TPOT₂ 仍为 15 ms）</text>
+
+  <!-- Time axis -->
+  <line x1="100" y1="328" x2="852" y2="328" stroke="#4e6059" stroke-width="1.5" marker-end="url(#arr-g)"/>
+  <text class="code center" x="110" y="346">0</text>
+  <text class="code center" x="182" y="346">20</text>
+  <text class="code center" x="254" y="346">40</text>
+  <text class="code center" x="470" y="346">100</text>
+  <text class="code center" x="614" y="346">140</text>
+  <text class="code center" x="830" y="346">200 ms</text>
+</svg>

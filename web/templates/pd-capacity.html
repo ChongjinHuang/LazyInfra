@@ -1,0 +1,36 @@
+<link rel="stylesheet" href="pd-capacity.css">
+<script src="pd-capacity.js" defer></script>
+<details class="pd-capacity-demo" id="pd-capacity-demo">
+  <summary>试算 P/D 实例配比</summary>
+  <div class="pd-capacity-content">
+    <p class="pd-capacity-note">沿用正文算例，16 张 GPU 分成 4 个 TP=4 实例。</p>
+    <div class="pd-capacity-controls">
+      <label>请求负载
+        <select name="workload">
+          <option value="prefill">长输入、短输出（4,096 → 128）</option>
+          <option value="decode">短输入、长输出（512 → 1,024）</option>
+        </select>
+      </label>
+      <label>实例配比
+        <select name="prefill-instances">
+          <option value="1">1P : 3D</option>
+          <option value="2">2P : 2D</option>
+          <option value="3" selected>3P : 1D</option>
+        </select>
+      </label>
+    </div>
+    <div class="pd-capacity-chart" aria-label="两池满载服务率">
+      <div class="pd-capacity-scale" aria-hidden="true"><span>0</span><span data-scale>45 req/s</span></div>
+      <div class="pd-capacity-row">
+        <span><b>Prefill 池</b><output data-prefill>3 × 4.00 = 12.00 req/s</output></span>
+        <div class="pd-capacity-track" aria-hidden="true"><span data-prefill-bar></span></div>
+      </div>
+      <div class="pd-capacity-row">
+        <span><b>Decode 池</b><output data-decode>1 × 13.50 = 13.50 req/s</output></span>
+        <div class="pd-capacity-track" aria-hidden="true"><span data-decode-bar></span></div>
+      </div>
+    </div>
+    <output class="pd-capacity-result" data-result aria-live="polite">P 池是瓶颈。满载上限 12.00 req/s，D 池利用率约 88.9%。</output>
+    <p class="pd-capacity-note">这里比较满载服务率。算达标吞吐还要核对显存、带宽和延迟目标。</p>
+  </div>
+</details>

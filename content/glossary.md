@@ -340,7 +340,7 @@ RMSNorm 用本行均方根缩放；LayerNorm 还先减均值。两者共享行�
 
 > 轨迹 | 工具调用 | 智能体 | trajectory
 
-[阅读正文](../chapters/agent-rollout.md#201-rollout-调度工具日志训练行与动作掩码)
+[阅读正文](../chapters/agent-rollout.md#201-agent-轨迹采集rollout从单次交互到批量调度)
 
 采样模型动作，执行工具并收集环境观察。训练记录须保留真实前缀、动作 token、行为概率、奖励和权重版本。
 

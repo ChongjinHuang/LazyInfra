@@ -46,14 +46,14 @@
 <rect x="44" y="486" width="430" height="161" rx="12" fill="#e3f1ed" stroke="#b6ceca" stroke-width="1.5"/>
 <text x="64" y="527" font-size="29" font-weight="650" text-anchor="start" fill="#163e3b">KDA 层</text>
 <text x="64" y="570" font-size="24" font-weight="400" text-anchor="start" fill="#163e3b">递推矩阵 + 短卷积历史</text>
-<text x="64" y="612" font-size="22" font-weight="400" text-anchor="start" fill="#163e3b">状态大小由层配置决定</text>
+<text x="64" y="612" font-size="22" font-weight="400" text-anchor="start" fill="#163e3b">单请求状态大小由层配置决定</text>
 <rect x="505" y="486" width="430" height="161" rx="12" fill="#fff0d9" stroke="#b6ceca" stroke-width="1.5"/>
 <text x="525" y="527" font-size="29" font-weight="650" text-anchor="start" fill="#163e3b">Gated MLA 层</text>
-<text x="525" y="570" font-size="24" font-weight="400" text-anchor="start" fill="#163e3b">供主注意力读取的历史表示</text>
+<text x="525" y="570" font-size="24" font-weight="400" text-anchor="start" fill="#163e3b">每个位置各存一份压缩记录</text>
 <text x="525" y="612" font-size="22" font-weight="400" text-anchor="start" fill="#163e3b">按实际缓存张量宽度记账</text>
 <rect x="966" y="486" width="430" height="161" rx="12" fill="#fff0d9" stroke="#b6ceca" stroke-width="1.5"/>
 <text x="986" y="527" font-size="29" font-weight="650" text-anchor="start" fill="#163e3b">Gated DSA 层</text>
 <text x="986" y="570" font-size="24" font-weight="400" text-anchor="start" fill="#163e3b">历史 KV / 潜在表示 + 索引键</text>
-<text x="986" y="612" font-size="22" font-weight="400" text-anchor="start" fill="#163e3b">选中更少位置 ≠ 删除其余历史</text>
+<text x="986" y="612" font-size="22" font-weight="400" text-anchor="start" fill="#163e3b">按查询选位置，历史仍保留</text>
 <text x="44" y="688" font-size="23" font-weight="400" text-anchor="start" fill="#163e3b">全模型：69 个 KDA 层 + 24 个全局层；本图仅展开最后五层。</text>
 </g></svg>

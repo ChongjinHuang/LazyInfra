@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 172" role="img" aria-labelledby="t d">
+<title id="t">重启恢复的四步顺序：版本对齐、队列过滤与半组续跑</title>
+<desc id="d">重启时依次执行：第一步恢复训练器并确定目标恢复版本，第二步按目标版本核验接流量的推理副本，第三步清理孤儿沙盒并剔除过旧与超前版本样本（保留原行为概率），第四步保留半组已接纳槽位并续跑或补采缺口槽位。</desc>
+<style>
+  text{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;fill:#173d35;text-anchor:middle}
+  text.muted{fill:#47665e}
+  text.green{fill:#266859}
+  text.amber{fill:#7c4f13}
+  text.amber-sub{fill:#5e3d12}
+</style>
+<defs>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+    <path d="M0 0.5L6 3.5L0 6.5" fill="none" stroke="#266859" stroke-width="1.8"/>
+  </marker>
+</defs>
+<rect width="760" height="172" rx="8" fill="#f7faf6"/>
+
+<!-- Step 1 -->
+<rect x="20" y="28" width="158" height="114" rx="8" fill="#e2f0d6" stroke="#266859" stroke-width="1.5"/>
+<text class="green" x="99" y="54" font-size="11.5" font-weight="700">第 1 步 · 训练状态</text>
+<text x="99" y="80" font-size="14.5" font-weight="700">恢复训练器</text>
+<text class="green" x="99" y="103" font-size="11.5">读取最后完整提交</text>
+<text class="green" x="99" y="121" font-size="11.5">确定目标恢复版本</text>
+
+<line x1="178" y1="85" x2="202" y2="85" stroke="#266859" stroke-width="2" marker-end="url(#arrow)"/>
+
+<!-- Step 2 -->
+<rect x="206" y="28" width="158" height="114" rx="8" fill="#f9ebd2" stroke="#c7954a" stroke-width="1.6"/>
+<text class="amber" x="285" y="54" font-size="11.5" font-weight="700">第 2 步 · 副本核验</text>
+<text class="amber" x="285" y="80" font-size="14.5" font-weight="700">对齐推理副本</text>
+<text class="amber-sub" x="285" y="103" font-size="11.5">按目标版本核验副本</text>
+<text class="amber-sub" x="285" y="121" font-size="11.5">就绪后再接入流量</text>
+
+<line x1="364" y1="85" x2="388" y2="85" stroke="#266859" stroke-width="2" marker-end="url(#arrow)"/>
+
+<!-- Step 3 -->
+<rect x="392" y="28" width="158" height="114" rx="8" fill="#fff" stroke="#266859" stroke-width="1.4"/>
+<text class="muted" x="471" y="54" font-size="11.5" font-weight="700">第 3 步 · 沙盒与队列</text>
+<text x="471" y="80" font-size="14.5" font-weight="700">清理与版本过滤</text>
+<text class="muted" x="471" y="103" font-size="11.5">清孤儿 · 剔过旧与超前</text>
+<text class="muted" x="471" y="121" font-size="11.5">保留原 behavior_logp</text>
+
+<line x1="550" y1="85" x2="574" y2="85" stroke="#266859" stroke-width="2" marker-end="url(#arrow)"/>
+
+<!-- Step 4 -->
+<rect x="578" y="28" width="162" height="114" rx="8" fill="#dbeedc" stroke="#266859" stroke-width="1.5"/>
+<text class="green" x="659" y="54" font-size="11.5" font-weight="700">第 4 步 · 采样进度</text>
+<text x="659" y="80" font-size="14.5" font-weight="700">半组续跑与放流</text>
+<text class="green" x="659" y="103" font-size="11.5">保留已收槽位（如 3/4）</text>
+<text class="green" x="659" y="121" font-size="11.5">缺槽续跑/补采 · 去重</text>
+</svg>

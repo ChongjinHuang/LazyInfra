@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 254" role="img" aria-labelledby="title description">
+  <title id="title">用前一格的预测对照当前格的标签</title>
+  <desc id="description">三列对应位置 2、3、4，输入依次是 ASSISTANT、小鱼干、EOS。两根箭头从 logits[2] 指向 labels[3] 的小鱼干，从 logits[3] 指向 labels[4] 的 EOS。labels[2] 为 -100。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#225d4e"/>
+    </marker>
+  </defs>
+  <style>
+    text { fill: #17372f; font: 17px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .label { font-weight: 650; }
+    .code { font-family: ui-monospace, Menlo, "PingFang SC", monospace; font-weight: 650; }
+    .center { text-anchor: middle; }
+    .muted { fill: #4e6059; }
+    .small { font-size: 13px; }
+    .input { fill: #fffefa; }
+    .active { fill: #d9ece2; }
+    .ignored { fill: #e4e9e3; }
+    .edge { fill: none; stroke: #225d4e; stroke-width: 2; marker-end: url(#arrow); }
+  </style>
+  <rect x="1" y="1" width="758" height="252" rx="10" fill="#f2f6f2" stroke="#c7d6cc"/>
+
+  <text class="label" x="25" y="37">位置</text>
+  <text class="center muted" x="246" y="37">2</text>
+  <text class="center muted" x="440" y="37">3</text>
+  <text class="center muted" x="634" y="37">4</text>
+
+  <text class="code" x="25" y="77">input_ids</text>
+  <rect class="input" x="156" y="51" width="180" height="38" rx="5"/>
+  <rect class="input" x="350" y="51" width="180" height="38" rx="5"/>
+  <rect class="input" x="544" y="51" width="180" height="38" rx="5"/>
+  <text class="code center" x="246" y="77">ASSISTANT</text>
+  <text class="code center" x="440" y="77">小鱼干</text>
+  <text class="code center" x="634" y="77">EOS</text>
+
+  <text class="label" x="25" y="126">模型输出</text>
+  <rect class="active" x="156" y="100" width="180" height="38" rx="5"/>
+  <rect class="active" x="350" y="100" width="180" height="38" rx="5"/>
+  <rect class="input" x="544" y="100" width="180" height="38" rx="5"/>
+  <text class="code center" x="246" y="126">logits[2]</text>
+  <text class="code center" x="440" y="126">logits[3]</text>
+  <text class="code center muted" x="634" y="126">logits[4]</text>
+
+  <path class="edge" d="M246 147 L440 192"/>
+  <path class="edge" d="M440 147 L634 192"/>
+
+  <text class="code" x="25" y="221">labels</text>
+  <text class="small muted" x="25" y="238">未移位</text>
+  <rect class="ignored" x="156" y="201" width="180" height="38" rx="5"/>
+  <rect class="active" x="350" y="201" width="180" height="38" rx="5"/>
+  <rect class="active" x="544" y="201" width="180" height="38" rx="5"/>
+  <text class="code center muted" x="246" y="227">-100</text>
+  <text class="code center" x="440" y="227">小鱼干</text>
+  <text class="code center" x="634" y="227">EOS</text>
+</svg>

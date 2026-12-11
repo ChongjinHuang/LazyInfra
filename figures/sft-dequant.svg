@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 548" role="img" aria-labelledby="title desc">
+  <title id="title">反量化与矩阵乘法的分开和融合实现</title>
+  <desc id="desc">分开执行先读4-bit权重，将完整BF16权重写入显存，矩阵乘法再读回。融合执行在同一核函数内按块将4-bit权重解码并立即用于乘加。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#30675d"/>
+    </marker>
+  </defs>
+  <style>
+    text { font: 21px system-ui, "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #17372f; }
+    .title { font-size: 27px; font-weight: 700; }
+    .head { font-size: 22px; font-weight: 700; }
+    .small { font-size: 18px; fill: #37584f; }
+    .mid { text-anchor: middle; dominant-baseline: central; }
+    .edge { fill: none; stroke: #30675d; stroke-width: 2.3; marker-end: url(#arrow); }
+  </style>
+  <rect width="640" height="548" rx="18" fill="#f4f8f3"/>
+  <text class="title" x="30" y="47">同一块权重走哪条路？</text>
+  <text class="small" x="30" y="77">4096 × 4096 的冻结权重，计算使用 BF16</text>
+
+  <rect x="30" y="105" width="580" height="165" rx="12" fill="#fff" stroke="#b5cbc0"/>
+  <text class="head" x="49" y="138">反量化与矩阵乘法分开执行</text>
+  <rect x="49" y="158" width="130" height="65" rx="8" fill="#e0efe5" stroke="#91ad9d"/>
+  <text class="mid" x="114" y="182">Kernel 1</text>
+  <text class="small mid" x="114" y="205">反量化</text>
+  <path class="edge" d="M179 191H218"/>
+  <rect x="220" y="158" width="199" height="65" rx="8" fill="#f8e8cf" stroke="#ac8151"/>
+  <text class="mid" x="319" y="182">HBM 临时权重</text>
+  <text class="small mid" x="319" y="205">32 MiB · BF16</text>
+  <path class="edge" d="M419 191H459"/>
+  <rect x="461" y="158" width="130" height="65" rx="8" fill="#e0efe5" stroke="#91ad9d"/>
+  <text class="mid" x="526" y="182">Kernel 2</text>
+  <text class="small mid" x="526" y="205">矩阵乘法</text>
+  <text class="small mid" x="320" y="245">先写 32 MiB，再读 32 MiB</text>
+
+  <rect x="30" y="288" width="580" height="190" rx="12" fill="#fff" stroke="#b5cbc0"/>
+  <text class="head" x="49" y="322">反量化与矩阵乘法融合</text>
+  <rect x="49" y="345" width="129" height="75" rx="8" fill="#f1f5f2" stroke="#91ad9d"/>
+  <text class="mid" x="113" y="369">读取小块</text>
+  <text class="small mid" x="113" y="396">4-bit 权重</text>
+  <path class="edge" d="M178 382H214"/>
+  <rect x="216" y="342" width="375" height="84" rx="8" fill="#e0efe5" stroke="#91ad9d"/>
+  <text class="small" x="231" y="369">同一个 kernel</text>
+  <text x="231" y="405">片上解码为 BF16</text>
+  <path class="edge" d="M411 398H448"/>
+  <text x="458" y="405">直接乘加</text>
+  <text class="small mid" x="320" y="454">只需在片上临时保留正在处理的解码块</text>
+
+  <text class="small" x="30" y="507">两条路径都读取压缩权重并执行矩阵乘法。</text>
+  <text class="small" x="30" y="532">图中的读写量指完整权重张量的逻辑大小。</text>
+</svg>
