@@ -137,7 +137,7 @@ class Reader:
             reading.append('</div>')
         rendered = "".join(reading)
         # The quick reader reuses the same prose, figures and published figure numbers.
-        include_inline = section.startswith("2.")
+        include_inline = section.startswith("2.") or section == "5.2.1"
         figure_classes = "book-plate|inline-diagram" if include_inline else "book-plate"
         anchors = re.findall(rf'<figure class="(?:{figure_classes})" id="([^"]+)">', rendered)
         labels = {key: f"图 {section}–{i}" for i, key in enumerate(anchors, 1)}
