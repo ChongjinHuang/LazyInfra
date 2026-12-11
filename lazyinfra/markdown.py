@@ -15,12 +15,21 @@ INTERACTIVE_DIAGRAMS = {"pipeline", "ring", "scale", "curve"}
 INLINE_DIAGRAM = re.compile(
     r'<p>(<a href="([\w-]+)\.svg"><img src="\2\.svg" alt="([^"]*)"\s*/?></a>)</p>'
 )
+CAPTIONED_FIGURE = re.compile(
+    r'<p>(<a href="([^"]+)"><img src="\2" alt="[^"]*"\s*/?></a>)</p>\n'
+    r'<p>(<strong>[^<]*图\s*[^<]*</strong>.*?)</p>'
+)
 
 
 def inline_diagram(match):
     image, name, caption = match.groups()
     return (f'<figure class="inline-diagram" id="diagram-{name}">{image}'
             f'<figcaption>{caption}</figcaption></figure>')
+
+
+def captioned_figure(match):
+    image, _, caption = match.groups()
+    return f'<figure class="inline-diagram">{image}<figcaption>{caption}</figcaption></figure>'
 
 
 class PlainText(HTMLParser):
@@ -156,6 +165,8 @@ class MarkdownRenderer:
 
     def prose(self, markdown):
         html = INLINE_DIAGRAM.sub(inline_diagram, site_links(self.parser(markdown), self.source_links))
+        html = CAPTIONED_FIGURE.sub(captioned_figure, html)
+        html = re.sub(r"<p>&lt;small&gt;(.*?)&lt;/small&gt;</p>", r"<p><small>\1</small></p>", html)
         # Allow only empty, named bookmark spans; other raw HTML remains escaped.
         html = re.sub(
             r'<p>&lt;span id=&quot;([a-z][\w-]*)&quot;&gt;&lt;/span&gt;</p>',

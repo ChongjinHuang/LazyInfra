@@ -45,21 +45,6 @@
     "anchor_id": "fig-4-1-7"
   },
   {
-    "section": "5.2.1",
-    "heading": "V3.2：DSA 的分数、可见性与训练迁移",
-    "file": "model-detail-dsa-warmup.webp",
-    "caption": "稠密预热时先冻结主模型，从稠密注意力提取监督分布，训练索引器逼近它。箭头表示监督目标的传递。进入稀疏阶段后，主注意力只读取入选条目，训练还要在该集合上对齐索引器与主注意力的分布。",
-    "alt": "稠密预热时先冻结主模型，从稠密注意力提取监督分布，训练索引器逼近它。箭头表示监督目标的传递。进入稀疏阶段后，主注意力只读取入选条目，训练还要在该集合上对齐索引器与主注意力的分布。",
-    "method": "imagegen",
-    "source": "",
-    "reference": "https://arxiv.org/html/2512.02556v1#S2",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创示意图",
-    "license_url": "",
-    "anchor_text": "用稠密注意力分布监督索引器",
-    "anchor_id": "fig-4-3-10"
-  },
-  {
     "section": "4.1",
     "heading": "单步解码如何复用 KV Cache",
     "file": "context-kv-cache-decode.svg",
@@ -117,7 +102,7 @@
     "license": "本书原创插图",
     "license_url": "",
     "anchor_text": "下图以一对低频通道对照训练扇区、直接外推与 4 倍线性插值的旋转范围",
-    "anchor_id": "fig-4-3-41"
+    "anchor_id": "fig-4-3-42"
   },
   {
     "section": "4.3",
@@ -132,6 +117,6 @@
     "license": "本书原创插图",
     "license_url": "",
     "anchor_text": "原本相同的一对内容向量会算出截然不同的注意力分数",
-    "anchor_id": "fig-4-3-42"
+    "anchor_id": "fig-4-3-43"
   }
 ]

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="620" viewBox="0 0 1440 620" role="img" aria-labelledby="title desc">
+<title id="title">Kimi 家族架构演进路线：从全量 MLA 到 KDA 与稀疏全局层混合</title>
+<desc id="desc">展示 Kimi K2、Kimi Linear、Kimi K3 到 Kimi K3.1 Pro 四代模型的层型配比、历史保存方式与演进趋势。</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#163e3b"/>
+  </marker>
+</defs>
+<rect width="1440" height="620" fill="#f4f8f7"/>
+<g font-family="PingFang SC, Noto Sans CJK SC, sans-serif" fill="#163e3b">
+  <text x="44" y="56" font-size="34" font-weight="650">Kimi 家族架构演进：逐步压缩“翻全量历史”的层数与读取量</text>
+  <text x="44" y="96" font-size="22" fill="#3a5f5b">核心主线：用固定大小的 KDA 递推状态接管 3/4 层，只在关键全局层保留压缩历史（MLA）或稀疏检索（DSA）</text>
+
+  <!-- Stage 1: K2 (x=44, w=314, cx=201) -->
+  <rect x="44" y="136" width="314" height="350" rx="14" fill="#ffffff" stroke="#b6ceca" stroke-width="2"/>
+  <rect x="44" y="136" width="314" height="62" rx="14" fill="#fff0d9" stroke="#b6ceca" stroke-width="2"/>
+  <rect x="44" y="178" width="314" height="20" fill="#fff0d9"/>
+  <text x="201" y="177" font-size="27" font-weight="650" text-anchor="middle" fill="#97551f">Kimi K2</text>
+  <text x="201" y="232" font-size="20" font-weight="600" text-anchor="middle">主干：全层 MLA + MoE</text>
+  <rect x="64" y="254" width="274" height="44" rx="8" fill="#fff0d9" stroke="#d4a36a" stroke-width="1.5"/>
+  <text x="201" y="282" font-size="18" text-anchor="middle" fill="#97551f">100% 全局层（低秩压缩 KV）</text>
+  <text x="64" y="336" font-size="18" fill="#2d524e">• 每个位置各存一份压缩 KV</text>
+  <text x="64" y="370" font-size="18" fill="#2d524e">• 单独保留 RoPE 位置分量</text>
+  <text x="64" y="404" font-size="18" fill="#2d524e">• 配合 MoE 稀疏专家扩容</text>
+  <text x="201" y="458" font-size="17" font-weight="600" text-anchor="middle" fill="#97551f">瓶颈：所有层缓存仍随长度增长</text>
+
+  <!-- Arrow 1 -->
+  <line x1="364" y1="310" x2="384" y2="310" stroke="#163e3b" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2: Kimi Linear (x=390, w=314, cx=547) -->
+  <rect x="390" y="136" width="314" height="350" rx="14" fill="#ffffff" stroke="#b6ceca" stroke-width="2"/>
+  <rect x="390" y="136" width="314" height="62" rx="14" fill="#d9e9e4" stroke="#b6ceca" stroke-width="2"/>
+  <rect x="390" y="178" width="314" height="20" fill="#d9e9e4"/>
+  <text x="547" y="177" font-size="27" font-weight="650" text-anchor="middle">Kimi Linear</text>
+  <text x="547" y="232" font-size="20" font-weight="600" text-anchor="middle">主干：KDA + MLA 混合</text>
+  <rect x="410" y="254" width="194" height="44" rx="8" fill="#e3f1ed" stroke="#7fb3a8" stroke-width="1.5"/>
+  <text x="507" y="282" font-size="18" text-anchor="middle">3 层 KDA</text>
+  <rect x="610" y="254" width="74" height="44" rx="8" fill="#fff0d9" stroke="#d4a36a" stroke-width="1.5"/>
+  <text x="647" y="282" font-size="17" text-anchor="middle" fill="#97551f">1 MLA</text>
+  <text x="410" y="336" font-size="18" fill="#2d524e">• 引入逐通道衰减矩阵 KDA</text>
+  <text x="410" y="370" font-size="18" fill="#2d524e">• 消融验证 3:1 为甜点配比</text>
+  <text x="410" y="404" font-size="18" fill="#2d524e">• PPL：5.65 / 5.70 / 5.82</text>
+  <text x="547" y="458" font-size="17" font-weight="600" text-anchor="middle" fill="#163e3b">KDA 的单请求历史状态大小固定</text>
+
+  <!-- Arrow 2 -->
+  <line x1="710" y1="310" x2="730" y2="310" stroke="#163e3b" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3: K3 (x=736, w=314, cx=893) -->
+  <rect x="736" y="136" width="314" height="350" rx="14" fill="#ffffff" stroke="#b6ceca" stroke-width="2"/>
+  <rect x="736" y="136" width="314" height="62" rx="14" fill="#d9e9e4" stroke="#b6ceca" stroke-width="2"/>
+  <rect x="736" y="178" width="314" height="20" fill="#d9e9e4"/>
+  <text x="893" y="177" font-size="27" font-weight="650" text-anchor="middle">Kimi K3</text>
+  <text x="893" y="232" font-size="19" font-weight="600" text-anchor="middle">93 层：69 KDA + 24 MLA</text>
+  <rect x="756" y="254" width="186" height="44" rx="8" fill="#e3f1ed" stroke="#7fb3a8" stroke-width="1.5"/>
+  <text x="849" y="282" font-size="18" text-anchor="middle">69 × KDA</text>
+  <rect x="948" y="254" width="82" height="44" rx="8" fill="#fff0d9" stroke="#d4a36a" stroke-width="1.5"/>
+  <text x="989" y="282" font-size="17" text-anchor="middle" fill="#97551f">24 MLA</text>
+  <text x="756" y="336" font-size="18" fill="#2d524e">• 全局层升级 Gated MLA</text>
+  <text x="756" y="370" font-size="18" fill="#2d524e">• 层号 4, 8, …, 92, 93 为全局</text>
+  <text x="756" y="404" font-size="18" fill="#2d524e">• 92/93 连续两层全局检索</text>
+  <text x="893" y="458" font-size="17" font-weight="600" text-anchor="middle" fill="#97551f">注意：不可简单按 % 4 判层</text>
+
+  <!-- Arrow 3 -->
+  <line x1="1056" y1="310" x2="1076" y2="310" stroke="#163e3b" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4: K3.1 Pro (x=1082, w=314, cx=1239) -->
+  <rect x="1082" y="136" width="314" height="350" rx="14" fill="#ffffff" stroke="#b76925" stroke-width="2.5"/>
+  <rect x="1082" y="136" width="314" height="62" rx="14" fill="#fff0d9" stroke="#b76925" stroke-width="2.5"/>
+  <rect x="1082" y="178" width="314" height="20" fill="#fff0d9"/>
+  <text x="1239" y="177" font-size="27" font-weight="650" text-anchor="middle" fill="#97551f">Kimi K3.1 Pro</text>
+  <text x="1239" y="232" font-size="19" font-weight="600" text-anchor="middle">93 层：69 KDA + 24 DSA</text>
+  <rect x="1102" y="254" width="186" height="44" rx="8" fill="#e3f1ed" stroke="#7fb3a8" stroke-width="1.5"/>
+  <text x="1195" y="282" font-size="18" text-anchor="middle">69 × KDA</text>
+  <rect x="1294" y="254" width="82" height="44" rx="8" fill="#fff0d9" stroke="#b76925" stroke-width="1.5"/>
+  <text x="1335" y="282" font-size="17" text-anchor="middle" fill="#97551f">24 DSA</text>
+  <text x="1102" y="336" font-size="18" fill="#2d524e">• 24 槽换成 Gated DSA</text>
+  <text x="1102" y="370" font-size="18" fill="#2d524e">• 索引器 32 头 × 128 维</text>
+  <text x="1102" y="404" font-size="18" fill="#2d524e">• 每个查询最多选 2048 个位置</text>
+  <text x="1239" y="458" font-size="17" font-weight="600" text-anchor="middle" fill="#163e3b">按当前查询选择要读取的位置</text>
+
+  <!-- Bottom trend bar -->
+  <rect x="44" y="516" width="1352" height="68" rx="12" fill="#e3f1ed" stroke="#b6ceca" stroke-width="1.5"/>
+  <text x="720" y="558" font-size="22" font-weight="600" text-anchor="middle">演进主线：全量压缩 KV（K2）  →  3:1 线性+全局混合（Linear / K3）  →  线性 + 稀疏全局检索（K3.1 Pro）</text>
+</g>
+</svg>

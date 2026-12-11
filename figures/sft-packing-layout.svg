@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 896 258" role="img" aria-labelledby="title description">
+  <title id="title">两条短对话拼接后的物理位置、输入、位置编码与未移位标签对齐</title>
+  <desc id="description">样本 A 占物理位置 0 到 3，输入为午餐推荐、ASST、米粉、EOS；样本 B 占物理位置 4 到 8，输入为下雨怎么办、ASST、出门、带伞、EOS。位置 4 处 position_ids 重置为 0，未移位 labels 仅在两个回答及其 EOS 处保留目标 token，其余为 -100。</desc>
+  <style>
+    text { fill: #17372f; font: 14px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .label { font-weight: 650; font-size: 14px; }
+    .code { font-family: ui-monospace, Menlo, "PingFang SC", monospace; font-weight: 650; font-size: 13px; }
+    .center { text-anchor: middle; }
+    .muted { fill: #4e6059; }
+    .small { font-size: 12px; }
+    .accent { fill: #9a4a3a; font-weight: 700; }
+    .a { fill: #e7edf0; }
+    .b { fill: #d9ece2; }
+    .pos { fill: #fffefa; stroke: #d3dfd7; }
+    .pos-reset { fill: #fbece8; stroke: #c9897b; }
+    .ignored { fill: #e4e9e3; }
+    .target { fill: #cbe6d8; stroke: #7fb29a; }
+  </style>
+  <rect x="1" y="1" width="894" height="256" rx="10" fill="#f2f6f2" stroke="#c7d6cc"/>
+
+  <!-- Group headers -->
+  <text class="label center" x="291" y="28">样本 A（cu_seqlens: 0 → 4）</text>
+  <text class="label center" x="672" y="28">样本 B（cu_seqlens: 4 → 9）</text>
+  <line x1="130" y1="36" x2="452" y2="36" stroke="#8aa3b0" stroke-width="2"/>
+  <line x1="470" y1="36" x2="874" y2="36" stroke="#6aa38a" stroke-width="2"/>
+
+  <!-- Seam line between col 3 and col 4 -->
+  <path d="M461 18 V242" stroke="#839a8e" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- Row 1: Physical index -->
+  <text class="label" x="20" y="61">物理位置</text>
+  <text class="center muted code" x="168" y="61">0</text>
+  <text class="center muted code" x="250" y="61">1</text>
+  <text class="center muted code" x="332" y="61">2</text>
+  <text class="center muted code" x="414" y="61">3</text>
+  <text class="center muted code" x="508" y="61">4</text>
+  <text class="center muted code" x="590" y="61">5</text>
+  <text class="center muted code" x="672" y="61">6</text>
+  <text class="center muted code" x="754" y="61">7</text>
+  <text class="center muted code" x="836" y="61">8</text>
+
+  <!-- Row 2: input_ids -->
+  <text class="code" x="20" y="102">input_ids</text>
+  <rect class="a" x="130" y="78" width="76" height="36" rx="5"/>
+  <rect class="a" x="212" y="78" width="76" height="36" rx="5"/>
+  <rect class="a" x="294" y="78" width="76" height="36" rx="5"/>
+  <rect class="a" x="376" y="78" width="76" height="36" rx="5"/>
+  <rect class="b" x="470" y="78" width="76" height="36" rx="5"/>
+  <rect class="b" x="552" y="78" width="76" height="36" rx="5"/>
+  <rect class="b" x="634" y="78" width="76" height="36" rx="5"/>
+  <rect class="b" x="716" y="78" width="76" height="36" rx="5"/>
+  <rect class="b" x="798" y="78" width="76" height="36" rx="5"/>
+  <text class="code center" x="168" y="101">午餐推荐</text>
+  <text class="code center" x="250" y="101">ASST</text>
+  <text class="code center" x="332" y="101">米粉</text>
+  <text class="code center" x="414" y="101">EOS</text>
+  <text class="code center" x="508" y="101">下雨怎么办</text>
+  <text class="code center" x="590" y="101">ASST</text>
+  <text class="code center" x="672" y="101">出门</text>
+  <text class="code center" x="754" y="101">带伞</text>
+  <text class="code center" x="836" y="101">EOS</text>
+
+  <!-- Row 3: position_ids -->
+  <text class="code" x="20" y="156">position_ids</text>
+  <text class="small muted" x="20" y="171">样本内重置</text>
+  <rect class="pos" x="130" y="132" width="76" height="34" rx="5"/>
+  <rect class="pos" x="212" y="132" width="76" height="34" rx="5"/>
+  <rect class="pos" x="294" y="132" width="76" height="34" rx="5"/>
+  <rect class="pos" x="376" y="132" width="76" height="34" rx="5"/>
+  <rect class="pos-reset" x="470" y="132" width="76" height="34" rx="5"/>
+  <rect class="pos" x="552" y="132" width="76" height="34" rx="5"/>
+  <rect class="pos" x="634" y="132" width="76" height="34" rx="5"/>
+  <rect class="pos" x="716" y="132" width="76" height="34" rx="5"/>
+  <rect class="pos" x="798" y="132" width="76" height="34" rx="5"/>
+  <text class="code center" x="168" y="154">0</text>
+  <text class="code center" x="250" y="154">1</text>
+  <text class="code center" x="332" y="154">2</text>
+  <text class="code center" x="414" y="154">3</text>
+  <text class="code center accent" x="508" y="154">0（重置）</text>
+  <text class="code center" x="590" y="154">1</text>
+  <text class="code center" x="672" y="154">2</text>
+  <text class="code center" x="754" y="154">3</text>
+  <text class="code center" x="836" y="154">4</text>
+
+  <!-- Row 4: labels (unshifted) -->
+  <text class="code" x="20" y="212">labels</text>
+  <text class="small muted" x="20" y="227">未移位</text>
+  <rect class="ignored" x="130" y="190" width="76" height="36" rx="5"/>
+  <rect class="ignored" x="212" y="190" width="76" height="36" rx="5"/>
+  <rect class="target" x="294" y="190" width="76" height="36" rx="5"/>
+  <rect class="target" x="376" y="190" width="76" height="36" rx="5"/>
+  <rect class="ignored" x="470" y="190" width="76" height="36" rx="5"/>
+  <rect class="ignored" x="552" y="190" width="76" height="36" rx="5"/>
+  <rect class="target" x="634" y="190" width="76" height="36" rx="5"/>
+  <rect class="target" x="716" y="190" width="76" height="36" rx="5"/>
+  <rect class="target" x="798" y="190" width="76" height="36" rx="5"/>
+  <text class="code center muted" x="168" y="213">-100</text>
+  <text class="code center muted" x="250" y="213">-100</text>
+  <text class="code center" x="332" y="213">米粉</text>
+  <text class="code center" x="414" y="213">EOS</text>
+  <text class="code center muted" x="508" y="213">-100</text>
+  <text class="code center muted" x="590" y="213">-100</text>
+  <text class="code center" x="672" y="213">出门</text>
+  <text class="code center" x="754" y="213">带伞</text>
+  <text class="code center" x="836" y="213">EOS</text>
+</svg>

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 416" role="img" aria-labelledby="title desc">
+  <title id="title">启动失败与运行挂起排障：Rank × 阶段对齐矩阵与 BLOOM 评估挂起案例</title>
+  <desc id="desc">上半部分展示 4-Rank 作业按阶段（环境导入、建层建组、数据读取、前向计算、反向归约）对齐的日志矩阵：R0、R1、R3 停在反向 AllReduce 等待，只有按阶段拉齐才发现 R2 在数据读取阶段因文件缺失早已退出。下半部分总结公开案例 BLOOM-176B 2022-04-30 评估挂起：GPU 100% 空转却无 NCCL 超时，按 rank 抓取栈帧定位到 PyTorch DataLoader worker 锁死锁并复测修复。</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#225d4e"/>
+    </marker>
+  </defs>
+  <style>
+    text { font: 12.5px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17372f; }
+    .title { font-size: 16px; font-weight: 700; }
+    .head { font-size: 14px; font-weight: 700; }
+    .code { font-family: ui-monospace, Menlo, "PingFang SC", monospace; font-size: 11.5px; font-weight: 600; }
+    .small { font-size: 11.5px; fill: #4e6059; }
+    .center { text-anchor: middle; dominant-baseline: central; }
+    .green { fill: #225d4e; font-weight: 700; }
+    .amber { fill: #8c5a1f; font-weight: 700; }
+    .accent { fill: #9a4a3a; font-weight: 700; }
+    .panel { fill: #ffffff; stroke: #c2d4ca; stroke-width: 1.4; }
+    .ok { fill: #dfefe6; stroke: #5d947c; stroke-width: 1.2; }
+    .wait { fill: #fcf1df; stroke: #c08c47; stroke-width: 1.3; }
+    .fail { fill: #fbece8; stroke: #c9897b; stroke-width: 1.6; }
+    .skip { fill: #ecefed; stroke: #c2ccc7; stroke-width: 1.1; stroke-dasharray: 3 3; }
+    .box { fill: #edf3f5; stroke: #7697aa; stroke-width: 1.3; }
+    .edge { fill: none; stroke: #225d4e; stroke-width: 1.7; marker-end: url(#arr); }
+  </style>
+
+  <rect x="1" y="1" width="898" height="414" rx="10" fill="#f4f8f3" stroke="#c7d6cc"/>
+  <text class="title" x="24" y="29">启动失败与挂起定位：按 Rank × 阶段对齐日志，区分早退、死锁与通信错序</text>
+
+  <!-- Top Panel: 4-Rank Matrix -->
+  <rect class="panel" x="20" y="44" width="860" height="206" rx="8"/>
+  <text class="head" x="36" y="67">A. 教学 4-Rank 跨机排障矩阵（2 节点 × 2 卡）：为什么不能只看最后还在输出的 Rank 0</text>
+
+  <!-- Column headers -->
+  <text class="small center" x="86" y="92">进程 / 节点</text>
+  <text class="code center" x="210" y="92">1. 导入与版本</text>
+  <text class="code center" x="356" y="92">2. 建层与建组</text>
+  <text class="code center" x="502" y="92">3. 数据读取</text>
+  <text class="code center" x="648" y="92">4. 前向计算</text>
+  <text class="code center" x="794" y="92">5. 反向 AllReduce</text>
+
+  <!-- Row R0 -->
+  <text class="code" x="36" y="122">R0 (N0:G0)</text>
+  <rect class="ok" x="148" y="106" width="124" height="26" rx="4"/><text class="small center green" x="210" y="119">✓ 路径一致</text>
+  <rect class="ok" x="294" y="106" width="124" height="26" rx="4"/><text class="small center green" x="356" y="119">✓ 建组完成</text>
+  <rect class="ok" x="440" y="106" width="124" height="26" rx="4"/><text class="small center green" x="502" y="119">✓ 读入 Batch 0</text>
+  <rect class="ok" x="586" y="106" width="124" height="26" rx="4"/><text class="small center green" x="648" y="119">✓ Forward 完成</text>
+  <rect class="wait" x="732" y="106" width="124" height="26" rx="4"/><text class="small center amber" x="794" y="119">⏳ 等 R2 超时</text>
+
+  <!-- Row R1 -->
+  <text class="code" x="36" y="156">R1 (N0:G1)</text>
+  <rect class="ok" x="148" y="140" width="124" height="26" rx="4"/><text class="small center green" x="210" y="153">✓ 路径一致</text>
+  <rect class="ok" x="294" y="140" width="124" height="26" rx="4"/><text class="small center green" x="356" y="153">✓ 建组完成</text>
+  <rect class="ok" x="440" y="140" width="124" height="26" rx="4"/><text class="small center green" x="502" y="153">✓ 读入 Batch 0</text>
+  <rect class="ok" x="586" y="140" width="124" height="26" rx="4"/><text class="small center green" x="648" y="153">✓ Forward 完成</text>
+  <rect class="wait" x="732" y="140" width="124" height="26" rx="4"/><text class="small center amber" x="794" y="153">⏳ 同步等待</text>
+
+  <!-- Row R2 (Root Cause!) -->
+  <text class="code accent" x="36" y="190">R2 (N1:G0)★</text>
+  <rect class="ok" x="148" y="174" width="124" height="26" rx="4"/><text class="small center green" x="210" y="187">✓ 路径一致</text>
+  <rect class="ok" x="294" y="174" width="124" height="26" rx="4"/><text class="small center green" x="356" y="187">✓ 建组完成</text>
+  <rect class="fail" x="440" y="174" width="124" height="26" rx="4"/><text class="small center accent" x="502" y="187">✗ 缺样本文件退出</text>
+  <rect class="skip" x="586" y="174" width="124" height="26" rx="4"/><text class="small center" x="648" y="187">— 未到达 —</text>
+  <rect class="skip" x="732" y="174" width="124" height="26" rx="4"/><text class="small center" x="794" y="187">— 缺席归约 —</text>
+
+  <!-- Row R3 -->
+  <text class="code" x="36" y="224">R3 (N1:G1)</text>
+  <rect class="ok" x="148" y="208" width="124" height="26" rx="4"/><text class="small center green" x="210" y="221">✓ 路径一致</text>
+  <rect class="ok" x="294" y="208" width="124" height="26" rx="4"/><text class="small center green" x="356" y="221">✓ 建组完成</text>
+  <rect class="ok" x="440" y="208" width="124" height="26" rx="4"/><text class="small center green" x="502" y="221">✓ 读入 Batch 0</text>
+  <rect class="ok" x="586" y="208" width="124" height="26" rx="4"/><text class="small center green" x="648" y="221">✓ Forward 完成</text>
+  <rect class="wait" x="732" y="208" width="124" height="26" rx="4"/><text class="small center amber" x="794" y="221">⏳ 同步等待</text>
+
+  <!-- Bottom Panel: BLOOM Real Hang Case -->
+  <rect class="panel" x="20" y="262" width="860" height="136" rx="8"/>
+  <text class="head accent" x="36" y="285">B. 公开真实案例 · BLOOM-176B 评估挂起（2022-04-30 首现 → 05-18 复现定因）</text>
+
+  <rect class="fail" x="36" y="300" width="194" height="82" rx="6"/>
+  <text class="code accent center" x="133" y="317">1. 04-30 首现（45k 步）</text>
+  <text class="small" x="46" y="337">• 评估阶段卡死，GPU 维持</text>
+  <text class="small" x="46" y="354">  100% 空转且无 NCCL 超时</text>
+  <text class="small" x="46" y="370">• 当轮先暂停恢复并保留栈</text>
+
+  <path class="edge" d="M230 341 H254"/>
+
+  <rect class="box" x="256" y="300" width="204" height="82" rx="6"/>
+  <text class="code center" x="358" y="317">2. 05-18 复现抓各 Rank 栈</text>
+  <text class="small" x="266" y="337">• 区分“谁在等集合通信”与</text>
+  <text class="small" x="266" y="354">  “谁卡在主机数据加载端”</text>
+  <text class="small" x="266" y="370">• 避免用不准的跨机时钟猜先后</text>
+
+  <path class="edge" d="M460 341 H484"/>
+
+  <rect class="wait" x="486" y="300" width="190" height="82" rx="6"/>
+  <text class="code amber center" x="581" y="317">3. 根因定界</text>
+  <text class="small" x="496" y="337">• 追到 PyTorch DataLoader</text>
+  <text class="small" x="496" y="354">  已知多进程锁死锁缺陷</text>
+  <text class="small" x="496" y="370">  (pytorch/pytorch#25158)</text>
+
+  <path class="edge" d="M676 341 H700"/>
+
+  <rect class="ok" x="702" y="300" width="162" height="82" rx="6"/>
+  <text class="code green center" x="783" y="317">4. 规避与复测</text>
+  <text class="small" x="712" y="337">• 验证集 DataLoader 设</text>
+  <text class="small" x="712" y="354">  num_workers=0 绕过锁</text>
+  <text class="small" x="712" y="370">• 重跑评估全员顺利通过</text>
+</svg>
