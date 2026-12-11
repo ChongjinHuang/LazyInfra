@@ -57,8 +57,6 @@ main{min-width:0}
 .book-plate .plate-image{display:block;text-align:center;cursor:zoom-in}
 .reader .book-plate img{margin:0 auto;width:auto;height:auto;max-width:100%;max-height:38rem;object-fit:contain;background:white}
 .reader img[src="https://arxiv.org/html/2106.09685v2/figure1.svg"] { width: auto; }
-.reader #fig-2-6-3 .plate-image{overflow-x:auto;text-align:left;-webkit-overflow-scrolling:touch}
-.reader #fig-2-6-3 img{display:block;width:1200px;min-width:1200px;max-width:none;max-height:none;height:auto;margin:0}
 .book-plate figcaption,.frontispiece figcaption{font:.91rem/1.75 var(--sans);color:#4a4841;max-width:47rem;border-bottom:1px solid var(--line);margin:.65rem auto 0;padding:.45rem 0 .65rem}
 .book-plate figcaption b{color:var(--teal);font-weight:650}
 .book-plate figcaption small{display:block;color:var(--muted);font-size:.78rem;line-height:1.55;margin-top:.25rem}
@@ -95,6 +93,8 @@ dialog{background:var(--paper);border:1px solid var(--line);color:var(--ink)}
   .side .book-menu-mobile summary{font:.96rem var(--serif)}
 }
 @media(max-width:540px){
+  .reader :is(#topic-15-1,#topic-15-2) .table-wrap table{min-width:0}
+  .reader :is(#topic-15-1,#topic-15-2) :is(th,td){padding:.4rem .5rem}
   .titlepage{grid-template-columns:1fr;padding:1rem 0;gap:1rem}
   .frontispiece{max-width:26rem}.titlepage h1 br{display:none}.titlepage h1{font-size:2.8rem}
   .chapter-grid a{grid-template-columns:1fr;gap:.15rem}.backmatter ul{columns:1}
