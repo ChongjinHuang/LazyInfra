@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 368" role="img" aria-labelledby="title desc">
+  <title id="title">为什么同时监控 TPOT 与 P95 ITL：50 个输出间隔的均值与分位对照</title>
+  <desc id="desc">左侧按时间顺序展示单条请求生成的 50 个相邻输出间隔，其中 47 次为 20 ms 流畅输出，中间穿插 3 次 180 ms 卡顿。右侧将这 50 个间隔升序排列，展示请求级算术平均 TPOT 仅 29.6 ms（低于 35 ms 门槛，容易漏报），而间隔级第 48 位（P95 ITL）直接为 180 ms，准确暴露流式停顿。</desc>
+  <style>
+    text { font: 13px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17372f; }
+    .title { font-size: 16px; font-weight: 700; }
+    .head { font-size: 14px; font-weight: 700; }
+    .code { font-family: ui-monospace, Menlo, "PingFang SC", monospace; font-size: 12px; font-weight: 600; }
+    .small { font-size: 12px; fill: #4e6059; }
+    .center { text-anchor: middle; dominant-baseline: central; }
+    .accent { fill: #9a4a3a; font-weight: 700; }
+    .green { fill: #225d4e; font-weight: 700; }
+    .amber { fill: #8c5a1f; font-weight: 700; }
+    .panel { fill: #ffffff; stroke: #c2d4ca; stroke-width: 1.3; }
+    .smooth { fill: #97c7b0; stroke: #5f9a81; stroke-width: 0.8; }
+    .spike { fill: #e39d8d; stroke: #9a4a3a; stroke-width: 1.1; }
+    .axis { stroke: #9fb3a8; stroke-width: 1.2; }
+    .grid { stroke: #e3ebe6; stroke-width: 1; }
+    .slo { stroke: #8c5a1f; stroke-width: 1.6; stroke-dasharray: 4 3; }
+    .p95line { stroke: #9a4a3a; stroke-width: 1.6; stroke-dasharray: 4 3; }
+  </style>
+
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="878" height="366" rx="10" fill="#f4f8f3" stroke="#c7d6cc"/>
+  <text class="title" x="24" y="30">TPOT 与 P95 ITL 对照：50 个输出间隔的均值与分位</text>
+
+  <!-- Legend -->
+  <rect class="smooth" x="598" y="15" width="16" height="14" rx="3"/>
+  <text class="small" x="619" y="26">流畅间隔 (20 ms)</text>
+  <rect class="spike" x="734" y="15" width="16" height="14" rx="3"/>
+  <text class="small" x="755" y="26">卡顿尖峰 (180 ms)</text>
+
+  <!-- Left Panel: Chronological Timeline (50 intervals) -->
+  <rect class="panel" x="20" y="48" width="424" height="282" rx="8"/>
+  <text class="head" x="36" y="72">① 时间顺序视图（单请求 51 个 token → 50 个间隔）</text>
+
+  <!-- Chart area: x=68..424 (356px -> 50 bars * 7px = 350px), y_base=244, scale 0.7 px/ms (200ms=140px -> y_top=104) -->
+  <line class="grid" x1="68" y1="118" x2="424" y2="118"/>
+  <line class="grid" x1="68" y1="174" x2="424" y2="174"/>
+  <line class="axis" x1="68" y1="98" x2="68" y2="244"/>
+  <line class="axis" x1="68" y1="244" x2="424" y2="244"/>
+  <text class="small" x="30" y="122">180ms</text>
+  <text class="small" x="30" y="178">100ms</text>
+  <text class="small" x="48" y="248">0</text>
+
+  <!-- SLO 35ms line (y = 244 - 24.5 = 219.5) -->
+  <line class="slo" x1="68" y1="219" x2="424" y2="219"/>
+  <text class="small amber" x="76" y="211">门槛 35 ms</text>
+
+  <!-- 47 smooth bars (20 ms -> height 14px, y=230) represented as clean contiguous segments + 3 spikes at #14, #28, #41 -->
+  <!-- Segment 1: bars 1..13 (x=72..163) -->
+  <rect class="smooth" x="72" y="230" width="90" height="14" rx="2"/>
+  <!-- Spike 1: bar 14 (x=164) -->
+  <rect class="spike" x="164" y="118" width="8" height="126" rx="2"/>
+  <!-- Segment 2: bars 15..27 (x=174..264) -->
+  <rect class="smooth" x="174" y="230" width="90" height="14" rx="2"/>
+  <!-- Spike 2: bar 28 (x=266) -->
+  <rect class="spike" x="266" y="118" width="8" height="126" rx="2"/>
+  <!-- Segment 3: bars 29..40 (x=276..359) -->
+  <rect class="smooth" x="276" y="230" width="83" height="14" rx="2"/>
+  <!-- Spike 3: bar 41 (x=361) -->
+  <rect class="spike" x="361" y="118" width="8" height="126" rx="2"/>
+  <!-- Segment 4: bars 42..50 (x=371..422) -->
+  <rect class="smooth" x="371" y="230" width="51" height="14" rx="2"/>
+
+  <!-- Callout badge for 3 stalls -->
+  <rect x="148" y="88" width="242" height="24" rx="5" fill="#fbece8" stroke="#c9897b"/>
+  <text class="code accent center" x="269" y="100">3 次被长请求打断，每次停顿 180 ms</text>
+
+  <text class="small" x="72" y="261">第 1 步</text>
+  <text class="small center" x="246" y="261">生成时间顺序 →</text>
+  <text class="small" x="380" y="261">第 50 步</text>
+
+  <!-- Left Bottom Summary -->
+  <rect x="36" y="274" width="392" height="44" rx="6" fill="#edf4f0" stroke="#9ec0b0"/>
+  <text class="code green center" x="232" y="289">请求级 TPOT = (47×20 + 3×180) / 50 = 29.6 ms</text>
+  <text class="small center" x="232" y="307">均值被 47 次流畅间隔摊薄，在 35 ms 门槛下会被判为达标</text>
+
+  <!-- Right Panel: Sorted Rank View (P95 ITL) -->
+  <rect class="panel" x="460" y="48" width="400" height="282" rx="8"/>
+  <text class="head" x="476" y="72">② 升序排序视图（间隔级样本池，M = 50）</text>
+
+  <!-- Chart area: x=508..838 (330px), y_base=244 -->
+  <line class="grid" x1="508" y1="118" x2="838" y2="118"/>
+  <line class="grid" x1="508" y1="174" x2="838" y2="174"/>
+  <line class="axis" x1="508" y1="98" x2="508" y2="244"/>
+  <line class="axis" x1="508" y1="244" x2="838" y2="244"/>
+  <text class="small" x="470" y="122">180ms</text>
+  <text class="small" x="470" y="178">100ms</text>
+  <text class="small" x="488" y="248">0</text>
+
+  <!-- Sorted bars: #1..#47 smooth (x=514..784, width 270px), #48, #49, #50 spikes (x=788, 804, 820) -->
+  <rect class="smooth" x="514" y="230" width="270" height="14" rx="2"/>
+  <text class="small green center" x="649" y="218">前 47 个间隔均为 20 ms（占 94%）</text>
+
+  <rect class="spike" x="788" y="118" width="13" height="126" rx="2"/>
+  <rect class="spike" x="804" y="118" width="13" height="126" rx="2"/>
+  <rect class="spike" x="820" y="118" width="13" height="126" rx="2"/>
+
+  <!-- P95 Rank Line at #48 (x=794) -->
+  <line class="p95line" x1="794" y1="92" x2="794" y2="246"/>
+  <rect x="556" y="88" width="224" height="44" rx="6" fill="#fbece8" stroke="#c9897b"/>
+  <text class="code accent center" x="668" y="103">P95 位次：⌈0.95 × 50⌉ = 第 48 位</text>
+  <text class="code accent center" x="668" y="121">P95 ITL = x_(48) = 180 ms</text>
+
+  <text class="small" x="514" y="261">第 1 位</text>
+  <text class="small center" x="652" y="261">按耗时升序排列 →</text>
+  <text class="small accent" x="780" y="261">#48–50</text>
+
+  <!-- Right Bottom Summary -->
+  <rect x="476" y="274" width="368" height="44" rx="6" fill="#fbece8" stroke="#c9897b"/>
+  <text class="code accent center" x="660" y="289">间隔级 P95 ITL = 180 ms（仅 6% 卡顿即触发）</text>
+  <text class="small center" x="660" y="307">第 48、49、50 位全是 180 ms，准确暴露流式停顿体验</text>
+
+  <!-- Footer Note -->
+  <text class="small" x="24" y="352">TTFT、TPOT、E2EL 按请求统计，ITL 按相邻输出间隔统计；监控流式卡顿须在 TPOT 之外单独跟踪 P95 / P99 ITL。</text>
+</svg>

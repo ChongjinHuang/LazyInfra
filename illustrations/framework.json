@@ -139,19 +139,6 @@
     "anchor_id": "fig-1-7-2"
   },
   {
-    "section": "24.1",
-    "heading": "权重转换的反例",
-    "file": "pytorch-distributed-fsdp_tp.webp",
-    "caption": "图里不同并行维度作用于不同方向。加载权重时应先确认目标 rank 在两个轴上的坐标，再决定应取逻辑权重的哪一段。",
-    "source": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/_static/img/distributed/fsdp_tp.png",
-    "author": "PyTorch Tutorials 贡献者",
-    "license": "BSD 3-Clause",
-    "license_url": "https://github.com/pytorch/tutorials/blob/5277794075fd393cf24f139ac978f96bc06b5aa3/LICENSE",
-    "method": "source",
-    "anchor_text": "根据两个轴上的坐标定位权重切片",
-    "anchor_id": "fig-8-2-3"
-  },
-  {
     "section": "8.1",
     "heading": "分片词表交叉熵的归约",
     "file": "pytorch-distributed-loss_parallel.webp",

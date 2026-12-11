@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" role="img" aria-labelledby="title desc">
+  <title id="title">缓存感知路由架构与 TTFT 三路成本比价</title>
+  <desc id="desc">请求到达缓存感知路由器，路由器结合全局前缀索引树与实时乐观负载表，比较三种路径的预计 TTFT：路径一送往热点副本 A 就地命中 48 块但需排队 140 ms，合计 202.5 ms；路径二送往空闲副本 B 全量重算 64 块，合计 260 ms；路径三送往空闲副本 B 并经高速网络拉取 A 上已缓存的 48 块 KV，合计 85.5 ms。</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#225d4e"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#9a4a3a"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#3a6073"/>
+    </marker>
+  </defs>
+  <style>
+    text { font: 13px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17372f; }
+    .title { font-size: 16px; font-weight: 700; }
+    .head { font-size: 14px; font-weight: 700; }
+    .code { font-family: ui-monospace, Menlo, "PingFang SC", monospace; font-size: 12px; font-weight: 600; }
+    .small { font-size: 12px; fill: #4e6059; }
+    .center { text-anchor: middle; dominant-baseline: central; }
+    .accent { fill: #9a4a3a; font-weight: 700; }
+    .green { fill: #225d4e; font-weight: 700; }
+    .blue { fill: #2f5568; font-weight: 700; }
+    .card { fill: #ffffff; stroke: #b7ccc1; stroke-width: 1.4; }
+    .router { fill: #e3f0e8; stroke: #5d947c; stroke-width: 1.6; }
+    .hot { fill: #fbece8; stroke: #c9897b; stroke-width: 1.5; }
+    .cold { fill: #e7eff3; stroke: #7697aa; stroke-width: 1.5; }
+    .edge { fill: none; stroke: #225d4e; stroke-width: 1.8; marker-end: url(#arr); }
+    .edge-dash { fill: none; stroke: #3a6073; stroke-width: 1.8; stroke-dasharray: 5 4; marker-end: url(#arr-b); }
+  </style>
+
+  <rect x="1" y="1" width="878" height="388" rx="10" fill="#f4f8f3" stroke="#c7d6cc"/>
+  <text class="title" x="24" y="30">缓存感知路由：在同一张 TTFT 账本上权衡排队、未命中重算与 KV 搬运</text>
+
+  <!-- Incoming Request -->
+  <rect class="card" x="24" y="128" width="152" height="96" rx="8"/>
+  <text class="head center" x="100" y="150">新到达请求</text>
+  <text class="code center" x="100" y="174">L_in = 4096 tok</text>
+  <text class="small center" x="100" y="194">切为 64 个 KV 块</text>
+  <text class="small center" x="100" y="211">前 48 块为共享前缀</text>
+
+  <path class="edge" d="M176 176 H214"/>
+
+  <!-- Router Box -->
+  <rect class="router" x="216" y="54" width="234" height="244" rx="10"/>
+  <text class="head center" x="333" y="76">KV Cache-Aware 路由器</text>
+
+  <rect class="card" x="232" y="92" width="202" height="58" rx="6"/>
+  <text class="code center" x="333" y="110">1. 全局前缀树索引</text>
+  <text class="small center" x="333" y="132">副本 A 命中 48/64｜副本 B 命中 0/64</text>
+
+  <rect class="card" x="232" y="160" width="202" height="58" rx="6"/>
+  <text class="code center" x="333" y="178">2. 乐观实时负载表</text>
+  <text class="small center" x="333" y="198">待处理 Prefill + 活跃 Decode KV</text>
+  <text class="small center" x="333" y="211">（派发瞬间记账，避免陈旧快照惊群）</text>
+
+  <rect class="card" x="232" y="228" width="202" height="56" rx="6"/>
+  <text class="code center" x="333" y="246">3. TTFT / 综合代价打分</text>
+  <text class="small center" x="333" y="266">W_queue + T_prefill(未命中) + T_xfer</text>
+
+  <!-- Paths to Replicas -->
+  <path class="edge" d="M450 116 H500"/>
+  <path class="edge" d="M450 246 H500"/>
+
+  <!-- Replica A (Hot) -->
+  <rect class="hot" x="502" y="54" width="356" height="124" rx="8"/>
+  <text class="head accent" x="516" y="76">副本 A（热点副本 · 命中 48 块）</text>
+  <text class="small" x="516" y="96">已缓存 3072 tok KV (960 MiB)；排队 W_A = 140 ms</text>
+  <rect class="card" x="516" y="108" width="328" height="56" rx="6"/>
+  <text class="code" x="528" y="128">选项 ① 就地复用：140 + 62.5 = 202.5 ms</text>
+  <text class="small" x="528" y="148">若 W_A &gt; 197.5 ms，就地复用反而慢于去 B 全算</text>
+
+  <!-- KV Transfer arrow between A and B -->
+  <path class="edge-dash" d="M680 178 V212"/>
+  <rect x="690" y="182" width="166" height="24" rx="4" fill="#eef4f7" stroke="#8aa8ba"/>
+  <text class="code blue center" x="773" y="194">NIXL/RDMA 搬运 48 块</text>
+
+  <!-- Replica B (Cold) -->
+  <rect class="cold" x="502" y="214" width="356" height="148" rx="8"/>
+  <text class="head blue" x="516" y="236">副本 B（空闲副本 · 命中 0 块）</text>
+  <text class="small" x="516" y="256">无前缀命中；当前队列轻 W_B = 10 ms，显存宽裕</text>
+  <rect class="card" x="516" y="266" width="328" height="38" rx="6"/>
+  <text class="code" x="528" y="289">选项 ② 本地全算：10 + 250 = 260.0 ms</text>
+  <rect x="516" y="310" width="328" height="42" rx="6" fill="#d9ece2" stroke="#5f9a81"/>
+  <text class="code green" x="528" y="327">选项 ③ 拉取 KV+补算：10+13+62.5 = 85.5 ms</text>
+  <text class="small" x="528" y="343">前提：检索+传输+装载+排队 &lt; 省下的 187.5 ms</text>
+
+  <!-- Feedback event arrow bottom -->
+  <path class="edge-dash" d="M502 332 H333 V300"/>
+  <text class="small blue" x="342" y="350">KV 块创建 / 驱逐事件与完成回执</text>
+
+  <text class="small" x="24" y="376">注：基于 70B BF16 TP=4 参照实例（64 块全量 Prefill 250 ms，4 路并行 RDMA 有效 120 GB/s）；真实集群还须把活跃 Decode 负荷计入路由代价。</text>
+</svg>

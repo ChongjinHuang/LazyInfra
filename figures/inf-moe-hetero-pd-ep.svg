@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 416" role="img" aria-labelledby="title desc">
+  <title id="title">超大规模 MoE 推理架构：P/D 分离与异构 EP 拓扑及容量回灌</title>
+  <desc id="desc">左侧展示 Prefill 实例池采用较小 EP 域（如机内 EP=8）与 DeepEP Normal 高吞吐路径，将专家通信留在机内 NVLink；中间展示阶段间 KV 交接通道，借助 MLA 或 FP8 压缩与逐层流水单向发送 KV；右侧展示 Decode 实例池采用跨机大 EP 域（如 EP=32/64/128）、节点内 DP Attention、DeepEP Low-Latency IBGDA 路径与 EPLB 动态冗余热专家；底部展示两端实测服务率统一回代 §16.3 四步容量规划流程。</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#225d4e"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#a86d28"/>
+    </marker>
+  </defs>
+  <style>
+    text { font: 13px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17372f; }
+    .title { font-size: 16px; font-weight: 700; }
+    .head { font-size: 14px; font-weight: 700; }
+    .code { font-family: ui-monospace, Menlo, "PingFang SC", monospace; font-size: 12px; font-weight: 600; }
+    .small { font-size: 12px; fill: #4e6059; }
+    .center { text-anchor: middle; dominant-baseline: central; }
+    .accent { fill: #9a4a3a; font-weight: 700; }
+    .green { fill: #225d4e; font-weight: 700; }
+    .amber { fill: #8c5a1f; font-weight: 700; }
+    .blue { fill: #2f5568; font-weight: 700; }
+    .panel { fill: #ffffff; stroke: #c2d4ca; stroke-width: 1.3; }
+    .p-head { fill: #fcf1df; stroke: #c08c47; stroke-width: 1.4; }
+    .d-head { fill: #dfefe6; stroke: #5f9a81; stroke-width: 1.4; }
+    .xfer { fill: #fbece8; stroke: #c9897b; stroke-width: 1.4; }
+    .subcard { fill: #f7faf8; stroke: #c9d9d0; stroke-width: 1.1; }
+    .edge-o { fill: none; stroke: #a86d28; stroke-width: 2; marker-end: url(#arr-o); }
+    .edge { fill: none; stroke: #225d4e; stroke-width: 1.8; marker-end: url(#arr); }
+  </style>
+
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="878" height="414" rx="10" fill="#f4f8f3" stroke="#c7d6cc"/>
+  <text class="title" x="24" y="30">超大规模 MoE 部署：P/D 分离 + 异构 EP 拓扑与容量回灌</text>
+
+  <!-- Left Column: Prefill Pool -->
+  <rect class="panel" x="20" y="48" width="318" height="270" rx="8"/>
+  <rect class="p-head" x="20" y="48" width="318" height="36" rx="8"/>
+  <text class="head amber center" x="179" y="66">Prefill 池：小 EP 域 + Normal 路径</text>
+
+  <rect class="subcard" x="34" y="96" width="290" height="46" rx="6"/>
+  <text class="code amber" x="46" y="113">典型拓扑：机内 EP=8（或小多机域）</text>
+  <text class="small" x="46" y="131">单步数千 token，已能饱和专家 Grouped GEMM</text>
+
+  <rect class="subcard" x="34" y="150" width="290" height="48" rx="6"/>
+  <text class="code" x="46" y="167">通信路径：DeepEP Normal（高吞吐）</text>
+  <text class="small" x="46" y="185">尽量将专家通信留在机内 NVLink，避开跨机拥塞</text>
+
+  <rect class="subcard" x="34" y="206" width="290" height="48" rx="6"/>
+  <text class="code" x="46" y="223">核心目标：压低 TTFT 与单步计算延迟</text>
+  <text class="small" x="46" y="241">减少跨机木桶等待与热专家长尾拖累</text>
+
+  <rect x="34" y="264" width="290" height="40" rx="6" fill="#fcf1df" stroke="#c08c47"/>
+  <text class="code amber center" x="179" y="278">输出实测 P 服务率 μ_P^MoE</text>
+  <text class="small center" x="179" y="294">含 60 层累计暴露 Δt_P,ep</text>
+
+  <!-- Arrow P -> KV Handoff -->
+  <path class="edge-o" d="M338 182 H362"/>
+
+  <!-- Center Column: Stage-to-Stage KV Handoff -->
+  <rect class="xfer" x="364" y="96" width="152" height="174" rx="8"/>
+  <text class="head accent center" x="440" y="120">阶段间 KV 交接</text>
+  <text class="small center" x="440" y="144">每条请求仅 1 次</text>
+  <rect x="376" y="158" width="128" height="46" rx="5" fill="#ffffff" stroke="#d9aba0"/>
+  <text class="code accent center" x="440" y="173">MLA / FP8 减载</text>
+  <text class="small center" x="440" y="191">34–69 KiB/token</text>
+  <rect x="376" y="212" width="128" height="44" rx="5" fill="#ffffff" stroke="#d9aba0"/>
+  <text class="code center" x="440" y="227">逐层异步流水</text>
+  <text class="small center" x="440" y="244">同域 RDMA 约束</text>
+
+  <!-- Arrow KV Handoff -> D -->
+  <path class="edge-o" d="M516 182 H540"/>
+
+  <!-- Right Column: Decode Pool -->
+  <rect class="panel" x="542" y="48" width="318" height="270" rx="8"/>
+  <rect class="d-head" x="542" y="48" width="318" height="36" rx="8"/>
+  <text class="head green center" x="701" y="66">Decode 池：大跨机 EP + Low-Latency</text>
+
+  <rect class="subcard" x="556" y="96" width="290" height="46" rx="6"/>
+  <text class="code green" x="568" y="113">典型拓扑：跨机 EP=32 / 64 / 128</text>
+  <text class="small" x="568" y="131">装入 256 专家权重，聚合大并发填满稀疏 GEMM</text>
+
+  <rect class="subcard" x="556" y="150" width="290" height="48" rx="6"/>
+  <text class="code" x="568" y="167">节点内 DP Attention + 全局 EP 聚合</text>
+  <text class="small" x="568" y="185">各卡独立算本地注意力与 KV，MoE 层全网路由</text>
+
+  <rect class="subcard" x="556" y="206" width="290" height="48" rx="6"/>
+  <text class="code" x="568" y="223">Low-Latency (IBGDA) + 双微批 + EPLB</text>
+  <text class="small" x="568" y="241">压低启动延迟 α，用冗余热专家摊平木桶短板</text>
+
+  <rect x="556" y="264" width="290" height="40" rx="6" fill="#dfefe6" stroke="#5f9a81"/>
+  <text class="code green center" x="701" y="278">输出实测 D 服务率 μ_D^MoE</text>
+  <text class="small center" x="701" y="294">压低每层 Δt_D,ep，守住 TPOT 与 ITL</text>
+
+  <!-- Feedback Arrows Down -->
+  <path class="edge" d="M179 318 V334"/>
+  <path class="edge" d="M440 270 V334"/>
+  <path class="edge" d="M701 318 V334"/>
+
+  <!-- Bottom Capacity Planning Synthesis Bar -->
+  <rect x="20" y="336" width="840" height="46" rx="8" fill="#edf4f0" stroke="#9ec0b0"/>
+  <text class="code green center" x="440" y="352">统一回代 §16.3 四步容量规划流程</text>
+  <text class="small center" x="440" y="370">以实测 μ_P^MoE、μ_D^MoE 与真实 b_tok 计算 N_P : N_D 配比 → 核对 D 端 KV 显存 → 核对 P→D 链路带宽</text>
+
+  <!-- Footer Note -->
+  <text class="small" x="24" y="402">超大 MoE 架构下，P 端与 D 端的并行规模和通信原语诉求完全不同；通过异构拓扑各自优化，再统一回到容量规划核算总预算。</text>
+</svg>

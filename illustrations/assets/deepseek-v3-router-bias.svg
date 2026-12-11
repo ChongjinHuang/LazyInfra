@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="440" viewBox="0 0 1160 440" role="img">
+  <title>V3 路由偏置：选路与加权两条支路分离</title>
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#163e3b"/>
+    </marker>
+    <style>
+      .t-title { font-family: 'PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #163e3b; font-size: 24px; font-weight: 700; }
+      .t-sub { font-family: 'PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #3b5e59; font-size: 14.5px; }
+      .t-h { font-family: 'PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #163e3b; font-size: 15.5px; font-weight: 700; }
+      .t-b { font-family: 'PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #234742; font-size: 13.5px; }
+      .t-code { font-family: 'SFMono-Regular',Menlo,Consolas,monospace; fill: #163e3b; font-size: 13.5px; font-weight: 600; }
+      .t-warn { font-family: 'PingFang SC','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif; fill: #8a4b08; font-size: 13.5px; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect width="1160" height="440" rx="18" fill="#f4f8f7"/>
+  <text x="36" y="44" class="t-title">V3 无辅助 Loss 均衡：选路加偏置，合成用原分</text>
+  <text x="36" y="68" class="t-sub">3 个候选专家 (E0, E1, E2) 取 Top-2；路由偏置 b 只用来把过载专家往后压，绝不污染最终的输出加权。</text>
+
+  <!-- Input Card -->
+  <rect x="36" y="102" width="248" height="236" rx="12" fill="#ffffff" stroke="#b8d4cc" stroke-width="1.5"/>
+  <text x="56" y="132" class="t-h">1. 门控输出与负载偏置</text>
+  <rect x="56" y="148" width="208" height="72" rx="8" fill="#e3f1ed"/>
+  <text x="68" y="172" class="t-b">原始亲和分 s (语义匹配):</text>
+  <text x="68" y="198" class="t-code">[0.8,  0.7,  0.4]</text>
+  <text x="68" y="213" class="t-sub" style="font-size:12px"> E0    E1    E2</text>
+
+  <rect x="56" y="236" width="208" height="72" rx="8" fill="#fff0d9"/>
+  <text x="68" y="260" class="t-b">负载偏置 b (动态防过载):</text>
+  <text x="68" y="286" class="t-code">[0.0, -0.4, +0.1]</text>
+  <text x="68" y="301" class="t-sub" style="font-size:12px"> E1 过载被压低</text>
+
+  <!-- Top Branch: Selection -->
+  <line x1="284" y1="168" x2="340" y2="148" stroke="#163e3b" stroke-width="2" marker-end="url(#arr2)"/>
+  <line x1="284" y1="268" x2="340" y2="168" stroke="#163e3b" stroke-width="2" marker-end="url(#arr2)"/>
+
+  <rect x="346" y="102" width="340" height="120" rx="12" fill="#fff0d9" stroke="#d9a86c" stroke-width="1.5"/>
+  <text x="366" y="130" class="t-h">2A. 选路支路：用修正分 s + b 取 Top-2</text>
+  <text x="366" y="158" class="t-code">s + b = [0.8, 0.3, 0.5]</text>
+  <text x="366" y="184" class="t-b">排序后入选：<tspan font-weight="700">E0 (0.8)</tspan> 与 <tspan font-weight="700">E2 (0.5)</tspan></text>
+  <text x="366" y="206" class="t-sub" style="font-size:12.5px">E1 虽然原分 0.7 更高，但因过载偏置被暂时让出</text>
+
+  <!-- Bottom Branch: Combine Weights -->
+  <line x1="284" y1="196" x2="340" y2="286" stroke="#163e3b" stroke-width="2" marker-end="url(#arr2)"/>
+
+  <rect x="346" y="242" width="340" height="120" rx="12" fill="#e3f1ed" stroke="#8eb9ad" stroke-width="1.5"/>
+  <text x="366" y="270" class="t-h">2B. 赋权支路：只取入选者的原始分 s</text>
+  <text x="366" y="298" class="t-code">s(E0)=0.8,  s(E2)=0.4</text>
+  <text x="366" y="324" class="t-b">归一权重：<tspan font-weight="700">w0 = 0.8/1.2 = 2/3</tspan>，<tspan font-weight="700">w2 = 1/3</tspan></text>
+  <text x="366" y="346" class="t-sub" style="font-size:12.5px">偏置 b 不进入权重计算，避免扭曲语义表达</text>
+
+  <!-- Arrows to Output -->
+  <line x1="686" y1="162" x2="742" y2="200" stroke="#163e3b" stroke-width="2" marker-end="url(#arr2)"/>
+  <line x1="686" y1="302" x2="742" y2="256" stroke="#163e3b" stroke-width="2" marker-end="url(#arr2)"/>
+
+  <!-- Output Card -->
+  <rect x="748" y="102" width="376" height="260" rx="12" fill="#ffffff" stroke="#163e3b" stroke-width="1.6"/>
+  <text x="768" y="132" class="t-h">3. 专家计算与加权合成 (Combine)</text>
+  <text x="768" y="160" class="t-b">假设两专家输出分别为：E0 → 3，E2 → 9</text>
+
+  <rect x="768" y="178" width="336" height="72" rx="8" fill="#e3f1ed" stroke="#8eb9ad"/>
+  <text x="782" y="204" class="t-h">正确输出（按原分权重）</text>
+  <text x="782" y="232" class="t-code">(2/3)*3 + (1/3)*9 = 2 + 3 = 5.0</text>
+
+  <rect x="768" y="266" width="336" height="76" rx="8" fill="#fff0d9" stroke="#d9a86c"/>
+  <text x="782" y="292" class="t-warn">常见 Bug（误用修正分 0.8 与 0.5 归一）</text>
+  <text x="782" y="318" class="t-code">(8/13)*3 + (5/13)*9 = 69/13 ≈ 5.31</text>
+
+  <!-- Bottom note -->
+  <text x="36" y="408" class="t-sub">训练反馈闭环：每步统计各专家命中次数，过载则 b 减步长 gamma，欠载则加 gamma，不产生额外辅助 Loss 梯度干扰主任务。</text>
+</svg>

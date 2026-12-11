@@ -1,52 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 566" role="img"><title>RoPE 的二维旋转与单头通道配对</title><desc>将向量 (2,1) 逆时针旋转九十度后为 (-1,2)，下半图对比一个八维头的相邻配对与前后半配对。</desc><style>text{font:20px system-ui,sans-serif;fill:#183c35}.cap{font-weight:700}.n{text-anchor:middle;font:22px system-ui,sans-serif}.small{font-size:17px}</style><defs><marker id="arrow" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3"><path d="M0 0L6 3L0 6" fill="#507467"/></marker></defs><rect width="100%" height="100%" fill="#f7faf7"/>
-<text x="24" y="34" class="cap">一个平面上的旋转 · θ = π/2</text>
-<path d="M28 185 H278" stroke="#507467" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
-<path d="M130 232 V55" stroke="#507467" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
-<path d="M130 185 L210 145" stroke="#146a54" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
-<path d="M130 185 L90 105" stroke="#a86622" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
-<path d="M165.8 167.1 A40 40 0 0 0 112.1 149.2" stroke="#8a7140" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
-<text x="214" y="141" class="small">(2,1)</text>
-<text x="44" y="99" class="small">(−1,2)</text>
-<text x="145" y="153" class="small">θ</text>
-<text x="304" y="104" class="cap">(a,b) → (−b,a)</text>
-<text x="304" y="144" class="small">长度均为 √5</text>
-<text x="304" y="181" class="small">Q、K 按各自位置取角度</text>
-<text x="304" y="213" class="small">V 保留原坐标</text>
-<text x="24" y="277" class="cap">一个八维 head 可以采用两种通道顺序</text>
-<text x="24" y="318" class="small">相邻配对 · (0,1)、(2,3)、(4,5)、(6,7)</text>
-<rect x="42" y="333" width="51" height="36" rx="4" fill="#bce6d0" stroke="#71877c"/>
-<text x="67" y="358" class="n">0</text>
-<rect x="104" y="333" width="51" height="36" rx="4" fill="#bce6d0" stroke="#71877c"/>
-<text x="129" y="358" class="n">1</text>
-<rect x="166" y="333" width="51" height="36" rx="4" fill="#f2dbab" stroke="#71877c"/>
-<text x="191" y="358" class="n">2</text>
-<rect x="228" y="333" width="51" height="36" rx="4" fill="#f2dbab" stroke="#71877c"/>
-<text x="253" y="358" class="n">3</text>
-<rect x="290" y="333" width="51" height="36" rx="4" fill="#cfdbf0" stroke="#71877c"/>
-<text x="315" y="358" class="n">4</text>
-<rect x="352" y="333" width="51" height="36" rx="4" fill="#cfdbf0" stroke="#71877c"/>
-<text x="377" y="358" class="n">5</text>
-<rect x="414" y="333" width="51" height="36" rx="4" fill="#e3cfe9" stroke="#71877c"/>
-<text x="439" y="358" class="n">6</text>
-<rect x="476" y="333" width="51" height="36" rx="4" fill="#e3cfe9" stroke="#71877c"/>
-<text x="501" y="358" class="n">7</text>
-<text x="24" y="411" class="small">前后半配对 · (0,4)、(1,5)、(2,6)、(3,7)</text>
-<rect x="42" y="428" width="51" height="36" rx="4" fill="#bce6d0" stroke="#71877c"/>
-<text x="67" y="453" class="n">0</text>
-<rect x="104" y="428" width="51" height="36" rx="4" fill="#f2dbab" stroke="#71877c"/>
-<text x="129" y="453" class="n">1</text>
-<rect x="166" y="428" width="51" height="36" rx="4" fill="#cfdbf0" stroke="#71877c"/>
-<text x="191" y="453" class="n">2</text>
-<rect x="228" y="428" width="51" height="36" rx="4" fill="#e3cfe9" stroke="#71877c"/>
-<text x="253" y="453" class="n">3</text>
-<rect x="290" y="428" width="51" height="36" rx="4" fill="#bce6d0" stroke="#71877c"/>
-<text x="315" y="453" class="n">4</text>
-<rect x="352" y="428" width="51" height="36" rx="4" fill="#f2dbab" stroke="#71877c"/>
-<text x="377" y="453" class="n">5</text>
-<rect x="414" y="428" width="51" height="36" rx="4" fill="#cfdbf0" stroke="#71877c"/>
-<text x="439" y="453" class="n">6</text>
-<rect x="476" y="428" width="51" height="36" rx="4" fill="#e3cfe9" stroke="#71877c"/>
-<text x="501" y="453" class="n">7</text>
-<text x="24" y="507" class="small">同色通道共享一个二维旋转平面。</text>
-<text x="24" y="538" class="small">切换布局时，Q/K 投影和频率表须遵循同一通道排列。</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 566" role="img">
+  <title>RoPE 的二维旋转与单头通道配对</title>
+  <desc>将向量 (2,1) 逆时针旋转九十度后为 (-1,2)，下半图对比一个八维头的相邻配对与前后半配对。</desc>
+  <style>text{font:20px system-ui,sans-serif;fill:#183c35}.cap{font-weight:700}.n{text-anchor:middle;font:22px system-ui,sans-serif}.small{font-size:17px}</style>
+  <defs>
+    <marker id="arrow" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3">
+      <path d="M0 0L6 3L0 6" fill="#507467" />
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+  <text x="24" y="34" class="cap">θ = π/2</text>
+  <path d="M28 185 H278" stroke="#507467" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+  <path d="M130 232 V55" stroke="#507467" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+  <path d="M130 185 L210 145" stroke="#146a54" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+  <path d="M130 185 L90 105" stroke="#a86622" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+  <path d="M165.8 167.1 A40 40 0 0 0 112.1 149.2" stroke="#8a7140" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+  <text x="214" y="141" class="small">(2,1)</text>
+  <text x="44" y="99" class="small">(−1,2)</text>
+  <text x="145" y="153" class="small">θ</text>
+  <text x="304" y="104" class="cap">(a,b) → (−b,a)</text>
+  <text x="304" y="144" class="small">长度均为 √5</text>
+  <text x="304" y="181" class="small">Q、K 按各自位置取角度</text>
+  <text x="304" y="213" class="small">V 保留原坐标</text>
+  <text x="24" y="277" class="cap">八维头的通道配对</text>
+  <text x="24" y="318" class="small">相邻配对 · (0,1)、(2,3)、(4,5)、(6,7)</text>
+  <rect x="42" y="333" width="51" height="36" rx="4" fill="#bce6d0" stroke="#71877c" />
+  <text x="67" y="358" class="n">0</text>
+  <rect x="104" y="333" width="51" height="36" rx="4" fill="#bce6d0" stroke="#71877c" />
+  <text x="129" y="358" class="n">1</text>
+  <rect x="166" y="333" width="51" height="36" rx="4" fill="#f2dbab" stroke="#71877c" />
+  <text x="191" y="358" class="n">2</text>
+  <rect x="228" y="333" width="51" height="36" rx="4" fill="#f2dbab" stroke="#71877c" />
+  <text x="253" y="358" class="n">3</text>
+  <rect x="290" y="333" width="51" height="36" rx="4" fill="#cfdbf0" stroke="#71877c" />
+  <text x="315" y="358" class="n">4</text>
+  <rect x="352" y="333" width="51" height="36" rx="4" fill="#cfdbf0" stroke="#71877c" />
+  <text x="377" y="358" class="n">5</text>
+  <rect x="414" y="333" width="51" height="36" rx="4" fill="#e3cfe9" stroke="#71877c" />
+  <text x="439" y="358" class="n">6</text>
+  <rect x="476" y="333" width="51" height="36" rx="4" fill="#e3cfe9" stroke="#71877c" />
+  <text x="501" y="358" class="n">7</text>
+  <text x="24" y="411" class="small">前后半配对 · (0,4)、(1,5)、(2,6)、(3,7)</text>
+  <rect x="42" y="428" width="51" height="36" rx="4" fill="#bce6d0" stroke="#71877c" />
+  <text x="67" y="453" class="n">0</text>
+  <rect x="104" y="428" width="51" height="36" rx="4" fill="#f2dbab" stroke="#71877c" />
+  <text x="129" y="453" class="n">1</text>
+  <rect x="166" y="428" width="51" height="36" rx="4" fill="#cfdbf0" stroke="#71877c" />
+  <text x="191" y="453" class="n">2</text>
+  <rect x="228" y="428" width="51" height="36" rx="4" fill="#e3cfe9" stroke="#71877c" />
+  <text x="253" y="453" class="n">3</text>
+  <rect x="290" y="428" width="51" height="36" rx="4" fill="#bce6d0" stroke="#71877c" />
+  <text x="315" y="453" class="n">4</text>
+  <rect x="352" y="428" width="51" height="36" rx="4" fill="#f2dbab" stroke="#71877c" />
+  <text x="377" y="453" class="n">5</text>
+  <rect x="414" y="428" width="51" height="36" rx="4" fill="#cfdbf0" stroke="#71877c" />
+  <text x="439" y="453" class="n">6</text>
+  <rect x="476" y="428" width="51" height="36" rx="4" fill="#e3cfe9" stroke="#71877c" />
+  <text x="501" y="453" class="n">7</text>
+  <text x="24" y="507" class="small">同色通道共享一个二维旋转平面。</text>
+  <text x="24" y="538" class="small">切换布局时，Q/K 投影和频率表须遵循同一通道排列。</text>
 </svg>
