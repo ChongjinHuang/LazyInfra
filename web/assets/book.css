@@ -94,6 +94,8 @@ dialog{background:var(--paper);border:1px solid var(--line);color:var(--ink)}
   .side .book-menu-mobile summary{font:.96rem var(--serif)}
 }
 @media(max-width:540px){
+  .reader :is(#topic-15-1,#topic-15-2) .table-wrap table{min-width:0}
+  .reader :is(#topic-15-1,#topic-15-2) :is(th,td){padding:.4rem .5rem}
   .titlepage{grid-template-columns:1fr;padding:1rem 0;gap:1rem}
   .frontispiece{max-width:26rem}.titlepage h1 br{display:none}.titlepage h1{font-size:2.8rem}
   .chapter-grid a{grid-template-columns:1fr;gap:.15rem}.backmatter ul{columns:1}

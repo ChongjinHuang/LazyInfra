@@ -2400,7 +2400,35 @@
   },
   {
     "section": "15.1",
-    "heading": "",
+    "heading": "一条请求如何生成并使用 KV",
+    "file": "serving-prefill-decode-flow.svg",
+    "caption": "每次只追加本次送进模型的位置。第 3 个输出若直接交付并结束，它自己的 KV 还没有写入。",
+    "alt": "Prefill 输入三个提示 token，写三格 KV 并生成输出 1。输出 1 和输出 2 分别回送，追加第 4、5 格，生成输出 2 和输出 3。",
+    "anchor_text": "图中沿着输出回送的箭头看",
+    "anchor_id": "fig-15-1-1",
+    "source": "",
+    "author": "AI Infra 知识全解",
+    "license": "本书原创示意图",
+    "license_url": "",
+    "method": "svg"
+  },
+  {
+    "section": "15.1",
+    "heading": "把单条延迟与全服务吞吐分开量",
+    "file": "serving-latency-timeline.svg",
+    "caption": "按同一个客户端时钟计时。40 ms 是首 token 延迟，15 ms 和 20 ms 是后续的两次间隔。",
+    "alt": "请求发于 0 毫秒，在 40、55、75 毫秒收到三个输出。TTFT 为 40 毫秒，两次 ITL 分别为 15 和 20 毫秒，TPOT 为 17.5 毫秒。",
+    "anchor_text": "对照下图，前三个时间段",
+    "anchor_id": "fig-15-1-2",
+    "source": "",
+    "author": "AI Infra 知识全解",
+    "license": "本书原创示意图",
+    "license_url": "",
+    "method": "svg"
+  },
+  {
+    "section": "15.2",
+    "heading": "选就地复用、搬运、恢复或重算",
     "file": "distserve-runtime-fig6.svg",
     "caption": "DistServe 运行时架构。控制器把请求分给左侧的 Prefill 实例。沿中间的箭头看，右侧的 Decode 实例取回左侧算好的 KV，继续生成后续 token。",
     "alt": "DistServe 原图 6。请求进入上方控制器后被分派到左侧的 Prefill 实例组。中间的 KV Cache Transfer 箭头指向右侧的 Decode 实例组。",
@@ -2409,7 +2437,7 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "method": "source",
-    "anchor_text": "图中是 DistServe 的分离部署",
+    "anchor_text": "图中 DistServe 把 Prefill 与 Decode 放在两组实例上",
     "anchor_id": "fig-2-6-3"
   },
   {
