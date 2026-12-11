@@ -399,19 +399,6 @@
     "alt": "两卡分别持有两个类别和一个类别。先统一最大值，再归约平移指数和与目标分数，最后各自形成本地梯度；三类概率为 1/6、1/3、1/2。"
   },
   {
-    "section": "13.1",
-    "heading": "进阶：投影合并与片上 Softmax 的边界",
-    "file": "core-gen-2-1-9.webp",
-    "caption": "合并三次投影能共用输入并扩大 GEMM，融合归一化则着重减少中间张量往返显存，二者节省的路径不同。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "沿数据流进 Attention 后，还可独立启用片上 softmax",
-    "anchor_id": "fig-2-1-16"
-  },
-  {
     "section": "12.2",
     "heading": "反向保存值与存储寿命",
     "file": "r4-operators-view-storage-lifetime.svg",
@@ -423,19 +410,6 @@
     "method": "svg",
     "anchor_text": "沿自动微分的依赖边确定反向会读取什么，再沿别名追到实际分配。两个引用共用一块存储时，删掉其一还不会释放内存。保留一小段视图也会留住整块缓冲区。结合分配器快照核对最后引用的释放时机，按存储归属计算峰值。",
     "anchor_id": "fig-2-1-17"
-  },
-  {
-    "section": "13.1",
-    "heading": "",
-    "file": "core-gen-2-2-0.webp",
-    "caption": "一行 Q 与每个可见 K 做匹配，用归一化权重读取对应 V；屏蔽项不进入这一行的分母。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "每个 token 的隐藏向量都会产生三份投影",
-    "anchor_id": "fig-2-2-1"
   },
   {
     "section": "2.2",
@@ -451,20 +425,6 @@
     "anchor_id": "fig-2-2-3"
   },
   {
-    "section": "13.1",
-    "heading": "Online softmax 与反向复算",
-    "file": "r1-mo-online-softmax.svg",
-    "caption": "第二块提高行最大值时，旧指数和 ℓ 与旧加权和 u 都乘 1/3，再加入新块。最终以 u/ℓ 得 5，保留了整行统一归一化的语义。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创示意图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "合并时将旧指数和及加权值之和一起换到新最大值基准。末尾输出 $O=u/\\ell$，并保存对数指数和 $\\mathrm{LSE}=m+\\ln\\ell$。例如两块各含一项，分数依次为 0、ln3，值为 2、6。第二块将旧贡献都乘 $1/3$，账本如下。",
-    "anchor_id": "fig-2-2-4",
-    "alt": "第二块提高行最大值时，旧指数和 ℓ 与旧加权和 u 都乘 1/3，再加入新块。最终以 u/ℓ 得 5，保留了整行统一归一化的语义。"
-  },
-  {
     "section": "4.2",
     "heading": "从窗口、索引和递推状态看历史信息",
     "file": "r2-operators-history-paths.svg",
@@ -476,61 +436,6 @@
     "method": "svg",
     "anchor_text": "下图把同一查询位置 11 的滑窗、索引与递推三种方案并排画出",
     "anchor_id": "fig-2-2-6"
-  },
-  {
-    "section": "13.2",
-    "heading": "FlashAttention 四代如何迁移瓶颈",
-    "file": "r1-mo-flash-path.svg",
-    "caption": "分数块由 QKᵀ 得到，mask 和 online softmax 之后仍须执行与 V 的乘法，贡献累积到同一查询行。FA 各代优化这条路径的执行，而非省略 V 或第二次矩阵乘。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创示意图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "FA3 让下一块的搬运、当前块的矩阵乘以及已产生分数的块或行组的归一化交错。每块归一化仍等本块分数。加大 tile 可以提高复用，同时占用更多寄存器和缓冲空间，可能减少并发 CTA。时间线须显示实际重叠。",
-    "anchor_id": "fig-2-2-7",
-    "alt": "分数块由 QKᵀ 得到，mask 和 online softmax 之后仍须执行与 V 的乘法，贡献累积到同一查询行。FA 各代优化这条路径的执行，而非省略 V 或第二次矩阵乘。"
-  },
-  {
-    "section": "13.3",
-    "heading": "LazyAttention 的逻辑 token 与物理地址",
-    "file": "r4-operators-lazy-logical-physical.svg",
-    "caption": "样本 A 的逻辑 A₀、A₁、A₂ 映射到物理槽 0、1、3，B₀ 占槽 2。索引先定位，掩码再确认可见性；Q·K 均为零且 A 的 V 为 1、2、4 时，A₂ 输出 7/3，不能混入 B₀。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创示意图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "LazyAttention 要先把",
-    "anchor_id": "fig-2-2-8",
-    "alt": "样本 A 的逻辑 A₀、A₁、A₂ 映射到物理槽 0、1、3，B₀ 占槽 2。索引先定位，掩码再确认可见性；Q·K 均为零且 A 的 V 为 1、2、4 时，A₂ 输出 7/3，不能混入 B₀。"
-  },
-  {
-    "section": "13.1",
-    "heading": "一个线程块为什么持有完整查询行",
-    "file": "core-gen-2-2-6.webp",
-    "caption": "同一行跨历史列需要共享归一化状态；按输出行分工能减少跨计算块合并局部分母与加权和。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "取单头 $Q:[8,4]$",
-    "anchor_id": "fig-2-2-10"
-  },
-  {
-    "section": "13.3",
-    "heading": "常驻线程块与梯度写入归属",
-    "file": "r1-mo-dq-accumulation.svg",
-    "caption": "同一查询行可以接收多个 KV 分块的 dQ 贡献。示例 [1,2] 与 [3,−1] 累加为 [4,1]；图中明确区分原始 K 和经 dS 计算出的梯度。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创示意图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "用 Q0→KV0、Q1→KV0、Q1→KV1 三条边检查写入归属。按查询领前向任务时，两条任务各产出完整输出，对 KV0 的访问间隔由实际队列决定。按 KV 领反向任务时，KV0 所有者消费两份上游，KV1 所有者只消费一份。Q1 的查询梯度则有两路贡献，必须检查谁负责最终合并。分别只打开 Q0、只打开 Q1 的上游，再同时打开，两次独立结果之和应与合并结果一致。沿三条边逐项对照，比整体相对范数更容易发现稀疏掩码下的漏写。",
-    "anchor_id": "fig-2-2-11",
-    "alt": "同一查询行可以接收多个 KV 分块的 dQ 贡献。示例 [1,2] 与 [3,−1] 累加为 [4,1]；图中明确区分原始 K 和经 dS 计算出的梯度。"
   },
   {
     "section": "12.3",
@@ -574,33 +479,6 @@
     "anchor_aliases": [
       "fig-2-3-7"
     ]
-  },
-  {
-    "section": "14.2",
-    "heading": "从一个点积理解 FP8 的缩放与误差",
-    "file": "r4-operators-fp8-dot-product.svg",
-    "caption": "E4M3 教学点积：x=[112,0.03125]、w=[0,32]，反量化尺度 0.25 和 1/14；码值点积为 56，乘尺度积后得到 1。x 的大值决定尺度，却因对应权重为零而不贡献结果。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创示意图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "现在让整个 K 范围的",
-    "anchor_id": "fig-2-4-5",
-    "alt": "E4M3 教学点积：x=[112,0.03125]、w=[0,32]，反量化尺度 0.25 和 1/14；码值点积为 56，乘尺度积后得到 1。x 的大值决定尺度，却因对应权重为零而不贡献结果。"
-  },
-  {
-    "section": "14.1",
-    "heading": "NVFP4 怎样打包，又怎样影响反向传播",
-    "file": "r3-operators-nvfp4-transpose-groups.svg",
-    "caption": "上半图把一维教学块宽设为 2，转置后新行混合旧尺度组，必须重新统计与量化；NVFP4 实际一维块宽为 16。下半图每格代表一个 16×16 权重块，转置保持成员集合，同时转置块坐标和块内坐标。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "邻图把块宽暂缩为 2",
-    "anchor_id": "fig-2-4-6"
   },
   {
     "section": "12.4",
@@ -1394,33 +1272,6 @@
     "anchor_id": "fig-2-1-14"
   },
   {
-    "section": "13.1",
-    "heading": "Online softmax 与反向复算",
-    "file": "core-detail-13.webp",
-    "caption": "因果注意力遇到整块不可见的键时，应跳过该块的无效更新，避免对空集合做归一化。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "固定一行，$s_j,v_j$ 是位置 $j$ 的分数和值。用状态 $(m,\\ell,u)$ 记录已处理分数的最大值、相对它的指数和、以及同权重的值向量和。每行只需一个与 V 等宽的累加器及标量统计，点积的可见位置数仍取决于掩码。空状态为 $(-\\infty,0,0)$。对本行全不可见的块跳过累积，避免计算 $-\\infty-(-\\infty)$。若整行始终为空，则按参考约定给出输出和梯度，常见约定是零。有可见位置的新块 $B$ 按下式合入。",
-    "anchor_id": "fig-2-2-5"
-  },
-  {
-    "section": "13.3",
-    "heading": "LazyAttention 的逻辑 token 与物理地址",
-    "file": "core-detail-14.webp",
-    "caption": "图中 D、E 是两个逻辑文档，B 是每个物理块的宽度（本例 B=2），与正文的样本 B 无关。蓝色和金色方块各属一篇文档；即使物理块相邻，矩阵中打叉的跨文档注意力边也必须遮蔽。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "imagegen",
-    "anchor_text": "邻近图中的 D/E 表示两个逻辑文档",
-    "anchor_id": "fig-2-2-9",
-    "alt": "图中 D、E 是两个逻辑文档，B 是每个物理块的宽度（本例 B=2），与正文的样本 B 无关。蓝色和金色方块各属一篇文档；即使物理块相邻，矩阵中打叉的跨文档注意力边也必须遮蔽。"
-  },
-  {
     "section": "12.3",
     "heading": "全局访存与 sector",
     "file": "r4-operators-global-sectors.svg",
@@ -1433,19 +1284,6 @@
     "anchor_text": "先数全局访问覆盖的 32 B 段",
     "anchor_id": "fig-2-3-3",
     "alt": "32 lane 各读 4 B：对齐连续访问覆盖 4 个 32 B sector，偏移 4 B 后覆盖 5 个；相隔 32 B 时覆盖 32 个。图计触及的 sector，不承诺一次 sector 就是一笔硬件事务。"
-  },
-  {
-    "section": "14.1",
-    "heading": "NVFP4 怎样打包，又怎样影响反向传播",
-    "file": "r3-operators-nvfp4-byte-index.svg",
-    "caption": "本图定义偶数索引在低半字节、奇数索引在高半字节的教学布局。16 码字占 8 B，加 1 B E4M3 块尺度；全张量另有 4 B 全局尺度。索引 j=5 读取字节 2 的高半字节，实际库仍须核对打包次序。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创插图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "为了手算地址，约定**教学打包顺序**",
-    "anchor_id": "fig-2-4-7"
   },
   {
     "section": "6.3",
@@ -2134,68 +1972,16 @@
     "alt": "外部向量实验的有效带宽（GB/s）随输入规模 N 变化；它不是本地训练步的毫秒延迟。比较本地候选时，须用同一工作量和读写字节口径另测。"
   },
   {
-    "section": "14.1",
-    "heading": "",
-    "file": "core-commons-float.svg",
-    "caption": "这组 binary32 位域从左到右分别是符号、8 位偏置指数和 23 位显式小数。图示编码代表0.15625，与 1 相邻数的间距还取决于所在的指数区间。",
-    "source": "https://commons.wikimedia.org/wiki/File:Float_example.svg",
-    "author": "Fresheneesz（原图），Stannered（矢量化）",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "method": "source",
-    "anchor_text": "浮点数的符号位给出正负",
-    "anchor_id": "fig-2-4-1"
-  },
-  {
-    "section": "14.1",
-    "heading": "BF16 如何表示权重，为什么更新还需要更高精度",
-    "file": "core-hf-mixedprecision.webp",
-    "caption": "横轴为正数的对数刻度，各条覆盖最小正规格化数到最大有限值；未画出更小的次正规数、零、负数或无穷。范围相近也不表示格点间距相近，能否保留小更新仍要看所在区间的精度。",
-    "source": "https://huggingface.co/spaces/nanotron/ultrascale-playbook/blob/c93890dd4b22356ee18ed9b863e6f2d0909729bc/assets/images/mixedprecision.png",
-    "author": "Nouamane Tazi 等，《The Ultra-Scale Playbook》",
-    "license": "Apache-2.0",
-    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
-    "method": "source",
-    "anchor_text": "BF16 的 16 位分成",
-    "anchor_id": "fig-2-4-2"
-  },
-  {
-    "section": "14.1",
-    "heading": "BF16 如何表示权重，为什么更新还需要更高精度",
-    "file": "core-hf-mixedprecision_2.webp",
-    "caption": "刻线表示各浮点格式在绘图区内可表示的值。横轴按 x − 1 的对数刻度排布，标出的偏移量从 10⁻⁴ 到 1，右端对应 x = 2，端点 x = 1 未显示。请在相同横坐标附近比较刻线密度，各行最左侧可见刻线只代表绘图区内的第一个可见值。",
-    "source": "https://huggingface.co/spaces/nanotron/ultrascale-playbook/blob/c93890dd4b22356ee18ed9b863e6f2d0909729bc/assets/images/mixedprecision_2.png",
-    "author": "Nouamane Tazi 等，《The Ultra-Scale Playbook》",
-    "license": "Apache-2.0",
-    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
-    "method": "source",
-    "anchor_text": "从 1 连续加四次 0.001",
-    "anchor_id": "fig-2-4-3"
-  },
-  {
     "section": "14.2",
-    "heading": "三条 GEMM 的 FP8 配方与分片尺度",
-    "file": "core-hf-fp8_diagram.webp",
-    "caption": "DeepSeek-V3 报告 Figure 6 的线性层混合精度方案：三条 GEMM 路径使用 FP8 操作数，累加、输出、主权重、梯度和优化器状态另有精度选择。该图不能作为任意 FP8 recipe 或本地 XLM 运行已启用 FP8 的证明。",
-    "source": "https://arxiv.org/html/2412.19437v2#S3.F6",
-    "author": "DeepSeek-AI，《DeepSeek-V3 Technical Report》，Figure 6（经 Ultra-Scale Playbook 转引）",
-    "license": "原图版权归 DeepSeek-AI；论文声明 arXiv 永久非独占许可",
-    "license_url": "https://info.arxiv.org/help/license/index.html",
-    "method": "source",
-    "anchor_text": "有了单点积和分块合并的单位",
-    "anchor_id": "fig-2-4-4"
-  },
-  {
-    "section": "14.2",
-    "heading": "问：Transformer Engine 如何支持 FP8，XLM 三仓这次实际用上了吗？",
+    "heading": "从量化误差查到整步收益",
     "file": "core-hf-fp8_training_loss_curves.svg",
-    "caption": "原书 FP8 实验的损失曲线给出跨步观察视角；要判断本地后端启用与否，还需核对实际分派和归约精度。",
+    "caption": "Nanotron 外部实验。横轴是训练步，纵轴是损失。用 BF16 曲线作基线，比较两种 FP8 配方在训练过程中的偏离。",
     "source": "https://huggingface.co/spaces/nanotron/ultrascale-playbook/blob/c93890dd4b22356ee18ed9b863e6f2d0909729bc/assets/images/fp8_training_loss_curves.svg",
     "author": "Nouamane Tazi 等，《The Ultra-Scale Playbook》",
     "license": "Apache-2.0",
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
     "method": "source",
-    "anchor_text": "候选 FP8 路径的数值与速度仍需 GPU 验收",
+    "anchor_text": "横轴对齐优化器更新步",
     "anchor_id": "fig-2-4-8"
   },
   {
