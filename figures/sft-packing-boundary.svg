@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 242" role="img" aria-labelledby="title description">
+  <title id="title">拼接接缝处的注意力隔离与标签隔离</title>
+  <desc id="description">样本 A 最后的 EOS 在位置 3，样本 B 的首个用户 token 在位置 4。位置 4 的查询不能读位置 3 的键值，logits[3] 与 labels[4] 之间的配对也因标签为 -100 而不计损失。</desc>
+  <defs>
+    <marker id="blocked-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#9a4a3a"/>
+    </marker>
+  </defs>
+  <style>
+    text { fill: #17372f; font: 17px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .label { font-weight: 650; }
+    .center { text-anchor: middle; }
+    .code { font-family: ui-monospace, Menlo, "PingFang SC", monospace; font-weight: 650; }
+    .a { fill: #e7edf0; }
+    .b { fill: #d9ece2; }
+    .edge { fill: none; stroke: #9a4a3a; stroke-width: 2; stroke-dasharray: 4 3; marker-end: url(#blocked-arrow); }
+    .cross { fill: none; stroke: #9a4a3a; stroke-width: 2.2; stroke-linecap: round; }
+  </style>
+  <rect x="1" y="1" width="758" height="240" rx="10" fill="#f2f6f2" stroke="#c7d6cc"/>
+  <path d="M390 42 V222" stroke="#839a8e" stroke-dasharray="4 4"/>
+
+  <text class="center label" x="252" y="36">样本 A · 位置 3</text>
+  <text class="center label" x="552" y="36">样本 B · 位置 4</text>
+
+  <text class="label" x="25" y="82">输入</text>
+  <rect class="a" x="154" y="55" width="196" height="40" rx="5"/>
+  <rect class="b" x="430" y="55" width="244" height="40" rx="5"/>
+  <text class="code center" x="252" y="82">EOS</text>
+  <text class="code center" x="552" y="82">下雨怎么办</text>
+
+  <text class="label" x="25" y="142">读取上下文</text>
+  <rect class="a" x="154" y="115" width="196" height="40" rx="5"/>
+  <rect class="b" x="430" y="115" width="244" height="40" rx="5"/>
+  <text class="center" x="252" y="142">位置 3 的键值</text>
+  <text class="center" x="552" y="142">位置 4 的查询</text>
+  <path class="edge" d="M425 135 H355"/>
+  <circle cx="390" cy="135" r="10" fill="#f2f6f2"/>
+  <path class="cross" d="M386 131 L394 139 M386 139 L394 131"/>
+
+  <text class="label" x="25" y="202">计算交叉熵</text>
+  <rect class="a" x="154" y="175" width="196" height="40" rx="5"/>
+  <rect class="b" x="430" y="175" width="244" height="40" rx="5"/>
+  <text class="code center" x="252" y="202">logits[3]</text>
+  <text class="code center" x="552" y="202">labels[4] = -100</text>
+  <path class="edge" d="M355 195 H425"/>
+  <circle cx="390" cy="195" r="10" fill="#f2f6f2"/>
+  <path class="cross" d="M386 191 L394 199 M386 199 L394 191"/>
+</svg>

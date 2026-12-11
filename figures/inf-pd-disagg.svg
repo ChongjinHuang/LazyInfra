@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" role="img" aria-labelledby="title desc">
+  <title id="title">分块同部署与 P/D 分离部署的架构、KV 交接和排队对照</title>
+  <desc id="desc">上半部分展示分块同部署：全部实例既做 Prefill 分块又做 Decode，零跨机 KV 传输，但长输入持续推高混批步长且并行拓扑耦合。下半部分展示 P/D 分离部署：独立 P 池专攻高算力 Prefill，经拓扑感知的 NVLink 或 RDMA/NIXL 通道异步交接 KV 至独立 D 池，D 池无 Prefill 干扰稳态解码，但需核验 KV 带宽、显存容量与双端配比。</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#225d4e"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#a86d28"/>
+    </marker>
+  </defs>
+  <style>
+    text { font: 13px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17372f; }
+    .title { font-size: 16px; font-weight: 700; }
+    .head { font-size: 14px; font-weight: 700; }
+    .code { font-family: ui-monospace, Menlo, "PingFang SC", monospace; font-size: 12px; font-weight: 600; }
+    .small { font-size: 12px; fill: #4e6059; }
+    .center { text-anchor: middle; dominant-baseline: central; }
+    .green { fill: #225d4e; font-weight: 700; }
+    .amber { fill: #8c5a1f; font-weight: 700; }
+    .accent { fill: #9a4a3a; font-weight: 700; }
+    .panel { fill: #ffffff; stroke: #c2d4ca; stroke-width: 1.4; }
+    .p-pool { fill: #fcf1df; stroke: #c08c47; stroke-width: 1.5; }
+    .d-pool { fill: #dfefe6; stroke: #5d947c; stroke-width: 1.5; }
+    .mix { fill: #edf3f5; stroke: #7697aa; stroke-width: 1.5; }
+    .xfer { fill: #fbece8; stroke: #c9897b; stroke-width: 1.4; }
+    .edge { fill: none; stroke: #225d4e; stroke-width: 1.8; marker-end: url(#arr); }
+    .edge-o { fill: none; stroke: #a86d28; stroke-width: 2; marker-end: url(#arr-o); }
+  </style>
+
+  <rect x="1" y="1" width="878" height="408" rx="10" fill="#f4f8f3" stroke="#c7d6cc"/>
+  <text class="title" x="24" y="30">相同 16-GPU 预算下的两种架构：分块同部署 vs P/D 分离部署</text>
+
+  <!-- Top: Chunked Colocated -->
+  <rect class="panel" x="20" y="46" width="840" height="142" rx="8"/>
+  <text class="head" x="36" y="70">A. 分块同部署（4 × 4-GPU 混布实例）— 零 KV 跨机传输，弹性共享池，但 P/D 相互耦合</text>
+
+  <rect class="card" x="36" y="86" width="96" height="82" rx="6" fill="#f4f8f3" stroke="#b7ccc1"/>
+  <text class="head center" x="84" y="114">请求队列</text>
+  <text class="small center" x="84" y="140">单层路由分发</text>
+
+  <path class="edge" d="M132 127 H172"/>
+
+  <rect class="mix" x="174" y="86" width="138" height="82" rx="6"/>
+  <text class="code center" x="243" y="106">实例 1 (TP=4)</text>
+  <text class="small center" x="243" y="128">Chunked P + D 混批</text>
+  <text class="small center" x="243" y="149">KV 本地驻留</text>
+
+  <rect class="mix" x="322" y="86" width="138" height="82" rx="6"/>
+  <text class="code center" x="391" y="106">实例 2 (TP=4)</text>
+  <text class="small center" x="391" y="128">Chunked P + D 混批</text>
+  <text class="small center" x="391" y="149">KV 本地驻留</text>
+
+  <rect class="mix" x="470" y="86" width="138" height="82" rx="6"/>
+  <text class="code center" x="539" y="106">实例 3 (TP=4)</text>
+  <text class="small center" x="539" y="128">Chunked P + D 混批</text>
+  <text class="small center" x="539" y="149">KV 本地驻留</text>
+
+  <rect class="mix" x="618" y="86" width="138" height="82" rx="6"/>
+  <text class="code center" x="687" y="106">实例 4 (TP=4)</text>
+  <text class="small center" x="687" y="128">Chunked P + D 混批</text>
+  <text class="small center" x="687" y="149">KV 本地驻留</text>
+
+  <text class="small" x="772" y="110">✓ 零跨机交接</text>
+  <text class="small" x="772" y="131">✓ 无池化碎片</text>
+  <text class="accent" x="772" y="152">✗ 步长受耦合</text>
+
+  <!-- Bottom: Disaggregated P/D -->
+  <rect class="panel" x="20" y="202" width="840" height="192" rx="8"/>
+  <text class="head" x="36" y="226">B. P/D 分离部署（如长输入场景 3P : 1D）— 消除调度干扰、两端独立选并行度，引入 KV 交接与双端排队</text>
+
+  <!-- P Queue -->
+  <rect x="36" y="246" width="84" height="122" rx="6" fill="#f4f8f3" stroke="#b7ccc1"/>
+  <text class="head center" x="78" y="286">P 端队列</text>
+  <text class="small center" x="78" y="310">KV-Aware</text>
+  <text class="small center" x="78" y="328">选 P 实例</text>
+
+  <path class="edge" d="M120 307 H146"/>
+
+  <!-- P Pool -->
+  <rect class="p-pool" x="148" y="242" width="194" height="134" rx="8"/>
+  <text class="head amber center" x="245" y="262">Prefill 实例池（N_P）</text>
+  <rect x="160" y="276" width="170" height="26" rx="4" fill="#ffffff" stroke="#d0a467"/>
+  <text class="code center" x="245" y="289">P1：满算力 Prefill→y₁</text>
+  <rect x="160" y="308" width="170" height="26" rx="4" fill="#ffffff" stroke="#d0a467"/>
+  <text class="code center" x="245" y="321">P2：满算力 Prefill→y₁</text>
+  <rect x="160" y="340" width="170" height="26" rx="4" fill="#ffffff" stroke="#d0a467"/>
+  <text class="code center" x="245" y="353">P3：满算力 Prefill→y₁</text>
+
+  <!-- KV Handoff Fabric -->
+  <path class="edge-o" d="M342 307 H374"/>
+  <rect class="xfer" x="376" y="242" width="194" height="134" rx="8"/>
+  <text class="head accent center" x="473" y="264">KV 交接通道（账本）</text>
+  <text class="small center" x="473" y="288">1. 净字节 B_KV（未命中+对齐）</text>
+  <text class="small center" x="473" y="308">2. 拓扑：NVLink / 同域 RDMA</text>
+  <text class="small center" x="473" y="328">3. 链路排队 + 逐层异步流水</text>
+  <text class="small center" x="473" y="348">4. 异构 TP/PP 分片重排/多播</text>
+  <path class="edge-o" d="M570 307 H602"/>
+
+  <!-- D Pool -->
+  <rect class="d-pool" x="604" y="242" width="242" height="134" rx="8"/>
+  <text class="head green center" x="725" y="262">Decode 实例池（N_D）</text>
+  <rect x="616" y="276" width="218" height="44" rx="4" fill="#ffffff" stroke="#7fb29a"/>
+  <text class="code center" x="725" y="291">D 端准入队列 + 稳态大 Batch</text>
+  <text class="small center" x="725" y="309">无长 Prefill 打断，稳守 TPOT/ITL</text>
+  <rect x="616" y="328" width="218" height="36" rx="4" fill="#eef6f1" stroke="#7fb29a"/>
+  <text class="small center" x="725" y="346">核验：KV 显存、入口带宽与 P:D 配比</text>
+</svg>

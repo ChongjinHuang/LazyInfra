@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 412" role="img" aria-labelledby="title desc">
+  <title id="title">MTP 辅助目标的有效位置、权重源深度映射与 MTP-only 流水线阶段</title>
+  <desc id="desc">左侧对比两篇打包文档（甲1甲2甲3、乙1乙2）下主头（后移 1 位，掩码 [1,1,0,1,0]，3 个有效目标）与 MTP 辅助头（后移 2 位，掩码 [1,0,0,0,0]，仅甲1预测甲3）的监督边界，并给出扰动甲3核验逐头目标的方法；右侧展示源 45 层主干与本地减层 5 层及 MTP-only 尾段如何按源主干深度（layers.45）而非本地深度定位辅助权重。</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#225d4e"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#9a4a3a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font: 12.5px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17372f; }
+    .title { font-size: 16px; font-weight: 700; }
+    .head { font-size: 14px; font-weight: 700; }
+    .code { font-family: ui-monospace, Menlo, "PingFang SC", monospace; font-size: 11.5px; font-weight: 600; }
+    .small { font-size: 11.5px; fill: #4e6059; }
+    .center { text-anchor: middle; dominant-baseline: central; }
+    .green { fill: #225d4e; font-weight: 700; }
+    .accent { fill: #9a4a3a; font-weight: 700; }
+    .amber { fill: #8c5a1f; font-weight: 700; }
+    .panel { fill: #ffffff; stroke: #c2d4ca; stroke-width: 1.4; }
+    .doc-a { fill: #edf3f5; stroke: #7697aa; stroke-width: 1.2; }
+    .doc-b { fill: #dfefe6; stroke: #5d947c; stroke-width: 1.2; }
+    .ok { fill: #cbe6d8; stroke: #5d947c; stroke-width: 1.2; }
+    .off { fill: #e6eae6; stroke: #b9c5be; stroke-width: 1.1; }
+    .bad { fill: #fbece8; stroke: #c9897b; stroke-width: 1.4; }
+    .mtp { fill: #fcf1df; stroke: #c08c47; stroke-width: 1.4; }
+    .edge { fill: none; stroke: #225d4e; stroke-width: 1.8; marker-end: url(#arr); }
+    .edge-r { fill: none; stroke: #9a4a3a; stroke-width: 1.6; stroke-dasharray: 4 3; marker-end: url(#arr-r); }
+  </style>
+
+  <rect x="1" y="1" width="898" height="410" rx="10" fill="#f4f8f3" stroke="#c7d6cc"/>
+  <text class="title" x="24" y="29">MTP 子图验收：打包有效目标边界、源主干深度映射与 MTP-only 阶段</text>
+
+  <!-- Left Panel: Targets & Mask -->
+  <rect class="panel" x="20" y="44" width="446" height="348" rx="8"/>
+  <text class="head green" x="36" y="68">A. 主头 vs MTP 辅助头（两篇打包文档：甲长 3、乙长 2）</text>
+
+  <text class="small" x="36" y="96">逻辑输入行</text>
+  <rect class="doc-a" x="116" y="82" width="60" height="28" rx="4"/><text class="code center" x="146" y="96">甲1</text>
+  <rect class="doc-a" x="182" y="82" width="60" height="28" rx="4"/><text class="code center" x="212" y="96">甲2</text>
+  <rect class="doc-a" x="248" y="82" width="60" height="28" rx="4"/><text class="code center" x="278" y="96">甲3</text>
+  <path d="M316 78 V246" stroke="#9a4a3a" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect class="doc-b" x="324" y="82" width="60" height="28" rx="4"/><text class="code center" x="354" y="96">乙1</text>
+  <rect class="doc-b" x="390" y="82" width="60" height="28" rx="4"/><text class="code center" x="420" y="96">乙2</text>
+
+  <!-- Main Head (+1) -->
+  <text class="small" x="36" y="138">主头 (+1)</text>
+  <text class="small" x="36" y="153">分母 = 3</text>
+  <rect class="ok" x="116" y="122" width="60" height="40" rx="4"/><text class="code center" x="146" y="135">→ 甲2</text><text class="small center" x="146" y="152">m=1</text>
+  <rect class="ok" x="182" y="122" width="60" height="40" rx="4"/><text class="code center" x="212" y="135">→ 甲3</text><text class="small center" x="212" y="152">m=1</text>
+  <rect class="off" x="248" y="122" width="60" height="40" rx="4"/><text class="code center accent" x="278" y="135">屏蔽</text><text class="small center" x="278" y="152">m=0</text>
+  <rect class="ok" x="324" y="122" width="60" height="40" rx="4"/><text class="code center" x="354" y="135">→ 乙2</text><text class="small center" x="354" y="152">m=1</text>
+  <rect class="off" x="390" y="122" width="60" height="40" rx="4"/><text class="code center" x="420" y="135">屏蔽</text><text class="small center" x="420" y="152">m=0</text>
+
+  <!-- MTP Head (+2) -->
+  <text class="small amber" x="36" y="198">MTP (+2)</text>
+  <text class="small amber" x="36" y="213">分母 = 1</text>
+  <rect class="mtp" x="116" y="182" width="60" height="44" rx="4"/><text class="code center" x="146" y="196">→ 甲3</text><text class="small center amber" x="146" y="214">m=1</text>
+  <rect class="off" x="182" y="182" width="60" height="44" rx="4"/><text class="code center accent" x="212" y="196">越界</text><text class="small center" x="212" y="214">禁预测乙1</text>
+  <rect class="off" x="248" y="182" width="60" height="44" rx="4"/><text class="code center" x="278" y="196">越界</text><text class="small center" x="278" y="214">m=0</text>
+  <rect class="off" x="324" y="182" width="60" height="44" rx="4"/><text class="code center" x="354" y="196">无后继</text><text class="small center" x="354" y="214">m=0</text>
+  <rect class="off" x="390" y="182" width="60" height="44" rx="4"/><text class="code center" x="420" y="196">无后继</text><text class="small center" x="420" y="214">m=0</text>
+
+  <!-- Positive Verification Callout -->
+  <rect class="ok" x="36" y="256" width="414" height="120" rx="6"/>
+  <text class="code green" x="48" y="278">如何验证 MTP 目标与掩码没有写串？</text>
+  <text class="small" x="48" y="300">1. 只改“甲3”的词表 ID：甲2 的主目标与甲1 的辅助目标同步变化，</text>
+  <text class="small" x="48" y="317">   乙文档的所有目标与损失保持原样。</text>
+  <text class="small" x="48" y="337">2. 单独打印每个头的有效分母（主头=3、辅助头=1），不能只看总 loss。</text>
+  <text class="small accent" x="48" y="359">若误把主头掩码照搬给辅助头，分母会错扩成 3 并混入越界位置。</text>
+
+  <!-- Right Panel: Source Backbone Depth & MTP-only Stage -->
+  <rect class="panel" x="480" y="44" width="400" height="348" rx="8"/>
+  <text class="head amber" x="496" y="68">B. 权重按“源主干深度”定位与 MTP-only 阶段</text>
+
+  <!-- Source Checkpoint -->
+  <rect x="496" y="84" width="166" height="176" rx="6" fill="#f4f8f3" stroke="#9ab5a6"/>
+  <text class="code center" x="579" y="102">源 HF Checkpoint</text>
+  <rect class="doc-a" x="508" y="116" width="142" height="24" rx="4"/><text class="code center" x="579" y="128">layers.0 .. 4</text>
+  <rect class="off" x="508" y="144" width="142" height="24" rx="4"/><text class="code center" x="579" y="156">layers.5 (仍是主干!)</text>
+  <text class="small center" x="579" y="180">⋮ (共 45 层主干)</text>
+  <rect class="doc-a" x="508" y="192" width="142" height="24" rx="4"/><text class="code center" x="579" y="204">layers.44 (末主干层)</text>
+  <rect class="mtp" x="508" y="224" width="142" height="26" rx="4"/><text class="code center amber" x="579" y="237">layers.45.eh_proj</text>
+
+  <!-- Target Local Model -->
+  <rect x="702" y="84" width="164" height="176" rx="6" fill="#edf3f5" stroke="#7697aa"/>
+  <text class="code center" x="784" y="102">本地减层 / PP 尾段</text>
+  <rect class="doc-b" x="714" y="116" width="140" height="36" rx="4"/>
+  <text class="code center" x="784" y="129">PP Stage 0..k-1</text>
+  <text class="small center" x="784" y="144">本地 5 层主干 (0..4)</text>
+
+  <rect class="mtp" x="714" y="172" width="140" height="78" rx="4"/>
+  <text class="code center amber" x="784" y="190">MTP-only 尾段</text>
+  <text class="small center" x="784" y="208">本地主干层表为空</text>
+  <text class="small center" x="784" y="224">须建 embedding + MTP</text>
+  <text class="small center" x="784" y="240">接收上段 hidden 算损</text>
+
+  <!-- Mapping arrows -->
+  <path class="edge" d="M650 237 C680 237, 682 212, 712 212"/>
+  <path class="edge-r" d="M650 156 C678 156, 680 190, 712 190"/>
+  <text class="small accent center" x="681" y="166">✗ 误用</text>
+  <text class="small green center" x="681" y="248">✓ 源深度</text>
+
+  <!-- Bottom right checklist -->
+  <rect x="496" y="274" width="370" height="102" rx="6" fill="#fcf1df" stroke="#c08c47"/>
+  <text class="head amber" x="510" y="295">MTP 独立验收四件套</text>
+  <text class="small" x="510" y="315">1. 参数键深度：按源主干 45 层定位 MTP，不按本地 5 层查键。</text>
+  <text class="small" x="510" y="332">2. MTP-only 阶段：确认构造共享 embedding、接收上游隐态。</text>
+  <text class="small" x="510" y="349">3. 梯度回流：验证辅助头梯度回到共享权重与上游主干。</text>
+  <text class="small" x="510" y="366">4. 禁用分支：num_mtp=0 时跳过模块创建，不留悬空参数。</text>
+</svg>

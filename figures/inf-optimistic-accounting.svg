@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 422" role="img" aria-labelledby="title desc">
+  <title id="title">突发流量下的状态同步：陈旧遥测快照引发惊群 vs 本地乐观记账与异步回执校准</title>
+  <desc id="desc">上半部分展示仅依赖 50 至 100 ms 周期性遥测快照时，5 ms 内抵达的 20 条同前缀突发请求始终看到副本 A 排队为 0，全部被派往副本 A 造成单点雪崩而 B、C 闲置。下半部分展示本地乐观记账：路由器派发瞬间立即更新本地负载估计值，使后续请求看到副本 A 负荷上升后平滑分摊到 A、B、C，并在首 token 回执与 EOS 心跳时扣减与校准。</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#225d4e"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#9a4a3a"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#3a6073"/>
+    </marker>
+  </defs>
+  <style>
+    text { font: 13px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17372f; }
+    .title { font-size: 16px; font-weight: 700; }
+    .head { font-size: 14px; font-weight: 700; }
+    .code { font-family: ui-monospace, Menlo, "PingFang SC", monospace; font-size: 12px; font-weight: 600; }
+    .small { font-size: 12px; fill: #4e6059; }
+    .center { text-anchor: middle; dominant-baseline: central; }
+    .accent { fill: #9a4a3a; font-weight: 700; }
+    .green { fill: #225d4e; font-weight: 700; }
+    .amber { fill: #8c5a1f; font-weight: 700; }
+    .blue { fill: #2f5568; font-weight: 700; }
+    .panel { fill: #ffffff; stroke: #c2d4ca; stroke-width: 1.3; }
+    .burst { fill: #fcf1df; stroke: #c08c47; stroke-width: 1.4; }
+    .stale { fill: #fbece8; stroke: #c9897b; stroke-width: 1.4; }
+    .opt { fill: #e3f0e8; stroke: #5d947c; stroke-width: 1.4; }
+    .cal { fill: #e7eff3; stroke: #7697aa; stroke-width: 1.3; }
+    .idle { fill: #edf1ee; stroke: #bcc9c1; stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .edge { fill: none; stroke: #225d4e; stroke-width: 1.8; marker-end: url(#arr); }
+    .edge-r { fill: none; stroke: #9a4a3a; stroke-width: 1.8; marker-end: url(#arr-r); }
+    .edge-b { fill: none; stroke: #3a6073; stroke-width: 1.6; marker-end: url(#arr-b); }
+  </style>
+
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="878" height="420" rx="10" fill="#f4f8f3" stroke="#c7d6cc"/>
+  <text class="title" x="24" y="30">突发流量下的状态同步：陈旧遥测快照（惊群）vs 本地乐观记账 + 回执校准</text>
+
+  <!-- Top Panel: Stale Telemetry Snapshot -->
+  <rect class="panel" x="20" y="46" width="840" height="148" rx="8"/>
+  <text class="head accent" x="36" y="70">① 仅依赖周期性遥测（每 50–100 ms 上报一次）→ 陈旧快照引发热点惊群</text>
+
+  <!-- Burst Box -->
+  <rect class="burst" x="36" y="86" width="154" height="90" rx="6"/>
+  <text class="head amber center" x="113" y="108">同一波突发请求</text>
+  <text class="code center" x="113" y="132">20 条同前缀请求</text>
+  <text class="small center" x="113" y="154">在 5 ms 内连续抵达</text>
+
+  <path class="edge-r" d="M190 131 H224"/>
+
+  <!-- Stale Router -->
+  <rect class="stale" x="226" y="86" width="232" height="90" rx="6"/>
+  <text class="head accent center" x="342" y="106">路由器查到陈旧快照</text>
+  <text class="code center" x="342" y="129">t = 0..5 ms：副本 A 排队 = 0</text>
+  <text class="small center" x="342" y="150">且 A 命中共享前缀，打分始终最低</text>
+  <text class="small accent center" x="342" y="166">→ 20 条全部派往副本 A</text>
+
+  <path class="edge-r" d="M458 106 H504"/>
+
+  <!-- Replicas Top -->
+  <text class="code accent" x="512" y="108">副本 A (热)</text>
+  <rect class="stale" x="614" y="90" width="230" height="24" rx="4"/>
+  <text class="code accent center" x="729" y="102">20 / 20 条集中涌入 → 排队雪崩</text>
+
+  <text class="code" x="512" y="138">副本 B</text>
+  <rect class="idle" x="614" y="122" width="230" height="22" rx="4"/>
+  <text class="small center" x="729" y="133">0 条 · GPU 闲置</text>
+
+  <text class="code" x="512" y="166">副本 C</text>
+  <rect class="idle" x="614" y="150" width="230" height="22" rx="4"/>
+  <text class="small center" x="729" y="161">0 条 · GPU 闲置</text>
+
+  <!-- Bottom Panel: Optimistic Accounting + Calibration -->
+  <rect class="panel" x="20" y="206" width="840" height="184" rx="8"/>
+  <text class="head green" x="36" y="230">② 本地乐观记账 + 异步回执校准 → 派发瞬间更新本地负荷，平滑摊开流量</text>
+
+  <!-- Burst Box 2 -->
+  <rect class="burst" x="36" y="244" width="154" height="84" rx="6"/>
+  <text class="head amber center" x="113" y="266">同一波突发请求</text>
+  <text class="code center" x="113" y="288">20 条同前缀请求</text>
+  <text class="small center" x="113" y="308">在 5 ms 内连续抵达</text>
+
+  <path class="edge" d="M190 286 H224"/>
+
+  <!-- Optimistic Router -->
+  <rect class="opt" x="226" y="244" width="232" height="84" rx="6"/>
+  <text class="head green center" x="342" y="262">路由器本地乐观状态表</text>
+  <text class="code center" x="342" y="284">派发 #1→A：立刻 Q̂_A += Δ</text>
+  <text class="small center" x="342" y="303">第 2 条起见 Q̂_A 抬升，代价翻转</text>
+  <text class="small green center" x="342" y="319">→ 无需等心跳，立即分流至 B / C</text>
+
+  <!-- Fan-out Arrows -->
+  <path class="edge" d="M458 262 H504"/>
+  <path class="edge" d="M458 286 H504"/>
+  <path class="edge" d="M458 310 H504"/>
+
+  <!-- Replicas Bottom -->
+  <text class="code green" x="512" y="265">副本 A (热)</text>
+  <rect x="614" y="250" width="126" height="22" rx="4" fill="#fcf1df" stroke="#c08c47"/>
+  <text class="code amber center" x="677" y="261">8 条（热命中）</text>
+  <rect class="idle" x="744" y="250" width="100" height="22" rx="4"/>
+  <text class="small center" x="794" y="261">无雪崩</text>
+
+  <text class="code green" x="512" y="292">副本 B</text>
+  <rect x="614" y="277" width="96" height="22" rx="4" fill="#dfefe6" stroke="#5f9a81"/>
+  <text class="code green center" x="662" y="288">6 条分摊</text>
+
+  <text class="code green" x="512" y="319">副本 C</text>
+  <rect x="614" y="304" width="96" height="22" rx="4" fill="#dfefe6" stroke="#5f9a81"/>
+  <text class="code green center" x="662" y="315">6 条分摊</text>
+
+  <!-- Bottom Calibration Strip inside Panel 2 -->
+  <rect class="cal" x="36" y="340" width="276" height="38" rx="6"/>
+  <text class="code blue center" x="174" y="352">1. 派发瞬间（立刻乐观记账）</text>
+  <text class="small center" x="174" y="368">Q̂_P += 未命中块，Q̂_D += 预估块</text>
+
+  <path class="edge-b" d="M312 359 H340"/>
+
+  <rect class="cal" x="342" y="340" width="222" height="38" rx="6"/>
+  <text class="code blue center" x="453" y="352">2. 收到首 token 回执</text>
+  <text class="small center" x="453" y="368">扣除该请求的 Prefill 记账量</text>
+
+  <path class="edge-b" d="M564 359 H592"/>
+
+  <rect class="cal" x="594" y="340" width="250" height="38" rx="6"/>
+  <text class="code blue center" x="719" y="352">3. 收到 EOS / 周期心跳</text>
+  <text class="small center" x="719" y="368">消账 Decode 负荷并校准真实队列值</text>
+
+  <!-- Footer Note -->
+  <text class="small" x="24" y="408">乐观记账把队列可见延迟从 50–100 ms 的遥测周期压缩到微秒级派发瞬间，异步回执再消除长期累计误差。</text>
+</svg>

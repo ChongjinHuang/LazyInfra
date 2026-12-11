@@ -1,30 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="590" viewBox="0 0 1500 590" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1444" height="390" viewBox="0 0 1444 390" role="img" aria-labelledby="title desc">
   <title id="title">八维 RoPE 的两种通道配对布局</title>
   <desc id="desc">相邻配对 interleaved 是零与一、二与三、四与五、六与七。前后半区配对 split-half 是零与四、一与五、二与六、三与七。相同字母表示同一旋转平面的两个通道；不能只交换名称而不重排权重。</desc>
-  <rect width="1500" height="590" fill="#fbfdfb"/>
-  <g font-family="PingFang SC,Arial,sans-serif" fill="#174540">
-    <text x="50" y="64" font-size="36" font-weight="600">八维 RoPE：先确定哪两个通道组成一个旋转平面</text>
-    <text x="50" y="103" font-size="24">每个框内的字母标识一对；通道编号从 0 开始。两边都各有四个旋转平面。</text>
-    <rect x="50" y="145" width="660" height="350" rx="13" fill="#edf5f2" stroke="#aac9c0" stroke-width="2"/>
-    <rect x="790" y="145" width="660" height="350" rx="13" fill="#fff8e6" stroke="#d6bc82" stroke-width="2"/>
-    <text x="78" y="191" font-size="29" font-weight="600">相邻配对 interleaved</text>
-    <text x="818" y="191" font-size="29" font-weight="600">前后半区配对 split-half</text>
-    <g font-size="23" font-weight="600">
-      <text x="108" y="244">0</text><text x="184" y="244">1</text><text x="260" y="244">2</text><text x="336" y="244">3</text><text x="412" y="244">4</text><text x="488" y="244">5</text><text x="564" y="244">6</text><text x="640" y="244">7</text>
-      <text x="848" y="244">0</text><text x="924" y="244">1</text><text x="1000" y="244">2</text><text x="1076" y="244">3</text><text x="1152" y="244">4</text><text x="1228" y="244">5</text><text x="1304" y="244">6</text><text x="1380" y="244">7</text>
+  <rect x="0" y="0" width="1444" height="390" fill="#FFFFFF" />
+  <g transform="translate(-28 -130)">
+    <g font-family="PingFang SC,Arial,sans-serif" fill="#174540">
+      <rect x="50" y="145" width="660" height="350" rx="13" fill="#FFFFFF" stroke="#aac9c0" stroke-width="2" />
+      <rect x="790" y="145" width="660" height="350" rx="13" fill="#FFFFFF" stroke="#d6bc82" stroke-width="2" />
+      <text x="78" y="191" font-size="29" font-weight="600">相邻配对 interleaved</text>
+      <text x="818" y="191" font-size="29" font-weight="600">前后半区配对 split-half</text>
+      <g font-size="23" font-weight="600">
+        <text x="108" y="244">0</text>
+        <text x="184" y="244">1</text>
+        <text x="260" y="244">2</text>
+        <text x="336" y="244">3</text>
+        <text x="412" y="244">4</text>
+        <text x="488" y="244">5</text>
+        <text x="564" y="244">6</text>
+        <text x="640" y="244">7</text>
+        <text x="848" y="244">0</text>
+        <text x="924" y="244">1</text>
+        <text x="1000" y="244">2</text>
+        <text x="1076" y="244">3</text>
+        <text x="1152" y="244">4</text>
+        <text x="1228" y="244">5</text>
+        <text x="1304" y="244">6</text>
+        <text x="1380" y="244">7</text>
+      </g>
+      <g stroke="#9cbbb2" stroke-width="2">
+        <rect x="77" y="263" width="70" height="75" rx="7" fill="#66baa7" />
+        <rect x="153" y="263" width="70" height="75" rx="7" fill="#66baa7" />
+        <rect x="229" y="263" width="70" height="75" rx="7" fill="#f4d47c" />
+        <rect x="305" y="263" width="70" height="75" rx="7" fill="#f4d47c" />
+        <rect x="381" y="263" width="70" height="75" rx="7" fill="#a8ccec" />
+        <rect x="457" y="263" width="70" height="75" rx="7" fill="#a8ccec" />
+        <rect x="533" y="263" width="70" height="75" rx="7" fill="#f2b9ac" />
+        <rect x="609" y="263" width="70" height="75" rx="7" fill="#f2b9ac" />
+        <rect x="817" y="263" width="70" height="75" rx="7" fill="#66baa7" />
+        <rect x="893" y="263" width="70" height="75" rx="7" fill="#f4d47c" />
+        <rect x="969" y="263" width="70" height="75" rx="7" fill="#a8ccec" />
+        <rect x="1045" y="263" width="70" height="75" rx="7" fill="#f2b9ac" />
+        <rect x="1121" y="263" width="70" height="75" rx="7" fill="#66baa7" />
+        <rect x="1197" y="263" width="70" height="75" rx="7" fill="#f4d47c" />
+        <rect x="1273" y="263" width="70" height="75" rx="7" fill="#a8ccec" />
+        <rect x="1349" y="263" width="70" height="75" rx="7" fill="#f2b9ac" />
+      </g>
+      <g font-size="30" font-weight="600">
+        <text x="101" y="310">A</text>
+        <text x="177" y="310">A</text>
+        <text x="253" y="310">B</text>
+        <text x="329" y="310">B</text>
+        <text x="405" y="310">C</text>
+        <text x="481" y="310">C</text>
+        <text x="557" y="310">D</text>
+        <text x="633" y="310">D</text>
+        <text x="841" y="310">A</text>
+        <text x="917" y="310">B</text>
+        <text x="993" y="310">C</text>
+        <text x="1069" y="310">D</text>
+        <text x="1145" y="310">A</text>
+        <text x="1221" y="310">B</text>
+        <text x="1297" y="310">C</text>
+        <text x="1373" y="310">D</text>
+      </g>
+      <text x="78" y="402" font-size="27">A=(0,1)　B=(2,3)</text>
+      <text x="78" y="447" font-size="27">C=(4,5)　D=(6,7)</text>
+      <text x="818" y="402" font-size="27">A=(0,4)　B=(1,5)</text>
+      <text x="818" y="447" font-size="27">C=(2,6)　D=(3,7)</text>
     </g>
-    <g stroke="#9cbbb2" stroke-width="2">
-      <rect x="77" y="263" width="70" height="75" rx="7" fill="#66baa7"/><rect x="153" y="263" width="70" height="75" rx="7" fill="#66baa7"/><rect x="229" y="263" width="70" height="75" rx="7" fill="#f4d47c"/><rect x="305" y="263" width="70" height="75" rx="7" fill="#f4d47c"/><rect x="381" y="263" width="70" height="75" rx="7" fill="#a8ccec"/><rect x="457" y="263" width="70" height="75" rx="7" fill="#a8ccec"/><rect x="533" y="263" width="70" height="75" rx="7" fill="#f2b9ac"/><rect x="609" y="263" width="70" height="75" rx="7" fill="#f2b9ac"/>
-      <rect x="817" y="263" width="70" height="75" rx="7" fill="#66baa7"/><rect x="893" y="263" width="70" height="75" rx="7" fill="#f4d47c"/><rect x="969" y="263" width="70" height="75" rx="7" fill="#a8ccec"/><rect x="1045" y="263" width="70" height="75" rx="7" fill="#f2b9ac"/><rect x="1121" y="263" width="70" height="75" rx="7" fill="#66baa7"/><rect x="1197" y="263" width="70" height="75" rx="7" fill="#f4d47c"/><rect x="1273" y="263" width="70" height="75" rx="7" fill="#a8ccec"/><rect x="1349" y="263" width="70" height="75" rx="7" fill="#f2b9ac"/>
-    </g>
-    <g font-size="30" font-weight="600">
-      <text x="101" y="310">A</text><text x="177" y="310">A</text><text x="253" y="310">B</text><text x="329" y="310">B</text><text x="405" y="310">C</text><text x="481" y="310">C</text><text x="557" y="310">D</text><text x="633" y="310">D</text>
-      <text x="841" y="310">A</text><text x="917" y="310">B</text><text x="993" y="310">C</text><text x="1069" y="310">D</text><text x="1145" y="310">A</text><text x="1221" y="310">B</text><text x="1297" y="310">C</text><text x="1373" y="310">D</text>
-    </g>
-    <text x="78" y="402" font-size="27">A=(0,1)　B=(2,3)</text>
-    <text x="78" y="447" font-size="27">C=(4,5)　D=(6,7)</text>
-    <text x="818" y="402" font-size="27">A=(0,4)　B=(1,5)</text>
-    <text x="818" y="447" font-size="27">C=(2,6)　D=(3,7)</text>
-    <text x="50" y="551" font-size="24">从一种 checkpoint 布局换到另一种时，要按配对规则重排 Q/K 权重与旋转实现。</text>
   </g>
 </svg>
