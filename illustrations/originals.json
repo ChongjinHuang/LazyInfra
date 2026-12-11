@@ -14,7 +14,7 @@
   },
   {
     "section": "17.1",
-    "heading": "两条样本怎样组成一个 packed 输入",
+    "heading": "序列打包与文档边界",
     "file": "d2l-lang-model-data.svg",
     "caption": "字符级输入与目标错开一位。打包时对每篇文档单独应用该关系，文档末行不预测下一篇的首词。",
     "source": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/img/lang-model-data.svg",

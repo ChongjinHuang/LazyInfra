@@ -12,7 +12,7 @@ Token 是分词后的词元。MBS 数每个数据副本的一次微批槽位，G
 
 > 样本打包 | packed sequence
 
-[阅读正文](../chapters/pretraining.md#两条样本怎样组成一个-packed-输入)
+[阅读正文](../chapters/pretraining.md#序列打包与文档边界)
 
 把多篇文本放进同一个序列槽以减少填充；独立文档仍须保留各自的注意力边界、位置和损失掩码。
 
