@@ -91,6 +91,21 @@
   },
   {
     "section": "5.1",
+    "heading": "三轴 RoPE 怎样作用于 Q、K",
+    "file": "mrope-score-comparison.svg",
+    "caption": "三幅图只比较同一六维头的宽度通道对，其余四个通道设为零。蓝色箭头为 V3 的查询，绿色箭头为候选键；同向时两箭头重合。横轴、纵轴分别为这对通道的第一、第二个分量。旋转保持长度，却可改变夹角与点积；实际频率按模型配置确定。",
+    "source": "",
+    "author": "Infra宝典",
+    "license": "本书原创插图",
+    "license_url": "",
+    "method": "svg",
+    "reference": "https://arxiv.org/abs/2104.09864",
+    "anchor_text": "图中只画宽度通道对",
+    "anchor_id": "fig-ch5-1-8",
+    "adaptation": "沿用 V3 查询与 V2、V1 候选键，隔离宽度通道对，展示教学频率 π/4 下的向量、点积和按六维头缩放后的分数。"
+  },
+  {
+    "section": "5.1",
     "heading": "视觉编码器与语言主干的可见范围",
     "file": "attention-visibility.svg",
     "caption": "行 Q 表示查询，列 K 表示键。左侧 P0—P15 是 patch 编号，所有 patch 在同一图片内双向可见；右侧是十位置语言序列的因果范围，橙框标出视觉位置 2—5。蓝色表示允许读取，灰色表示屏蔽。",
