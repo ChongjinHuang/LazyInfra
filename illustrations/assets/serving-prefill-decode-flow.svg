@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="332" viewBox="0 0 420 332" role="img" aria-labelledby="title desc">
+  <title id="title">同一条请求的 Prefill 与两步 Decode</title>
+  <desc id="desc">三个提示 token 写入三格 KV 后得到输出一，输出一回送后写入第四格并得到输出二，输出二回送后写入第五格并得到输出三。</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #18362e; font-size: 14px }
+    .heading { font-weight: 700; font-size: 16px }
+    .output { font-weight: 700; fill: #884b13 }
+    .kv { fill: #246854; font-weight: 650 }
+    .return { fill: #884b13; font-size: 13px }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#9b591f"/>
+    </marker>
+  </defs>
+  <rect x="18" y="8" width="384" height="78" rx="9" fill="#eef7f1" stroke="#b9d4c7"/>
+  <rect x="18" y="128" width="384" height="78" rx="9" fill="#fbf5ea" stroke="#e5cdaa"/>
+  <rect x="18" y="248" width="384" height="78" rx="9" fill="#fbf5ea" stroke="#e5cdaa"/>
+  <text x="33" y="30" class="heading">Prefill</text>
+  <text x="33" y="55">输入「小猫」「蹲在」「窗边」</text>
+  <text x="33" y="75" class="kv">写入 3 格 KV</text>
+  <text x="385" y="75" text-anchor="end" class="output">生成输出 1</text>
+  <path d="M385,86 V98 H42 V124" fill="none" stroke="#9b591f" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="58" y="117" class="return">把输出 1 送回模型</text>
+  <text x="33" y="150" class="heading">Decode 第 1 步</text>
+  <text x="33" y="175">送入输出 1，读取历史的 3 格</text>
+  <text x="33" y="195" class="kv">追加 1 格，KV 共 4 格</text>
+  <text x="385" y="195" text-anchor="end" class="output">生成输出 2</text>
+  <path d="M385,206 V218 H42 V244" fill="none" stroke="#9b591f" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="58" y="237" class="return">把输出 2 送回模型</text>
+  <text x="33" y="270" class="heading">Decode 第 2 步</text>
+  <text x="33" y="295">送入输出 2，读取历史的 4 格</text>
+  <text x="33" y="315" class="kv">追加 1 格，KV 共 5 格</text>
+  <text x="385" y="315" text-anchor="end" class="output">生成输出 3</text>
+</svg>

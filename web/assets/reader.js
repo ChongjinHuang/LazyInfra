@@ -92,7 +92,9 @@ function revealSection() {
   const encoded = encodeURIComponent(id);
   const target = document.getElementById(id);
   if (!target) {
-    const destination = atlasRedirects[encoded] ?? legacy?.getAttribute('href');
+    const page = location.pathname.split('/').pop();
+    const destination = atlasRedirects[`${page}#${encoded}`] ?? atlasRedirects[encoded]
+      ?? legacy?.getAttribute('href');
     if (destination && new URL(destination, location.href).href !== location.href) location.replace(destination);
     return;
   }

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 432" role="img" aria-labelledby="title desc">
+  <title id="title">H100 SXM 的 BF16 屋顶线</title>
+  <desc id="desc">横轴是算术强度，单位 FLOPs/B。纵轴是理论吞吐上限，单位 TFLOPS。两轴均为对数刻度。斜线受 3.35 TB/s 的 HBM 带宽限制，水平线是 989 TFLOPS 的 BF16 稠密计算上限。单 token Decode 对应算术强度约 1，理论上限为 3.35 TFLOPS。两线在约 295 FLOPs/B 相交。</desc>
+  <style>
+    text { font: 15px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17372f; }
+    .title { font-size: 22px; font-weight: 700; }
+    .axis-label, .strong { font-weight: 650; }
+    .tick-label, .note { font-size: 14px; fill: #4e6059; }
+    .grid { stroke: #d4e0d7; stroke-width: 1; stroke-dasharray: 4 4; }
+    .axis { fill: none; stroke: #668275; stroke-width: 1.5; }
+    .bandwidth { fill: #225d4e; }
+    .compute { fill: #2f5568; }
+  </style>
+
+  <rect x="1" y="1" width="878" height="430" rx="10" fill="#f4f8f3" stroke="#c7d6cc"/>
+  <text class="title" x="26" y="35">H100 SXM 的 BF16 屋顶线</text>
+  <text class="axis-label" x="96" y="65">理论吞吐上限（TFLOPS）</text>
+
+  <!-- Log scales: AI 0.75–1600 FLOPs/B, throughput 2–1600 TFLOPS. -->
+  <rect x="96" y="76" width="734" height="258" fill="#fff"/>
+  <path d="M96 325.20L668.17 94.57V334H96Z" fill="#e7f1ea"/>
+  <path d="M668.17 94.57H830V334H668.17Z" fill="#eaf1f3"/>
+  <path class="grid" d="M96 94.57H830M96 183.01H830M96 271.88H830M123.55 76V334M344.03 76V334M564.51 76V334M785 76V334"/>
+  <path class="axis" d="M96 76V334H830"/>
+  <text class="tick-label" text-anchor="end" x="84" y="100">989</text>
+  <text class="tick-label" text-anchor="end" x="84" y="188">100</text>
+  <text class="tick-label" text-anchor="end" x="84" y="277">10</text>
+  <text class="tick-label" text-anchor="end" x="84" y="339">2</text>
+  <text class="tick-label" text-anchor="middle" x="123.55" y="357">1</text>
+  <text class="tick-label" text-anchor="middle" x="344.03" y="357">10</text>
+  <text class="tick-label" text-anchor="middle" x="564.51" y="357">100</text>
+  <text class="tick-label" text-anchor="middle" x="785" y="357">1000</text>
+
+  <!-- P = min(3.35 × AI, 989). The bend is at AI = 989 / 3.35. -->
+  <path d="M668.17 94.57V334" fill="none" stroke="#3a6073" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <path id="bandwidth-roof" d="M96 325.20L668.17 94.57" fill="none" stroke="#225d4e" stroke-width="4" stroke-linecap="round"/>
+  <path id="compute-roof" d="M668.17 94.57H830" fill="none" stroke="#3a6073" stroke-width="4" stroke-linecap="round"/>
+  <text class="strong bandwidth" x="330" y="151">HBM 带宽上限</text>
+  <text class="bandwidth" x="330" y="173">3.35 TB/s × 算术强度</text>
+  <text class="strong compute" x="830" y="65" text-anchor="end">BF16 稠密计算上限 989 TFLOPS</text>
+  <text class="strong compute" x="693" y="139">算力 / 带宽拐点</text>
+  <text class="compute" x="693" y="163">约 295 FLOPs/B</text>
+  <text class="compute" x="693" y="186">约 295 token/步</text>
+  <circle id="ridge-point" cx="668.17" cy="94.57" r="5.5" fill="#3a6073" stroke="#fff" stroke-width="2"/>
+
+  <path d="M123.55 314.09L152 278H169" fill="none" stroke="#9a4a3a" stroke-width="1.5"/>
+  <circle id="one-token-decode" cx="123.55" cy="314.09" r="5.5" fill="#9a4a3a" stroke="#fff" stroke-width="2"/>
+  <rect x="169" y="236" width="162" height="66" rx="6" fill="#fcf4eb" stroke="#d7b9a2"/>
+  <text class="strong" x="182" y="257">单 token Decode</text>
+  <text x="182" y="277">3.35 TFLOPS</text>
+  <text class="note" x="182" y="294">约为峰值的 0.34%</text>
+  <text class="axis-label" x="463" y="382" text-anchor="middle">算术强度（FLOPs/B）</text>
+  <text class="note" x="463" y="410" text-anchor="middle">两轴为对数刻度。权重读取占主导时，BF16 每步合并 B 个 token，算术强度约为 B FLOPs/B。</text>
+</svg>

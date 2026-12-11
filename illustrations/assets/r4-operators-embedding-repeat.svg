@@ -1,43 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="690" viewBox="0 0 1500 690" role="img" aria-labelledby="title desc">
-  <title id="title">Embedding 重复索引的前向与反向</title>
-  <desc id="desc">三个位置的 ID 为 2、2、1，前两个位置读同一词表行。某一维上游梯度为 3、负 1、4，词表第 2 行得到 2，第 1 行得到 4，其余行得到 0。</desc>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#23766d"/></marker>
-  </defs>
-  <rect width="1500" height="690" fill="#fbfdfb"/>
-  <g font-family="PingFang SC,Arial,sans-serif" fill="#174540">
-    <text x="52" y="65" font-size="36" font-weight="600">Embedding：同一词表行可被多次读取，梯度要相加</text>
-    <text x="52" y="107" font-size="25">只看 embedding 的某一维；词表行号和位置都从 0 开始。</text>
-    <rect x="50" y="143" width="650" height="475" rx="15" fill="#edf5f2" stroke="#a8c4bb" stroke-width="2"/>
-    <rect x="760" y="143" width="690" height="475" rx="15" fill="#fff8e6" stroke="#d6bc82" stroke-width="2"/>
-    <text x="76" y="190" font-size="29" font-weight="600">前向：按 ID 读取 E</text>
-    <text x="787" y="190" font-size="29" font-weight="600">反向：按 ID 汇总 dE</text>
-    <text x="81" y="243" font-size="24" font-weight="600">位置</text>
-    <text x="211" y="243" font-size="24" font-weight="600">ID</text>
-    <text x="320" y="243" font-size="24" font-weight="600">读到的值</text>
-    <text x="518" y="243" font-size="24" font-weight="600">上游梯度</text>
-    <text x="790" y="243" font-size="24" font-weight="600">词表行</text>
-    <text x="955" y="243" font-size="24" font-weight="600">收到的贡献</text>
-    <text x="1275" y="243" font-size="24" font-weight="600">dE</text>
-    <g font-size="27">
-      <rect x="74" y="263" width="602" height="68" rx="8" fill="#d6ece3"/>
-      <text x="96" y="307">0</text><text x="225" y="307">2</text><text x="320" y="307">E[2]</text><text x="557" y="307">+3</text>
-      <rect x="74" y="344" width="602" height="68" rx="8" fill="#d6ece3"/>
-      <text x="96" y="388">1</text><text x="225" y="388">2</text><text x="320" y="388">E[2]</text><text x="557" y="388">−1</text>
-      <rect x="74" y="425" width="602" height="68" rx="8" fill="#e8f1ed"/>
-      <text x="96" y="469">2</text><text x="225" y="469">1</text><text x="320" y="469">E[1]</text><text x="557" y="469">+4</text>
-      <rect x="786" y="263" width="637" height="57" rx="8" fill="#fffdf4"/>
-      <text x="824" y="301">0</text><text x="955" y="301">没有读取</text><text x="1300" y="301">0</text>
-      <rect x="786" y="331" width="637" height="57" rx="8" fill="#fce8af"/>
-      <text x="824" y="369">1</text><text x="955" y="369">位置 2 的 +4</text><text x="1300" y="369">4</text>
-      <rect x="786" y="399" width="637" height="57" rx="8" fill="#f9df9a"/>
-      <text x="824" y="437">2</text><text x="955" y="437">位置 0 的 +3、位置 1 的 −1</text><text x="1300" y="437">2</text>
-      <rect x="786" y="467" width="637" height="57" rx="8" fill="#fffdf4"/>
-      <text x="824" y="505">3</text><text x="955" y="505">没有读取</text><text x="1300" y="505">0</text>
-    </g>
-    <path d="M697 345H748" stroke="#23766d" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-    <text x="77" y="570" font-size="25">位置 0、1 的输出数值相同；它们收到的上游梯度可以不同。</text>
-    <text x="787" y="570" font-size="25">覆盖写只留下最后一份梯度；正确结果是 3 + (−1) = 2。</text>
-    <text x="52" y="662" font-size="24">检查点：未出现的 ID 梯度为 0；重复 ID 要求和，不能取平均。</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="550" viewBox="0 0 1600 550" role="img" aria-labelledby="title desc">
+<title id="title">Embedding 查表与重复行梯度累加</title>
+<desc id="desc">ID 为 2、2、1。某一维收到梯度 3、负 1、4；共享参数行 E[2] 的梯度为 2，E[1] 的梯度为 4。</desc>
+<rect x="0" y="0" width="1600" height="550" fill="#FFFFFF"/>
+<rect x="28" y="28" width="650" height="494" rx="14" fill="#FFFFFF" stroke="#BED0CA" stroke-width="1.8"/>
+<rect x="810" y="28" width="762" height="494" rx="14" fill="#FFFFFF" stroke="#DAC8A7" stroke-width="1.8"/>
+<text x="55" y="66" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="27" font-weight="600" fill="#397E72" text-anchor="start" dominant-baseline="middle">前向 · 按 ID 读取 E</text>
+<text x="840" y="66" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="27" font-weight="600" fill="#A46D2D" text-anchor="start" dominant-baseline="middle">反向 · 按词表行累加 dE</text>
+<text x="105" y="130" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="600" fill="#173F39" text-anchor="middle" dominant-baseline="middle">位置</text>
+<text x="205" y="130" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="600" fill="#173F39" text-anchor="middle" dominant-baseline="middle">ID</text>
+<text x="365" y="130" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="600" fill="#173F39" text-anchor="middle" dominant-baseline="middle">读到的值</text>
+<text x="565" y="130" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="600" fill="#173F39" text-anchor="middle" dominant-baseline="middle">上游梯度</text>
+<text x="885" y="130" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="600" fill="#173F39" text-anchor="middle" dominant-baseline="middle">词表行</text>
+<text x="1195" y="130" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="600" fill="#173F39" text-anchor="middle" dominant-baseline="middle">收到的贡献</text>
+<text x="1490" y="130" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="24" font-weight="600" fill="#173F39" text-anchor="middle" dominant-baseline="middle">dE</text>
+<rect x="53" y="165" width="600" height="64" rx="8" fill="#E5F3EC" stroke="none" stroke-width="1.8"/>
+<text x="105" y="197" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="400" fill="#173F39" text-anchor="middle" dominant-baseline="middle">0</text>
+<text x="205" y="197" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="400" fill="#173F39" text-anchor="middle" dominant-baseline="middle">2</text>
+<text x="365" y="197" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="400" fill="#173F39" text-anchor="middle" dominant-baseline="middle">E[2]</text>
+<text x="565" y="197" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="400" fill="#173F39" text-anchor="middle" dominant-baseline="middle">+3</text>
+<rect x="53" y="245" width="600" height="64" rx="8" fill="#E5F3EC" stroke="none" stroke-width="1.8"/>
+<text x="105" y="277" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="400" fill="#173F39" text-anchor="middle" dominant-baseline="middle">1</text>
+<text x="205" y="277" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="400" fill="#173F39" text-anchor="middle" dominant-baseline="middle">2</text>
+<text x="365" y="277" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="400" fill="#173F39" text-anchor="middle" dominant-baseline="middle">E[2]</text>
+<text x="565" y="277" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="400" fill="#173F39" text-anchor="middle" dominant-baseline="middle">−1</text>
+<rect x="53" y="325" width="600" height="64" rx="8" fill="#F1F6F3" stroke="none" stroke-width="1.8"/>
+<text x="105" y="357" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="400" fill="#173F39" text-anchor="middle" dominant-baseline="middle">2</text>
+<text x="205" y="357" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="400" fill="#173F39" text-anchor="middle" dominant-baseline="middle">1</text>
+<text x="365" y="357" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="400" fill="#173F39" text-anchor="middle" dominant-baseline="middle">E[1]</text>
+<text x="565" y="357" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="400" fill="#173F39" text-anchor="middle" dominant-baseline="middle">+4</text>
+<rect x="836" y="165" width="710" height="64" rx="8" fill="#FAFBF9" stroke="none" stroke-width="1.8"/>
+<text x="885" y="197" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="400" fill="#173F39" text-anchor="middle" dominant-baseline="middle">0</text>
+<text x="1195" y="197" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="23" font-weight="400" fill="#173F39" text-anchor="middle" dominant-baseline="middle">没有读取</text>
+<text x="1490" y="197" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="400" fill="#173F39" text-anchor="middle" dominant-baseline="middle">0</text>
+<rect x="836" y="245" width="710" height="64" rx="8" fill="#FFF0D0" stroke="none" stroke-width="1.8"/>
+<text x="885" y="277" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="400" fill="#173F39" text-anchor="middle" dominant-baseline="middle">1</text>
+<text x="1195" y="277" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="23" font-weight="400" fill="#173F39" text-anchor="middle" dominant-baseline="middle">位置 2：+4</text>
+<text x="1490" y="277" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="400" fill="#173F39" text-anchor="middle" dominant-baseline="middle">4</text>
+<rect x="836" y="325" width="710" height="64" rx="8" fill="#FFF0D0" stroke="none" stroke-width="1.8"/>
+<text x="885" y="357" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="400" fill="#173F39" text-anchor="middle" dominant-baseline="middle">2</text>
+<text x="1195" y="357" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="23" font-weight="400" fill="#173F39" text-anchor="middle" dominant-baseline="middle">位置 0：+3；位置 1：−1</text>
+<text x="1490" y="357" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="400" fill="#173F39" text-anchor="middle" dominant-baseline="middle">2</text>
+<rect x="836" y="405" width="710" height="64" rx="8" fill="#FAFBF9" stroke="none" stroke-width="1.8"/>
+<text x="885" y="437" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="400" fill="#173F39" text-anchor="middle" dominant-baseline="middle">3</text>
+<text x="1195" y="437" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="23" font-weight="400" fill="#173F39" text-anchor="middle" dominant-baseline="middle">没有读取</text>
+<text x="1490" y="437" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="26" font-weight="400" fill="#173F39" text-anchor="middle" dominant-baseline="middle">0</text>
+<polyline points="690,275 798,275" fill="none" stroke="#397E72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="798,275 789.00,278.87 789.00,271.13" fill="#397E72"/>
 </svg>

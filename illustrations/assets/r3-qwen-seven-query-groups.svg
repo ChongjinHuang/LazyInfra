@@ -2,12 +2,12 @@
 <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#237f72"/></marker></defs>
 <rect width="1200" height="720" rx="20" fill="#f5f9fa"/>
 <g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#173b3a">
-<text x="40" y="52" font-size="29" font-weight="700" fill="#173b3a" text-anchor="start">Qwen2-7B：每 7 个查询头读取同一个 KV 头</text>
+<text x="40" y="52" font-size="29" font-weight="700" fill="#173b3a" text-anchor="start">Qwen2.5-7B：每 7 个查询头读取同一个 KV 头</text>
 <text x="40" y="94" font-size="21" font-weight="400" fill="#173b3a" text-anchor="start">头编号从 0 开始；每头宽 128。按完整 KV 组做 TP=2，避免把组内查询打散。</text>
 <rect x="40" y="125" width="1120" height="92" rx="10" fill="white" stroke="#b9cdcc"/>
-<text x="63" y="162" font-size="25" font-weight="700" fill="#173b3a" text-anchor="start">Qwen1.5-7B：q0 → KV0，q1 → KV1，…，q31 → KV31</text>
+<text x="63" y="162" font-size="25" font-weight="700" fill="#173b3a" text-anchor="start">标准 MHA 对照（32:32）：q0 → KV0，q1 → KV1，…，q31 → KV31</text>
 <text x="63" y="198" font-size="22" font-weight="400" fill="#173b3a" text-anchor="start">32 个查询头各有独立键值头；这里的“KV”包含一个 K 头和一个 V 头。</text>
-<text x="65" y="254" font-size="24" font-weight="700" fill="#173b3a" text-anchor="start">Qwen2-7B：28 个查询头</text>
+<text x="65" y="254" font-size="24" font-weight="700" fill="#173b3a" text-anchor="start">Qwen2.5-7B：28 个查询头</text>
 <text x="670" y="254" font-size="24" font-weight="700" fill="#173b3a" text-anchor="start">4 个 KV 头</text>
 <text x="940" y="254" font-size="24" font-weight="700" fill="#173b3a" text-anchor="start">TP=2 分配</text>
 <rect x="52" y="278" width="515" height="59" rx="10" fill="#d7eee7" stroke="#b9cdcc"/>
@@ -60,6 +60,6 @@
 <text x="950" y="550" font-size="24" font-weight="700" fill="#173b3a" text-anchor="start">rank 1</text>
 <rect x="40" y="606" width="1120" height="78" rx="10" fill="white" stroke="#b9cdcc"/>
 <text x="63" y="638" font-size="24" font-weight="700" fill="#173b3a" text-anchor="start">rank 0：q0–13 与 KV0–1；rank 1：q14–27 与 KV2–3。</text>
-<text x="63" y="670" font-size="22" font-weight="400" fill="#173b3a" text-anchor="start">每卡 14 个 Q 头、2 个 KV 头；查询仍各自计算权重，组内只共享 K/V。</text>
+<text x="63" y="670" font-size="21" font-weight="400" fill="#173b3a" text-anchor="start">每卡 14 个 Q 头、2 个 KV 头；Qwen3-8B 同理按 32 个 Q 头配 8 个 KV 头（4:1）分组。</text>
 </g>
 </svg>

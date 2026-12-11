@@ -149,7 +149,7 @@ C 在与 A 相同的探针条件下跑完十步。对每组分别在八个 rank�
 
 **用两种改动检查分母。** 保留原脚本的基线断言，先在纸上把每行的有效动作数改为一。此时按动作和按轨迹平均都应得到约 0.19795。再恢复原输入，只删去 session 2 的三动作行。动作分母从 11 降到 8，轨迹分母从 7 降到 6。session 2 仍有一行，因此它的内层动作分母从 4 降到 1，外层 session 分母仍为 4。
 
-复查真实日志时按行键关联动作计数和旧策略版本，见[外部 Agent 与轨迹采集](agent-rollout.md#201-rollout-调度工具日志训练行与动作掩码)。
+复查真实日志时按行键关联动作计数和旧策略版本，见[外部 Agent 与轨迹采集](agent-rollout.md#201-agent-轨迹采集rollout从单次交互到批量调度)。
 
 下表汇总本节案例和相关页面。phase-plan 的独立调度实验见本节[证据入口与范围](labs.md#证据入口与范围)。
 
@@ -160,7 +160,7 @@ C 在与 A 相同的探针条件下跑完十步。对每组分别在八个 rank�
 | LazyAttention | GEN/UND 分段、range/index 寻址、真实输入与整网接入审计 | [算子](attention.md#131-从单行到分块在线-softmax-与反向复算) |
 | Qwen 混合层技术讨论 | QSA、GDN、full attention 的 CP 路径是不同实现 | [Qwen](qwen.md#522-从-qwen-到-qwen38) |
 | 模型 Loader 与权重映射 | 逐层 graph 与 checkpoint 分支的一致性 | [新模型适配](adaptation.md#231-计算图差异分析与并行选型) |
-| Verl/Mimo | 推理端生成 token，verifier 判分，worker 写入训练队列。教学脚本包含 4 个 session、7 条轨迹和 11 个有效动作。`experiments/tj-smoke/results/results.json` 分别记录 Mimo 本地工具 smoke 和 Verl 单轮 RL 两步 smoke | [Agent Rollout](agent-rollout.md#201-rollout-调度工具日志训练行与动作掩码) |
+| Verl/Mimo | 推理端生成 token，verifier 判分，worker 写入训练队列。教学脚本包含 4 个 session、7 条轨迹和 11 个有效动作。`experiments/tj-smoke/results/results.json` 分别记录 Mimo 本地工具 smoke 和 Verl 单轮 RL 两步 smoke | [Agent Rollout](agent-rollout.md#201-agent-轨迹采集rollout从单次交互到批量调度) |
 
 ### 证据入口与范围
 
@@ -205,8 +205,8 @@ C 在与 A 相同的探针条件下跑完十步。对每组分别在八个 rank�
 | 梳理 FlashAttention 1 到 4；完善 Attention Kernel 教程 | [分块归一、输出 owner、Magi/FA4](attention.md#131-从单行到分块在线-softmax-与反向复算) | 论文机制、LazyAttention 的固定输入与 GPU replay 报告分开 |
 | 比较 CUDA 与 Triton 算子优化；理解 CUDA 中 CTA关系 | [CTA、program 与 shared bank](operators.md#123-cudatriton-基础warp-归约tile-与运行调度) | 地址手算、launch grid、实际编译配置 |
 | 编写 Transformer Engine FP8 教程 | [配置到实际 FP8 kernel](precision.md#141-bf16fp8fp4-的数据表示量化尺度与累加精度) | 三仓源码和历史日志证明选路；FP8 数值、速度需新运行 |
-| 梳理 Mimo 与 Verl 代码流程；梳理 verl 与 minoagent 的配合 | [采样、Gateway、判分、TQ](agent-rollout.md#201-rollout-调度工具日志训练行与动作掩码)、[GRPO 与 GAE](rl.md#193-ppo-的-gae-与-clipgrpo-的组内优势与损失归约) | 版本固定的源码、轨迹样例、CPU loss oracle |
-| 查询verl的Megatron和FSDP支持；解析 OPD 主线与 Flash RL | [路线和扩容](agent-rollout.md#202-异步采样的策略版本行为-logprob-与有效吞吐)、[训练引擎及模型适配](rl-onboarding.md#251-训练端与生成端对齐权重转换与-logprob) | 固定 upstream SHA；架构/内部计划与实验结论分开 |
+| 梳理 Mimo 与 Verl 代码流程；梳理 verl 与 minoagent 的配合 | [采样、Gateway、判分、TQ](agent-rollout.md#201-agent-轨迹采集rollout从单次交互到批量调度)、[GRPO 与 GAE](rl.md#193-ppo-的-gae-与-clipgrpo-的组内优势与损失归约) | 版本固定的源码、轨迹样例、CPU loss oracle |
+| 查询verl的Megatron和FSDP支持；解析 OPD 主线与 Flash RL | [路线和扩容](agent-rollout.md#202-异步采训流水线策略版本概率校正与有效吞吐)、[训练引擎及模型适配](rl-onboarding.md#251-训练端与生成端对齐权重转换与-logprob) | 固定 upstream SHA；架构/内部计划与实验结论分开 |
 | 对比 MFU44 与 magi timeline；分析 FA4 整网性能退化 | [同输入归因](performance.md#211-训练-baselinetrace-与关键路径)、[拷贝与融合](optimization.md#221-算子融合与通信计算重叠) | 同步每 rank 的样本、时间和执行分支 |
 | 分析 u1.5 关闭 DP Overlap 原因；优化 ms-swift 指标统计热路径；实验checkpointing优化recompute | [梯度就绪](optimization.md#221-算子融合与通信计算重叠)、[显存寿命](optimization.md#222-激活保存重算与-cpu-offload) | 梯度 owner、物理 shard、分阶段峰值、实际 timeline |
 | MFU 的 32K/28K 稀疏比较 | [规模预算与 FLOPs 口径](optimization.md#223-从-16-卡外推到-384512-卡) | 记录逻辑可见对、物理 tile 和有效 token |
@@ -389,7 +389,7 @@ R0 的值 2｜在两张卡输出的第零列出现 > 两个消费者求导｜第
 
 若第二次仍答“12，3”，先用 `call-B` 查执行端是否读取了 `B-v1`，再查宿主是否把这次调用的观测送入第二轮。若两次都答对却找不到调用记录，单凭答案无法区分模型读取了工具结果、复用了缓存，还是碰巧猜对。在相同生成设置下，可固定第二轮请求的其他内容，仅替换观测中的表，检查答案是否随预期变化。若要确认是否复用了缓存，还需核对对应请求的缓存键和命中记录。
 
-**动作掩码。** 对保存了原始采样 token 的接线，两轮中由待训练策略实际采样的目标位置都标为 `action_mask=1`，包括采样序列中的工具名和参数。宿主回填的观测是第二轮的条件输入，其位置标为 `action_mask=0`。如果每次请求单独构建训练行，第二轮前缀中复现的第一轮调用只作条件输入。若 API 只返回结构化 `tool_calls`，需从采样端取得原始 token 和对应位置，才能验证逐 token 掩码。逐位置对齐见[外部 Agent 与轨迹采集](agent-rollout.md#201-rollout-调度工具日志训练行与动作掩码)。
+**动作掩码。** 对保存了原始采样 token 的接线，两轮中由待训练策略实际采样的目标位置都标为 `action_mask=1`，包括采样序列中的工具名和参数。宿主回填的观测是第二轮的条件输入，其位置标为 `action_mask=0`。如果每次请求单独构建训练行，第二轮前缀中复现的第一轮调用只作条件输入。若 API 只返回结构化 `tool_calls`，需从采样端取得原始 token 和对应位置，才能验证逐 token 掩码。逐位置对齐见[外部 Agent 与轨迹采集](agent-rollout.md#201-agent-轨迹采集rollout从单次交互到批量调度)。
 
 若把环境补入的数字也标为生成动作，按掩码计算的策略损失就会把工具结果归到模型动作上。即使最终答案正确，这种归因也可能使梯度出错，具体方向取决于损失及其权重。
 

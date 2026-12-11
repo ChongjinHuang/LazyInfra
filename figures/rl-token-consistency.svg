@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="t d">
+<title id="t">重分词改变 Token 边界的原因与后果</title>
+<desc id="d">推理真实生成北和京两个独立动作，各记一个概率；若丢掉原始编号只存纯文本再重分词，合并为单个北京 Token，导致训练端动作数与概率数错位，推理端分歧点后的前缀缓存复用缩短。</desc>
+<style>
+  text{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;fill:#173d35;text-anchor:middle}
+  text.left-label{text-anchor:end}
+  text.right-label{text-anchor:start}
+</style>
+<defs>
+  <marker id="arrow-amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+    <path d="M0 0.5L6 3.5L0 6.5" fill="none" stroke="#9a641b" stroke-width="1.8"/>
+  </marker>
+</defs>
+<rect width="760" height="230" rx="8" fill="#f7faf6"/>
+
+<!-- Top row: Actual generation -->
+<text class="left-label" x="150" y="55" font-size="14" font-weight="700" fill="#266859">推理真实生成</text>
+<text class="left-label" x="150" y="75" font-size="12" fill="#47665e">逐词 2 次决策</text>
+
+<rect x="172" y="28" width="142" height="60" rx="7" fill="#e2f0d6" stroke="#266859" stroke-width="1.5"/>
+<text x="243" y="55" font-size="18" font-weight="700">北</text>
+<text x="243" y="76" font-size="12" fill="#266859">logp = -0.40</text>
+
+<rect x="328" y="28" width="142" height="60" rx="7" fill="#e2f0d6" stroke="#266859" stroke-width="1.5"/>
+<text x="399" y="55" font-size="18" font-weight="700">京</text>
+<text x="399" y="76" font-size="12" fill="#266859">logp = -0.30</text>
+
+<rect x="492" y="34" width="240" height="48" rx="6" fill="#fff" stroke="#9bb4a9" stroke-width="1.3"/>
+<text class="right-label" x="508" y="55" font-size="13" font-weight="700" fill="#266859">2 个动作 = 2 个概率</text>
+<text class="right-label" x="508" y="73" font-size="12" fill="#47665e">位置一一对应，可直接训练</text>
+
+<!-- Middle arrow -->
+<line x1="321" y1="95" x2="321" y2="132" stroke="#9a641b" stroke-width="2" marker-end="url(#arrow-amber)"/>
+<text class="right-label" x="336" y="119" font-size="13" font-weight="600" fill="#7c4f13">丢掉 ID，只存纯文本 "北京" 再重分词</text>
+
+<!-- Bottom row: After re-tokenization -->
+<text class="left-label" x="150" y="167" font-size="14" font-weight="700" fill="#7c4f13">训练端重分词</text>
+<text class="left-label" x="150" y="187" font-size="12" fill="#7c4f13">合并成 1 词</text>
+
+<rect x="172" y="140" width="298" height="60" rx="7" fill="#f9ebd2" stroke="#c7954a" stroke-width="1.6"/>
+<text x="321" y="167" font-size="18" font-weight="700" fill="#7c4f13">北 京</text>
+<text x="321" y="188" font-size="12" fill="#7c4f13">只剩 1 个 Token，填哪个概率？</text>
+
+<rect x="492" y="146" width="240" height="48" rx="6" fill="#f9ebd2" stroke="#c7954a" stroke-width="1.4"/>
+<text class="right-label" x="508" y="167" font-size="13" font-weight="700" fill="#7c4f13">1 个动作 ≠ 2 个概率</text>
+<text class="right-label" x="508" y="185" font-size="11.5" fill="#7c4f13">训练概率错位 · 分歧后缓存缩短</text>
+</svg>

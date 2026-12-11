@@ -47,14 +47,14 @@
 沿一条请求走完预填充和逐 token 输出，分清缓存、排队和通信各花多少时间，再用同一负载比较部署方式。
 
 - [第 15 章 · 生成流程与 KV Cache](chapters/generation.md)
-- [第 16 章 · 推理通信、路由与容量规划](chapters/inference-systems.md)
+- [第 16 章 · 推理通信、路由与容量规划](chapters/16-inference-systems.md)
 
 ## Part 6 · 训练范式篇（Training Paradigms）
 
 从原始语料、带答案的样本、偏好对到在线采样，依次核对数据从哪来、损失在哪些位置计算、训练怎样恢复。
 
 - [第 17 章 · 预训练（PT）与持续预训练（CPT）](chapters/pretraining.md)
-- [第 18 章 · 监督微调（SFT）与参数高效微调（PEFT）](chapters/finetuning.md)
+- [第 18 章 · 监督微调（SFT）](chapters/finetuning.md)
 - [第 19 章 · 离线偏好优化与在线强化学习](chapters/rl.md)
 - [第 20 章 · 外部 Agent 轨迹采集与异步训练](chapters/agent-rollout.md)
 
@@ -65,7 +65,7 @@
 - [第 21 章 · 性能 Profiling 与瓶颈定位](chapters/performance.md)
 - [第 22 章 · 系统级优化与规模外推](chapters/optimization.md)
 - [第 23 章 · 新模型接入方法论与验收标准](chapters/adaptation.md)
-- [第 24 章 · 预训练与微调的新模型接入实战](chapters/training-onboarding.md)
+- [第 24 章 · 预训练与微调的新模型接入实战](chapters/24-training-onboarding.md)
 - [第 25 章 · RL 训练实战与外部 Agent 联调](chapters/rl-onboarding.md)
 
 ## 附录 A · 实验与案例（Labs & Case Studies）

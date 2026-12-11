@@ -1,16 +1,16 @@
 [
   {
     "section": "1.1",
-    "heading": "",
-    "file": "d2l-ml-loop.svg",
-    "caption": "从左侧的设计模型出发，进入取数、更新模型、检查效果的循环。如果效果尚未达到要求，就回到中央继续取数。对采用反向传播的训练，更新模型可包含前向预测、损失计算、反向传播和参数更新。",
-    "source": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/img/ml-loop.svg",
-    "author": "Zhang、Lipton、Li、Smola《动手学深度学习》",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "method": "source",
-    "anchor_text": "一次训练迭代先取一批这样的文本",
-    "anchor_id": "fig-0-1-2"
+    "heading": "从预测下一个 token 到一次参数更新",
+    "anchor_id": "fig-0-1-2",
+    "source": "",
+    "author": "",
+    "license": "",
+    "license_url": "",
+    "method": "diagram",
+    "anchor_text": "图里第二行的标签比输入往左挪一格",
+    "file": "foundation-label-shift.webp",
+    "caption": "每列是一道预测题。第一列用「天气」预测「很」，第二列用「天气 很」预测「好」。末列在本例中没有下一个 token 可评分。"
   },
   {
     "section": "17.1",
@@ -35,7 +35,7 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "method": "source",
-    "anchor_text": "下图下方的 $x_1$ 到 $x_4$",
+    "anchor_text": "下面这张图只画一个位置",
     "anchor_id": "fig-0-1-4"
   },
   {
@@ -180,7 +180,7 @@
     "license": "本书原创示意图",
     "license_url": "",
     "method": "svg",
-    "anchor_text": "子层沿另一条路径计算增量",
+    "anchor_text": "传统残差连接写成",
     "anchor_id": "fig-4-3-17",
     "alt": "本章的普通残差基准是 x′=x+F(x)，F 包含子层归一化与变换。求和后没有额外激活；关闭 F 后，负数输入也沿恒等路径原样传递。mHC 接下来把这条旧流路径扩为多流混合。",
     "reference": "https://arxiv.org/abs/2512.24880"

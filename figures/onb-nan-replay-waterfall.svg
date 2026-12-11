@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 398" role="img" aria-labelledby="title desc">
+  <title id="title">NaN 与 Loss 爆炸排查：六道关卡固定输入重放与 K2-V2 线上回滚边界</title>
+  <desc id="desc">上半部分展示从最近稳定 checkpoint 取固定 batch 重放的六道拦截关卡：1 输入与分母检查、2 前向逐层激活、3 有效 Logits 与交叉熵、4 反向未缩放梯度与归约、5 梯度裁剪与优化器更新、6 更新后权重与下步前向；每关注明最先查什么。下半部分对照 K2-V2 §3.5 在约 464,000 步发生恶性 loss spike 时的线上自动告警、停机回滚与离线单变量算子归因之间的证据边界。</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#225d4e"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#9a4a3a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font: 12px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17372f; }
+    .title { font-size: 16px; font-weight: 700; }
+    .head { font-size: 13.5px; font-weight: 700; }
+    .code { font-family: ui-monospace, Menlo, "PingFang SC", monospace; font-size: 11px; font-weight: 600; }
+    .small { font-size: 11px; fill: #4e6059; }
+    .center { text-anchor: middle; dominant-baseline: central; }
+    .green { fill: #225d4e; font-weight: 700; }
+    .amber { fill: #8c5a1f; font-weight: 700; }
+    .accent { fill: #9a4a3a; font-weight: 700; }
+    .panel { fill: #ffffff; stroke: #c2d4ca; stroke-width: 1.4; }
+    .g1 { fill: #edf3f5; stroke: #7697aa; stroke-width: 1.3; }
+    .g2 { fill: #dfefe6; stroke: #5d947c; stroke-width: 1.3; }
+    .g3 { fill: #fcf1df; stroke: #c08c47; stroke-width: 1.3; }
+    .g4 { fill: #fbece8; stroke: #c9897b; stroke-width: 1.4; }
+    .edge { fill: none; stroke: #225d4e; stroke-width: 1.7; marker-end: url(#arr); }
+    .edge-r { fill: none; stroke: #9a4a3a; stroke-width: 1.6; stroke-dasharray: 4 3; marker-end: url(#arr-r); }
+  </style>
+
+  <rect x="1" y="1" width="898" height="396" rx="10" fill="#f4f8f3" stroke="#c7d6cc"/>
+  <text class="title" x="24" y="29">NaN 与 Loss 爆炸定位：从最近正常 Checkpoint 重放固定 Batch 的六道关卡</text>
+
+  <!-- Top Panel: 6-Gate Replay -->
+  <rect class="panel" x="20" y="44" width="860" height="194" rx="8"/>
+  <text class="head" x="36" y="67">第一轮先原条件复现（保原精度/算子/拓扑/随机状态），逐关截获首个非有限张量后再单变量隔离</text>
+
+  <rect class="g1" x="34" y="84" width="124" height="136" rx="6"/>
+  <text class="code center" x="96" y="102">关 1 · 输入与分母</text>
+  <text class="small" x="42" y="124">• 有效监督数 N</text>
+  <text class="small" x="42" y="141">• N=0 除零拦截</text>
+  <text class="small" x="42" y="158">• 异常长/脏样本</text>
+  <text class="small" x="42" y="175">• 图像/特征越界</text>
+  <text class="small green" x="42" y="202">先排除数据除零</text>
+
+  <path class="edge" d="M158 152 H174"/>
+
+  <rect class="g2" x="176" y="84" width="124" height="136" rx="6"/>
+  <text class="code center" x="238" y="102">关 2 · 前向各层</text>
+  <text class="small" x="184" y="124">• Norm / RoPE</text>
+  <text class="small" x="184" y="141">• QK 点积溢出</text>
+  <text class="small" x="184" y="158">• GDN/KDA 递推</text>
+  <text class="small" x="184" y="175">• MoE 路由门控</text>
+  <text class="small green" x="184" y="202">查首层激活尖峰</text>
+
+  <path class="edge" d="M300 152 H316"/>
+
+  <rect class="g2" x="318" y="84" width="124" height="136" rx="6"/>
+  <text class="code center" x="380" y="102">关 3 · Logits/CE</text>
+  <text class="small" x="326" y="124">• max(logits) 爆炸</text>
+  <text class="small" x="326" y="141">• 词表补齐槽掩码</text>
+  <text class="small" x="326" y="158">• MTP 掩码全 1</text>
+  <text class="small" x="326" y="175">• 交叉熵 FP32 累加</text>
+  <text class="small green" x="326" y="202">查有效目标损失</text>
+
+  <path class="edge" d="M442 152 H458"/>
+
+  <rect class="g3" x="460" y="84" width="124" height="136" rx="6"/>
+  <text class="code amber center" x="522" y="102">关 4 · 反向梯度</text>
+  <text class="small" x="468" y="124">• 未缩放 dW/dX</text>
+  <text class="small" x="468" y="141">• 副本分母失配</text>
+  <text class="small" x="468" y="158">• 低精度下溢/上溢</text>
+  <text class="small" x="468" y="175">• AllReduce 归约</text>
+  <text class="small amber" x="468" y="202">定位首处 NaN 梯度</text>
+
+  <path class="edge" d="M584 152 H600"/>
+
+  <rect class="g3" x="602" y="84" width="124" height="136" rx="6"/>
+  <text class="code amber center" x="664" y="102">关 5 · 裁剪与更新</text>
+  <text class="small" x="610" y="124">• grad_norm 计算</text>
+  <text class="small" x="610" y="141">• AdamW m/v/ε</text>
+  <text class="small" x="610" y="158">• FP8/BF16 尺度</text>
+  <text class="small" x="610" y="175">• 权重写回舍入</text>
+  <text class="small amber" x="610" y="202">核对单步 ΔW 幅度</text>
+
+  <path class="edge" d="M726 152 H742"/>
+
+  <rect class="g4" x="744" y="84" width="122" height="136" rx="6"/>
+  <text class="code accent center" x="805" y="102">关 6 · 下一步读回</text>
+  <text class="small" x="752" y="124">• 新权重是否非有限</text>
+  <text class="small" x="752" y="141">• 复制参数是否分叉</text>
+  <text class="small" x="752" y="158">• 异步缓冲覆写</text>
+  <text class="small" x="752" y="175">• 单变量切回 FP32</text>
+  <text class="small accent" x="752" y="202">确认能否复现</text>
+
+  <!-- Bottom Panel: K2-V2 Case + Online vs Offline Boundary -->
+  <rect class="panel" x="20" y="250" width="860" height="132" rx="8"/>
+  <text class="head accent" x="36" y="273">公开案例 · K2-V2 §3.5（70B 预训练）：线上自动回滚止血 vs 离线算子根因取证</text>
+
+  <!-- Mini Loss Curve Illustration -->
+  <rect x="36" y="286" width="316" height="82" rx="6" fill="#f9fbf8" stroke="#c2d4ca"/>
+  <line x1="56" y1="354" x2="334" y2="354" stroke="#8aa096" stroke-width="1.2"/>
+  <line x1="56" y1="296" x2="56" y2="354" stroke="#8aa096" stroke-width="1.2"/>
+  <text class="small" x="62" y="306">Loss（示意轨迹）</text>
+  <!-- Normal curve then spike -->
+  <path d="M62 338 L120 335 L168 333 L186 300 L196 332" fill="none" stroke="#c9897b" stroke-width="2.2"/>
+  <!-- Rollback arrow -->
+  <path class="edge-r" d="M186 300 C175 292, 155 292, 146 331"/>
+  <!-- Recovered curve -->
+  <path d="M146 334 L230 332 L322 329" fill="none" stroke="#225d4e" stroke-width="2.2"/>
+  <circle cx="186" cy="300" r="3.5" fill="#9a4a3a"/>
+  <text class="small accent" x="196" y="305">~464k 步恶性 Spike</text>
+  <text class="small green" x="218" y="346">回滚稳定 ckpt 后恢复</text>
+
+  <!-- Right Evidence Split -->
+  <rect class="g3" x="372" y="286" width="238" height="82" rx="6"/>
+  <text class="code amber" x="384" y="305">线上止血证据（K2-V2 已记录）</text>
+  <text class="small" x="384" y="325">• 监控检测到越阈持续尖峰</text>
+  <text class="small" x="384" y="342">• 自动触发告警并中止训练</text>
+  <text class="small" x="384" y="359">• 回滚至上一个稳定 checkpoint</text>
+
+  <rect class="g4" x="624" y="286" width="240" height="82" rx="6"/>
+  <text class="code accent" x="636" y="305">离线根因边界（需独立补证）</text>
+  <text class="small" x="636" y="325">• 线上回滚曲线不能直接证明</text>
+  <text class="small" x="636" y="342">  哪一个算子或样本触发尖峰</text>
+  <text class="small" x="636" y="359">• 须固定该步 batch 走上方六道关</text>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 226" role="img" aria-labelledby="t d">
+<title id="t">有效吞吐的短板瓶颈与沿途损耗</title>
+<desc id="d">在统一口径（训练行/秒）下，推理生成容量 40、独立评分容量 20、训练消费上限 25，系统稳态上限受最慢环节卡在 20 条/秒，再扣除实际失败率与过期拒收率。</desc>
+<style>
+  text{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;fill:#173d35;text-anchor:middle}
+  text.left{text-anchor:start}
+  text.muted{fill:#47665e}
+  text.green{fill:#266859}
+  text.amber{fill:#7c4f13}
+</style>
+<defs>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+    <path d="M0 0.5L6 3.5L0 6.5" fill="none" stroke="#266859" stroke-width="1.8"/>
+  </marker>
+  <marker id="arrow-amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+    <path d="M0 0.5L6 3.5L0 6.5" fill="none" stroke="#9a641b" stroke-width="1.6"/>
+  </marker>
+</defs>
+<rect width="760" height="226" rx="8" fill="#f7faf6"/>
+
+<!-- Unified unit header -->
+<text class="left muted" x="28" y="24" font-size="11.5">统一计数口径：训练行 / 秒（实际有效吞吐还须按失败率与过期率扣减）</text>
+
+<!-- Stage 1: Rollout -->
+<rect x="28" y="42" width="136" height="74" rx="8" fill="#fff" stroke="#9bb4a9" stroke-width="1.4"/>
+<text x="96" y="72" font-size="15" font-weight="700">推理生成</text>
+<text class="muted" x="96" y="96" font-size="13">容量 40 / 秒</text>
+
+<line x1="164" y1="79" x2="210" y2="79" stroke="#266859" stroke-width="2" marker-end="url(#arrow)"/>
+
+<!-- Loss 1 drop -->
+<line x1="188" y1="79" x2="188" y2="148" stroke="#9a641b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-amber)"/>
+<rect x="112" y="154" width="152" height="46" rx="6" fill="#f9ebd2" stroke="#c7954a" stroke-width="1.2"/>
+<text class="amber" x="188" y="173" font-size="12" font-weight="700">损耗 ①（失败率）</text>
+<text class="amber" x="188" y="191" font-size="11">沙盒崩溃 · 超时截断</text>
+
+<!-- Stage 2: Verifier (Bottleneck) -->
+<rect x="216" y="42" width="148" height="74" rx="8" fill="#f9ebd2" stroke="#c7954a" stroke-width="1.8"/>
+<text class="amber" x="290" y="72" font-size="15" font-weight="700">独立评分（瓶颈）</text>
+<text class="amber" x="290" y="96" font-size="13" font-weight="700">容量 20 / 秒</text>
+
+<line x1="364" y1="79" x2="410" y2="79" stroke="#266859" stroke-width="2" marker-end="url(#arrow)"/>
+
+<!-- Loss 2 drop -->
+<line x1="388" y1="79" x2="388" y2="148" stroke="#9a641b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-amber)"/>
+<rect x="308" y="154" width="160" height="46" rx="6" fill="#f9ebd2" stroke="#c7954a" stroke-width="1.2"/>
+<text class="amber" x="388" y="173" font-size="12" font-weight="700">损耗 ②（过期拒收率）</text>
+<text class="amber" x="388" y="191" font-size="11">版本过期 · 长尾缺组</text>
+
+<!-- Stage 3: Trainer -->
+<rect x="416" y="42" width="136" height="74" rx="8" fill="#fff" stroke="#9bb4a9" stroke-width="1.4"/>
+<text x="484" y="72" font-size="15" font-weight="700">训练消费</text>
+<text class="muted" x="484" y="96" font-size="13">上限 25 / 秒</text>
+
+<line x1="552" y1="79" x2="594" y2="79" stroke="#266859" stroke-width="2" marker-end="url(#arrow)"/>
+
+<!-- Stage 4: Effective Throughput -->
+<rect x="600" y="42" width="132" height="74" rx="8" fill="#e2f0d6" stroke="#266859" stroke-width="1.6"/>
+<text class="green" x="666" y="72" font-size="15" font-weight="700">有效吞吐</text>
+<text class="green" x="666" y="96" font-size="13" font-weight="700">上限 ≤ 20 / 秒</text>
+</svg>
