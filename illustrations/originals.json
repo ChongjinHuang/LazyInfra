@@ -180,7 +180,7 @@
     "license": "本书原创示意图",
     "license_url": "",
     "method": "svg",
-    "anchor_text": "子层沿另一条路径计算增量",
+    "anchor_text": "传统残差连接写成",
     "anchor_id": "fig-4-3-17",
     "alt": "本章的普通残差基准是 x′=x+F(x)，F 包含子层归一化与变换。求和后没有额外激活；关闭 F 后，负数输入也沿恒等路径原样传递。mHC 接下来把这条旧流路径扩为多流混合。",
     "reference": "https://arxiv.org/abs/2512.24880"

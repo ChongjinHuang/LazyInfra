@@ -96,13 +96,19 @@ class Reader:
         questions = []
         question_toc = []
         toc = []
-        example_open = False
+        details_open = False
         for level, label, target, subsection, in_question in subsections(body, anchor):
-            if level == 3 and example_open:
+            if level == 3 and details_open:
                 reading.append("</details>")
-                example_open = False
+                details_open = False
+            fold_marker = "<!-- fold -->\n"
+            folded = level == 3 and subsection.lstrip("\n").startswith(fold_marker)
+            if folded:
+                subsection = subsection.lstrip("\n").removeprefix(fold_marker)
             content = self.illustrations.render(section, label, subsection, self.markdown.render)
             quick_bodies[label] = content
+            if section == "16.3" and label == "P:D 容量规划":
+                content += self.output.render("pd-capacity")
             if level == 3 and in_question:
                 question_toc.append((3, f'<a href="#{quote(target)}">{escape(label)}</a>'))
                 questions.append([f'<summary><h3 id="{escape(target)}">{escape(label)}</h3></summary>',
@@ -115,12 +121,13 @@ class Reader:
             else:
                 entry = (level, f'<a href="#{quote(target)}">{escape(label)}</a>')
                 toc.append(entry)
-                if section.startswith("R.") and level == 3:
-                    reading.append(f'<details class="worked-example"><summary>{heading}</summary>{content}')
-                    example_open = True
+                if level == 3 and (folded or section.startswith("R.")):
+                    details_class = "reading-aside" if folded else "worked-example"
+                    reading.append(f'<details class="{details_class}"><summary>{heading}</summary>{content}')
+                    details_open = True
                 else:
                     reading.append(heading + content)
-        if example_open:
+        if details_open:
             reading.append("</details>")
         if questions:
             reading.append('<div class="topic-questions" aria-label="本节问答">')

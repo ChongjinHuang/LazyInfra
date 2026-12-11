@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 434" role="img" aria-labelledby="title desc">
+  <title id="title">整段算完再传与逐层异步流水交接对照</title>
+  <desc id="desc">三行时间轴对照图。第一行整段算完再传：P 实例算完全部 N 层后才启动全量 KV 传输，整段传输延迟完全暴露。第二行逐层流水且链路快于计算：每层算完即异步推送该层 KV，与下一层计算重叠，前 N-1 层完全隐藏，仅暴露最后一层的尾传输。第三行逐层流水但链路慢于计算：每层传输宽于计算步，后层 KV 在网卡排队积压，导致带宽受限延迟暴露在外。</desc>
+  <style>
+    text { font: 13px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17372f; }
+    .title { font-size: 16px; font-weight: 700; }
+    .head { font-size: 14px; font-weight: 700; }
+    .code { font-family: ui-monospace, Menlo, "PingFang SC", monospace; font-size: 12px; font-weight: 600; }
+    .small { font-size: 12px; fill: #4e6059; }
+    .center { text-anchor: middle; dominant-baseline: central; }
+    .accent { fill: #9a4a3a; font-weight: 700; }
+    .green { fill: #225d4e; font-weight: 700; }
+    .amber { fill: #8c5a1f; font-weight: 700; }
+    .blue { fill: #2f5568; font-weight: 700; }
+    .panel { fill: #ffffff; stroke: #c2d4ca; stroke-width: 1.3; }
+    .comp { fill: #f8e8cf; stroke: #ac8151; stroke-width: 1.3; }
+    .xfer { fill: #dce7ee; stroke: #6a8ea3; stroke-width: 1.3; }
+    .tail { fill: #d9ece2; stroke: #5f9a81; stroke-width: 1.5; }
+    .backlog { fill: #fbece8; stroke: #c9897b; stroke-width: 1.5; }
+    .guide { stroke: #9fb3a8; stroke-width: 1.2; stroke-dasharray: 4 3; }
+  </style>
+
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="878" height="432" rx="10" fill="#f4f8f3" stroke="#c7d6cc"/>
+  <text class="title" x="24" y="30">KV 交接时间线：整段算完再传 vs 逐层异步流水（含尾传输与链路积压）</text>
+
+  <!-- Legend -->
+  <rect class="comp" x="598" y="15" width="16" height="14" rx="3"/>
+  <text class="small" x="619" y="26">P 端层计算</text>
+  <rect class="xfer" x="702" y="15" width="16" height="14" rx="3"/>
+  <text class="small" x="723" y="26">KV 传输</text>
+  <rect class="backlog" x="786" y="15" width="16" height="14" rx="3"/>
+  <text class="small" x="807" y="26">暴露耗时</text>
+
+  <!-- Panel 1: Serial (Compute All Then Transfer) -->
+  <rect class="panel" x="20" y="46" width="840" height="106" rx="8"/>
+  <text class="head" x="34" y="68">① 整段算完再传（无流水）— 全部 N 层算完后才发 KV，整段传输延迟完全暴露</text>
+  <text class="code" x="34" y="96">GPU 计算</text>
+  <text class="code" x="34" y="128">RDMA 传输</text>
+
+  <!-- Compute L1..L4 -->
+  <rect class="comp" x="116" y="82" width="90" height="24" rx="4"/><text class="code amber center" x="161" y="94">L1</text>
+  <rect class="comp" x="208" y="82" width="90" height="24" rx="4"/><text class="code amber center" x="253" y="94">L2</text>
+  <rect class="comp" x="300" y="82" width="90" height="24" rx="4"/><text class="code amber center" x="345" y="94">L3</text>
+  <rect class="comp" x="392" y="82" width="90" height="24" rx="4"/><text class="code amber center" x="437" y="94">L4 (末层)</text>
+
+  <line class="guide" x1="482" y1="78" x2="482" y2="144"/>
+  <!-- Full transfer after compute -->
+  <rect class="backlog" x="484" y="114" width="224" height="24" rx="4"/>
+  <text class="code accent center" x="596" y="126">全量 KV 1..4 整段暴露（B_KV / BW）</text>
+  <text class="small" x="718" y="130">传输与计算零重叠</text>
+
+  <!-- Panel 2: Layer-wise Pipeline (Fast Link: t_xfer,l <= t_P,l) -->
+  <rect class="panel" x="20" y="164" width="840" height="114" rx="8"/>
+  <text class="head green" x="34" y="186">② 逐层异步流水 · 链路快于计算（t_xfer,ℓ ≤ t_P,ℓ）— 前 N-1 层完全重叠隐藏，仅露末层尾传输</text>
+  <text class="code" x="34" y="216">GPU 计算</text>
+  <text class="code" x="34" y="248">RDMA 传输</text>
+
+  <!-- Compute L1..L4 -->
+  <rect class="comp" x="116" y="202" width="90" height="24" rx="4"/><text class="code amber center" x="161" y="214">L1</text>
+  <rect class="comp" x="208" y="202" width="90" height="24" rx="4"/><text class="code amber center" x="253" y="214">L2</text>
+  <rect class="comp" x="300" y="202" width="90" height="24" rx="4"/><text class="code amber center" x="345" y="214">L3</text>
+  <rect class="comp" x="392" y="202" width="90" height="24" rx="4"/><text class="code amber center" x="437" y="214">L4 (末层)</text>
+
+  <!-- Overlapped KV1..KV3 + exposed tail KV4 -->
+  <rect class="xfer" x="208" y="234" width="44" height="24" rx="4"/><text class="code blue center" x="230" y="246">KV1</text>
+  <rect class="xfer" x="300" y="234" width="44" height="24" rx="4"/><text class="code blue center" x="322" y="246">KV2</text>
+  <rect class="xfer" x="392" y="234" width="44" height="24" rx="4"/><text class="code blue center" x="414" y="246">KV3</text>
+  <line class="guide" x1="482" y1="198" x2="482" y2="268"/>
+  <rect class="tail" x="484" y="234" width="44" height="24" rx="4"/><text class="code green center" x="506" y="246">KV4</text>
+
+  <!-- Callout -->
+  <rect x="542" y="202" width="302" height="58" rx="6" fill="#edf6f1" stroke="#8ab7a2"/>
+  <text class="code green" x="554" y="222">仅暴露末层尾传输 t_xfer,ℓ</text>
+  <text class="small" x="554" y="242">80 层例：t_P,ℓ=3.125 ms ≫ t_xfer,ℓ=0.105 ms</text>
+  <text class="small" x="554" y="255">前 79 层全隐藏，末层尾传输仅 0.105 ms</text>
+
+  <!-- Panel 3: Layer-wise Pipeline (Slow Link: t_xfer,l > t_P,l) -->
+  <rect class="panel" x="20" y="290" width="840" height="114" rx="8"/>
+  <text class="head accent" x="34" y="312">③ 逐层异步流水 · 链路慢于计算（t_xfer,ℓ &gt; t_P,ℓ）— 传输跟不上计算，后层在网卡持续积压</text>
+  <text class="code" x="34" y="342">GPU 计算</text>
+  <text class="code" x="34" y="374">RDMA 传输</text>
+
+  <!-- Faster compute bars (width 64 each) -->
+  <rect class="comp" x="116" y="328" width="64" height="24" rx="4"/><text class="code amber center" x="148" y="340">L1</text>
+  <rect class="comp" x="182" y="328" width="64" height="24" rx="4"/><text class="code amber center" x="214" y="340">L2</text>
+  <rect class="comp" x="248" y="328" width="64" height="24" rx="4"/><text class="code amber center" x="280" y="340">L3</text>
+  <rect class="comp" x="314" y="328" width="64" height="24" rx="4"/><text class="code amber center" x="346" y="340">L4</text>
+
+  <!-- Slower transfer bars (width 112 each, back-to-back backlog) -->
+  <rect class="xfer" x="182" y="360" width="112" height="24" rx="4"/><text class="code blue center" x="238" y="372">KV1</text>
+  <rect class="xfer" x="296" y="360" width="112" height="24" rx="4"/><text class="code blue center" x="352" y="372">KV2 (排队)</text>
+  <rect class="backlog" x="410" y="360" width="112" height="24" rx="4"/><text class="code accent center" x="466" y="372">KV3 (积压)</text>
+  <rect class="backlog" x="524" y="360" width="112" height="24" rx="4"/><text class="code accent center" x="580" y="372">KV4 (积压)</text>
+
+  <line class="guide" x1="378" y1="324" x2="378" y2="394"/>
+  <rect x="650" y="328" width="194" height="58" rx="6" fill="#fbece8" stroke="#c9897b"/>
+  <text class="code accent center" x="747" y="348">退化为带宽暴露</text>
+  <text class="small center" x="747" y="369">N·t_xfer,ℓ − (N−1)·t_P,ℓ</text>
+
+  <!-- Footer Note -->
+  <text class="small" x="24" y="422">注：逐层流水只隐藏单请求延迟，不减少集群总带宽需求；若并发总流量逼近网卡上限，链路排队 W_link 仍会快速累积。</text>
+</svg>

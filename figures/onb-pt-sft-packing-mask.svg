@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 448" role="img" aria-labelledby="title desc">
+  <title id="title">PT/CPT 与 SFT 序列打包下的位置编码、标签移位与损失掩码并排对照</title>
+  <desc id="desc">同一 8-token 物理槽位中拼接两篇文档（文档 A 长 4、文档 B 长 4，cu_seqlens=[0,4,8]），上半部分展示 PT/CPT 打包：除每篇文档末位屏蔽防跨文档预测外，其余 6 个位置均计入 loss；下半部分展示 SFT 打包：进一步屏蔽 USER/ASST 前缀，仅对助手回答与 EOS 计入 loss（有效分母 N=4）。底部列出双边移位、零移位与跨文档泄漏三类典型错误。</desc>
+  <style>
+    text { font: 12.5px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17372f; }
+    .title { font-size: 16px; font-weight: 700; }
+    .head { font-size: 14px; font-weight: 700; }
+    .code { font-family: ui-monospace, Menlo, "PingFang SC", monospace; font-size: 11.5px; font-weight: 600; }
+    .small { font-size: 11.5px; fill: #4e6059; }
+    .center { text-anchor: middle; dominant-baseline: central; }
+    .green { fill: #225d4e; font-weight: 700; }
+    .accent { fill: #9a4a3a; font-weight: 700; }
+    .amber { fill: #8c5a1f; font-weight: 700; }
+    .panel { fill: #ffffff; stroke: #c2d4ca; stroke-width: 1.4; }
+    .doc-a { fill: #e7edf0; stroke: #8aa3b0; stroke-width: 1.1; }
+    .doc-b { fill: #dfefe6; stroke: #6aa38a; stroke-width: 1.1; }
+    .sup { fill: #cbe6d8; stroke: #5d947c; stroke-width: 1.2; }
+    .ign { fill: #e6eae6; stroke: #b9c5be; stroke-width: 1.1; }
+    .rst { fill: #fbece8; stroke: #c9897b; stroke-width: 1.3; }
+    .warn { fill: #fcf1df; stroke: #c08c47; stroke-width: 1.2; }
+  </style>
+
+  <rect x="1" y="1" width="898" height="446" rx="10" fill="#f4f8f3" stroke="#c7d6cc"/>
+  <text class="title" x="24" y="29">PT/CPT 与 SFT 的 Packing 样本契约对照（cu_seqlens = [0, 4, 8]，两篇独立文档）</text>
+
+  <!-- Panel A: PT/CPT Packed -->
+  <rect class="panel" x="20" y="44" width="860" height="156" rx="8"/>
+  <text class="head green" x="36" y="67">A. PT / CPT Packed（续写语料：仅在每篇文档末位屏蔽，防跨文档预测；有效分母 N = 6）</text>
+
+  <!-- Column headers -->
+  <text class="small" x="36" y="92">物理位置 / pos</text>
+  <text class="code center" x="196" y="92">0 (p=0)</text>
+  <text class="code center" x="284" y="92">1 (p=1)</text>
+  <text class="code center" x="372" y="92">2 (p=2)</text>
+  <text class="code center" x="460" y="92">3 (p=3)</text>
+  <text class="code center accent" x="556" y="92">4 (p=0重置)</text>
+  <text class="code center" x="644" y="92">5 (p=1)</text>
+  <text class="code center" x="732" y="92">6 (p=2)</text>
+  <text class="code center" x="820" y="92">7 (p=3)</text>
+
+  <!-- Seam line -->
+  <path d="M508 78 V192" stroke="#9a4a3a" stroke-width="1.6" stroke-dasharray="4 3"/>
+
+  <!-- PT input_ids -->
+  <text class="code" x="36" y="121">input_ids</text>
+  <rect class="doc-a" x="156" y="106" width="80" height="28" rx="4"/><text class="code center" x="196" y="120">甲1</text>
+  <rect class="doc-a" x="244" y="106" width="80" height="28" rx="4"/><text class="code center" x="284" y="120">甲2</text>
+  <rect class="doc-a" x="332" y="106" width="80" height="28" rx="4"/><text class="code center" x="372" y="120">甲3</text>
+  <rect class="doc-a" x="420" y="106" width="80" height="28" rx="4"/><text class="code center" x="460" y="120">EOS_A</text>
+  <rect class="doc-b" x="516" y="106" width="80" height="28" rx="4"/><text class="code center" x="556" y="120">乙1</text>
+  <rect class="doc-b" x="604" y="106" width="80" height="28" rx="4"/><text class="code center" x="644" y="120">乙2</text>
+  <rect class="doc-b" x="692" y="106" width="80" height="28" rx="4"/><text class="code center" x="732" y="120">乙3</text>
+  <rect class="doc-b" x="780" y="106" width="80" height="28" rx="4"/><text class="code center" x="820" y="120">EOS_B</text>
+
+  <!-- PT shifted target / mask -->
+  <text class="code" x="36" y="159">移位目标 / mask</text>
+  <rect class="sup" x="156" y="142" width="80" height="34" rx="4"/><text class="code center" x="196" y="153">→ 甲2</text><text class="small center" x="196" y="168">m=1</text>
+  <rect class="sup" x="244" y="142" width="80" height="34" rx="4"/><text class="code center" x="284" y="153">→ 甲3</text><text class="small center" x="284" y="168">m=1</text>
+  <rect class="sup" x="332" y="142" width="80" height="34" rx="4"/><text class="code center" x="372" y="153">→ EOS_A</text><text class="small center" x="372" y="168">m=1</text>
+  <rect class="rst" x="420" y="142" width="80" height="34" rx="4"/><text class="code center accent" x="460" y="153">屏蔽(-100)</text><text class="small center" x="460" y="168">禁预测乙1</text>
+  <rect class="sup" x="516" y="142" width="80" height="34" rx="4"/><text class="code center" x="556" y="153">→ 乙2</text><text class="small center" x="556" y="168">m=1</text>
+  <rect class="sup" x="604" y="142" width="80" height="34" rx="4"/><text class="code center" x="644" y="153">→ 乙3</text><text class="small center" x="644" y="168">m=1</text>
+  <rect class="sup" x="692" y="142" width="80" height="34" rx="4"/><text class="code center" x="732" y="153">→ EOS_B</text><text class="small center" x="732" y="168">m=1</text>
+  <rect class="ign" x="780" y="142" width="80" height="34" rx="4"/><text class="code center" x="820" y="153">屏蔽(-100)</text><text class="small center" x="820" y="168">防循环回卷</text>
+
+  <!-- Panel B: SFT Packed -->
+  <rect class="panel" x="20" y="212" width="860" height="156" rx="8"/>
+  <text class="head amber" x="36" y="235">B. SFT Packed（对话微调：额外屏蔽提问前缀，仅监督助手回答及 EOS；两篇完整样本有效分母 N = 4）</text>
+
+  <path d="M508 248 V336" stroke="#9a4a3a" stroke-width="1.6" stroke-dasharray="4 3"/>
+
+  <!-- SFT input_ids -->
+  <text class="code" x="36" y="274">input_ids</text>
+  <rect class="doc-a" x="156" y="258" width="80" height="28" rx="4"/><text class="code center" x="196" y="272">U:2+3?</text>
+  <rect class="doc-a" x="244" y="258" width="80" height="28" rx="4"/><text class="code center" x="284" y="272">ASST</text>
+  <rect class="doc-a" x="332" y="258" width="80" height="28" rx="4"/><text class="code center" x="372" y="272">五(42)</text>
+  <rect class="doc-a" x="420" y="258" width="80" height="28" rx="4"/><text class="code center" x="460" y="272">EOS(2)</text>
+  <rect class="doc-b" x="516" y="258" width="80" height="28" rx="4"/><text class="code center" x="556" y="272">U:雨天?</text>
+  <rect class="doc-b" x="604" y="258" width="80" height="28" rx="4"/><text class="code center" x="644" y="272">ASST</text>
+  <rect class="doc-b" x="692" y="258" width="80" height="28" rx="4"/><text class="code center" x="732" y="272">带伞(88)</text>
+  <rect class="doc-b" x="780" y="258" width="80" height="28" rx="4"/><text class="code center" x="820" y="272">EOS(2)</text>
+
+  <!-- SFT shifted target / mask -->
+  <text class="code" x="36" y="313">移位目标 / mask</text>
+  <rect class="ign" x="156" y="296" width="80" height="34" rx="4"/><text class="code center" x="196" y="307">-100</text><text class="small center" x="196" y="322">m=0 (提问)</text>
+  <rect class="sup" x="244" y="296" width="80" height="34" rx="4"/><text class="code center" x="284" y="307">→ 42(五)</text><text class="small center" x="284" y="322">m=1</text>
+  <rect class="sup" x="332" y="296" width="80" height="34" rx="4"/><text class="code center" x="372" y="307">→ 2(EOS)</text><text class="small center" x="372" y="322">m=1</text>
+  <rect class="rst" x="420" y="296" width="80" height="34" rx="4"/><text class="code center accent" x="460" y="307">-100</text><text class="small center" x="460" y="322">文档A边界</text>
+  <rect class="ign" x="516" y="296" width="80" height="34" rx="4"/><text class="code center" x="556" y="307">-100</text><text class="small center" x="556" y="322">m=0 (提问)</text>
+  <rect class="sup" x="604" y="296" width="80" height="34" rx="4"/><text class="code center" x="644" y="307">→ 88(带伞)</text><text class="small center" x="644" y="322">m=1</text>
+  <rect class="sup" x="692" y="296" width="80" height="34" rx="4"/><text class="code center" x="732" y="307">→ 2(EOS)</text><text class="small center" x="732" y="322">m=1</text>
+  <rect class="ign" x="780" y="296" width="80" height="34" rx="4"/><text class="code center" x="820" y="307">-100</text><text class="small center" x="820" y="322">序列末位</text>
+  <text class="small" x="156" y="350">提示：若样本 B 末尾因超长被截断而丢掉 EOS，位置 6 将不再监督 EOS（N 变为 3）；比较两端实现前须先核对 N 相等。</text>
+
+  <!-- Bottom Pitfalls -->
+  <rect class="warn" x="20" y="380" width="276" height="52" rx="6"/>
+  <text class="amber center" x="158" y="397">常见坑 1 · 双边移位 / 零移位</text>
+  <text class="small center" x="158" y="416">Collator 与模型各移 1 次会跳过首字答案</text>
+
+  <rect class="warn" x="312" y="380" width="276" height="52" rx="6"/>
+  <text class="amber center" x="450" y="397">常见坑 2 · 跨文档注意力泄漏</text>
+  <text class="small center" x="450" y="416">扰动文档 A 末词，文档 B 首 logits 必须不变</text>
+
+  <rect class="warn" x="604" y="380" width="276" height="52" rx="6"/>
+  <text class="amber center" x="742" y="397">常见坑 3 · 跨 DP 副本分母失配</text>
+  <text class="small center" x="742" y="416">总和除以总有效 N，不能直接平均各卡局部均值</text>
+</svg>

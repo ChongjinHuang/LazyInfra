@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 442" role="img" aria-labelledby="title desc">
+  <title id="title">两起公开真实失败案例的症状、首处偏差、修复与复测边界对照</title>
+  <desc id="desc">上半部分解剖 ms-swift #10686/#10687（GLM-5.3-Flash MTP SFT）：漏传 loss_mask 使 Megatron 退化为全 1 掩码，向忽略位置反传 +softmax(logits) 梯度，叠加日志重复除以微批与步数；修复传参并拆分统计后通过单元验证，整程 GPU 配对复测待补证。下半部分解剖 mcore-bridge #173（Qwen3.5 TP+SP LoRA）：TP 组内复制的 lora_B 缺少 SP 标记与跨 rank 梯度求和，导致三步后同组参数分叉；修复后重跑三步对齐，公开观测点在第三步参数。</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#225d4e"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#9a4a3a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font: 12px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17372f; }
+    .title { font-size: 16px; font-weight: 700; }
+    .head { font-size: 13.5px; font-weight: 700; }
+    .code { font-family: ui-monospace, Menlo, "PingFang SC", monospace; font-size: 11px; font-weight: 600; }
+    .small { font-size: 11px; fill: #4e6059; }
+    .center { text-anchor: middle; dominant-baseline: central; }
+    .green { fill: #225d4e; font-weight: 700; }
+    .amber { fill: #8c5a1f; font-weight: 700; }
+    .accent { fill: #9a4a3a; font-weight: 700; }
+    .panel { fill: #ffffff; stroke: #c2d4ca; stroke-width: 1.4; }
+    .b-sym { fill: #fbece8; stroke: #c9897b; stroke-width: 1.3; }
+    .b-root { fill: #fcf1df; stroke: #c08c47; stroke-width: 1.3; }
+    .b-fix { fill: #dfefe6; stroke: #5d947c; stroke-width: 1.3; }
+    .b-scope { fill: #edf3f5; stroke: #7697aa; stroke-width: 1.3; }
+    .edge-r { fill: none; stroke: #9a4a3a; stroke-width: 1.7; marker-end: url(#arr-r); }
+    .edge { fill: none; stroke: #225d4e; stroke-width: 1.7; marker-end: url(#arr); }
+  </style>
+
+  <rect x="1" y="1" width="898" height="440" rx="10" fill="#f4f8f3" stroke="#c7d6cc"/>
+  <text class="title" x="24" y="29">真实失败案例取证链：症状 → 首处偏差 → 根因与修复 → 复测覆盖边界</text>
+
+  <!-- Case 1: ms-swift #10686 / #10687 -->
+  <rect class="panel" x="20" y="44" width="860" height="184" rx="8"/>
+  <text class="head accent" x="36" y="67">案例 1 · GLM-5.3-Flash MTP SFT 异常梯度与日志失真（ms-swift #10686 / #10687）</text>
+
+  <rect class="b-sym" x="36" y="82" width="184" height="128" rx="6"/>
+  <text class="code accent center" x="128" y="99">1. 故障现象（公开记录）</text>
+  <text class="small" x="46" y="120">• SFT 开启 MTP 后梯度异常</text>
+  <text class="small" x="46" y="138">• 日志打印的 MTP loss 数值</text>
+  <text class="small" x="46" y="154">  与实际缩放尺度不一致</text>
+  <text class="small" x="46" y="174">• 复核入口：分别追查反向</text>
+  <text class="small" x="46" y="190">  掩码入参与日志汇总分母</text>
+
+  <path class="edge-r" d="M220 146 H244"/>
+
+  <rect class="b-root" x="246" y="82" width="214" height="128" rx="6"/>
+  <text class="code amber center" x="353" y="99">2. 首处偏差（两个独立根因）</text>
+  <text class="small" x="256" y="120">A. 未传 loss_mask：</text>
+  <text class="small" x="256" y="136">   process_mtp_loss 退化全 1 掩码，</text>
+  <text class="small" x="256" y="152">   向 -100 位反传 +softmax(logits)</text>
+  <text class="small" x="256" y="174">B. 日志重复归一：</text>
+  <text class="small" x="256" y="190">   per-token 损失再除微批数×步数</text>
+
+  <path class="edge" d="M460 146 H484"/>
+
+  <rect class="b-fix" x="486" y="82" width="182" height="128" rx="6"/>
+  <text class="code green center" x="577" y="99">3. 修复动作</text>
+  <text class="small" x="496" y="120">• 显式向 MTP 损失入口</text>
+  <text class="small" x="496" y="136">  传入有效 loss_mask</text>
+  <text class="small" x="496" y="156">• 消除 -100 位梯度泄漏</text>
+  <text class="small" x="496" y="176">• 修正 MTP 日志归约口径，</text>
+  <text class="small" x="496" y="192">  移除多余除法</text>
+
+  <path class="edge" d="M668 146 H692"/>
+
+  <rect class="b-scope" x="694" y="82" width="170" height="128" rx="6"/>
+  <text class="code center" x="779" y="99">4. 复测覆盖边界</text>
+  <text class="small green" x="704" y="122">✓ 已证：故障运行记录 +</text>
+  <text class="small green" x="704" y="138">  掩码与日志单元测试通过</text>
+  <text class="small accent" x="704" y="164">○ 待补：完整 GPU 整程</text>
+  <text class="small accent" x="704" y="180">  配对复测与收敛对照</text>
+
+  <!-- Case 2: mcore-bridge #173 -->
+  <rect class="panel" x="20" y="240" width="860" height="184" rx="8"/>
+  <text class="head amber" x="36" y="263">案例 2 · Qwen3.5 TP + SP 下 LoRA 跨 Rank 参数分叉（mcore-bridge #173）</text>
+
+  <rect class="b-sym" x="36" y="278" width="184" height="128" rx="6"/>
+  <text class="code accent center" x="128" y="295">1. 观测症状（TP=4 + SP）</text>
+  <text class="small" x="46" y="316">• 同 TP 组第 3 步 lora_B：</text>
+  <text class="code accent" x="46" y="335">0 / 0 / 0 / 0.007745</text>
+  <text class="small" x="46" y="356">• 导出默认取 rank 0，导致</text>
+  <text class="small" x="46" y="372">  最终导出的 LoRA 权重恒零</text>
+  <text class="small" x="46" y="390">• 单步训练看似仍在跑</text>
+
+  <path class="edge-r" d="M220 342 H244"/>
+
+  <rect class="b-root" x="246" y="278" width="214" height="128" rx="6"/>
+  <text class="code amber center" x="353" y="295">2. 首处偏差与根因</text>
+  <text class="small" x="256" y="316">• 开启 SP 后，各 TP rank</text>
+  <text class="small" x="256" y="332">  只见到不同的序列分片</text>
+  <text class="small" x="256" y="352">• 复制的 lora_A/lora_B 缺少</text>
+  <text class="small" x="256" y="368">  SP 同步标记，未在 TP 组内</text>
+  <text class="small" x="256" y="384">  对梯度求和即各自更新</text>
+
+  <path class="edge" d="M460 342 H484"/>
+
+  <rect class="b-fix" x="486" y="278" width="182" height="128" rx="6"/>
+  <text class="code green center" x="577" y="295">3. 修复动作</text>
+  <text class="small" x="496" y="316">• 为 TP 组内复制的 LoRA</text>
+  <text class="small" x="496" y="332">  因子补全 SP 标记</text>
+  <text class="small" x="496" y="352">• 在更新前对同组复制的</text>
+  <text class="small" x="496" y="368">  LoRA 梯度执行 TP 组求和</text>
+  <text class="small" x="496" y="384">• 保证各 rank 读到一致更新</text>
+
+  <path class="edge" d="M668 342 H692"/>
+
+  <rect class="b-scope" x="694" y="278" width="170" height="128" rx="6"/>
+  <text class="code center" x="779" y="295">4. 复测覆盖边界</text>
+  <text class="small green" x="704" y="318">✓ 已证：修后重跑 3 步，</text>
+  <text class="small green" x="704" y="334">  同 TP 组 lora_B 恢复对齐</text>
+  <text class="small accent" x="704" y="360">○ 注意：公开观测点为</text>
+  <text class="small accent" x="704" y="376">  第 3 步参数，首步梯度</text>
+  <text class="small accent" x="704" y="392">  偏差需另采样留证</text>
+</svg>

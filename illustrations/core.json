@@ -2425,19 +2425,5 @@
     "method": "svg",
     "anchor_text": "此时 cache **只有三个 prompt 位置的 KV**",
     "anchor_id": "fig-2-6-1"
-  },
-  {
-    "section": "16.2",
-    "heading": "Cache-Aware 路由怎样避免热点实例越忙越热",
-    "file": "r4-operators-cache-route-threshold.svg",
-    "caption": "十个连续前缀块中，实例 A 命中八块、排队 20 ms，实例 B 命中两块、排队 2 ms；教学成本分别为 20+2λ 与 2+8λ ms。仅当 λ>3 ms/块，A 的更多缓存命中才足以抵消较长排队。",
-    "alt": "实例 A 命中 8/10 块并排队 20 ms，实例 B 命中 2/10 块并排队 2 ms；当每未命中块代价大于 3 ms，选 A。",
-    "source": "",
-    "author": "AI Infra 知识全解",
-    "license": "本书原创示意图",
-    "license_url": "",
-    "method": "svg",
-    "anchor_text": "实例 A 从头连续命中 8 块，B 命中 2 块",
-    "anchor_id": "fig-2-6-2"
   }
 ]
