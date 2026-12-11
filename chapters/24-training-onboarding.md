@@ -299,7 +299,7 @@ MoE 模型在第 2 步还常遇到**“空专家首次收到 token 时超差”*
 
 如果重启时因扩缩容改变了 TP/PP/EP/DP 度数，需要按 [Megatron Core 分布式优化器 checkpoint 格式文档](https://docs.nvidia.com/megatron/api-guide/core/dist-checkpointing#distributed-optimizer-checkpoint-formats) 另做一次跨拓扑恢复测试，核对参数和优化器分片重映射回全局坐标后是否一致。
 
-> **交接给第 25 章 RL 训练**：通过多步对齐和恢复验收后，把 checkpoint 交给 [第 25 章的 RL 训练与外部 Agent 联调](rl-onboarding.md#252-两轮训练与权重发布闭环) 时，连同权重版本、chat template 和固定样本一并交付，便于 rollout 侧核对[带工具训练行的动作 logits 位置](agent-rollout.md#一条带工具的序列怎样变成监督位置)。
+> **交接给第 25 章 RL 训练**：通过多步对齐和恢复验收后，把 checkpoint 交给 [第 25 章的 RL 训练与外部 Agent 联调](rl-onboarding.md#252-两轮训练与权重发布闭环) 时，连同权重版本、chat template 和固定样本一并交付，便于 rollout 侧核对[带工具训练行的动作 logits 位置](agent-rollout.md#交互过程怎样变成一条训练样本)。
 
 ---
 
