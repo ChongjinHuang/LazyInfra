@@ -226,7 +226,7 @@
   },
   {
     "section": "5.2.4",
-    "heading": "MiniMax：Lightning Attention 与 MSA",
+    "heading": "Lightning Attention：将历史压缩为递推状态",
     "file": "model-014.webp",
     "caption": "第一次写入的状态经衰减后与第二次写入并存。查询读取的是累积状态，逐步手算可以核对衰减方向。",
     "alt": "第一次写入的状态经衰减后与第二次写入并存。查询读取的是累积状态，逐步手算可以核对衰减方向。",
