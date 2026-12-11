@@ -107,6 +107,8 @@ class Reader:
                 subsection = subsection.lstrip("\n").removeprefix(fold_marker)
             content = self.illustrations.render(section, label, subsection, self.markdown.render)
             quick_bodies[label] = content
+            if section == "16.3" and label == "P:D 容量规划":
+                content += self.output.render("pd-capacity")
             if level == 3 and in_question:
                 question_toc.append((3, f'<a href="#{quote(target)}">{escape(label)}</a>'))
                 questions.append([f'<summary><h3 id="{escape(target)}">{escape(label)}</h3></summary>',
@@ -135,10 +137,18 @@ class Reader:
             reading.append('</div>')
         rendered = "".join(reading)
         # The quick reader reuses the same prose, figures and published figure numbers.
-        anchors = re.findall(r'<figure class="book-plate" id="([^"]+)">', rendered)
+        include_inline = section.startswith("2.")
+        figure_classes = "book-plate|inline-diagram" if include_inline else "book-plate"
+        anchors = re.findall(rf'<figure class="(?:{figure_classes})" id="([^"]+)">', rendered)
         labels = {key: f"图 {section}–{i}" for i, key in enumerate(anchors, 1)}
 
         def number_figures(html):
+            if include_inline:
+                html = re.sub(
+                    r'(<figure class="inline-diagram" id="([^"]+)">.*?<figcaption>)',
+                    lambda match: f'{match[1]}<b>{labels[match[2]]}</b>　',
+                    html, flags=re.S,
+                )
             return re.sub(r"@@PLATE:([^@]+)@@", lambda match: labels[match[1]], html)
 
         for label, content in quick_bodies.items():

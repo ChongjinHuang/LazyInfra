@@ -57,13 +57,8 @@ main{min-width:0}
 .book-plate .plate-image{display:block;text-align:center;cursor:zoom-in}
 .reader .book-plate img{margin:0 auto;width:auto;height:auto;max-width:100%;max-height:38rem;object-fit:contain;background:white}
 .reader img[src="https://arxiv.org/html/2106.09685v2/figure1.svg"] { width: auto; }
-.reader #fig-2-1-19 .plate-image,
-.reader #fig-2-1-20 .plate-image,
 .reader #fig-2-6-3 .plate-image{overflow-x:auto;text-align:left;-webkit-overflow-scrolling:touch}
-.reader #fig-2-1-19 img,
-.reader #fig-2-1-20 img,
 .reader #fig-2-6-3 img{display:block;width:1200px;min-width:1200px;max-width:none;max-height:none;height:auto;margin:0}
-.reader #fig-2-1-19 img{width:100%;min-width:0;max-width:100%}
 .book-plate figcaption,.frontispiece figcaption{font:.91rem/1.75 var(--sans);color:#4a4841;max-width:47rem;border-bottom:1px solid var(--line);margin:.65rem auto 0;padding:.45rem 0 .65rem}
 .book-plate figcaption b{color:var(--teal);font-weight:650}
 .book-plate figcaption small{display:block;color:var(--muted);font-size:.78rem;line-height:1.55;margin-top:.25rem}
@@ -105,7 +100,6 @@ dialog{background:var(--paper);border:1px solid var(--line);color:var(--ink)}
   .chapter-grid a{grid-template-columns:1fr;gap:.15rem}.backmatter ul{columns:1}
   .book-plate{margin:1.3rem auto 1.6rem}
   .reader .book-plate img{max-height:none}.reader{font-size:1.06rem;line-height:1.85}
-  .reader #fig-2-1-19 img{width:900px;min-width:900px;max-width:none}
 }
 @media print{
   .top,.side,.skip,.pager,.local-outline,.related-chapters,dialog,.backmatter,.begin{display:none}
@@ -120,8 +114,17 @@ dialog{background:var(--paper);border:1px solid var(--line);color:var(--ink)}
 .figure-refs a { white-space: nowrap; text-underline-offset: .15em; }
 
 .reader .inline-diagram { margin: 1.3em 0; }
-.inline-diagram figcaption { font: .9rem/1.6 var(--sans); color: var(--muted); }
+.reader li > .inline-diagram { margin-inline-start: -40px; }
+.inline-diagram figcaption { font: .9rem/1.6 var(--sans); color: var(--muted); max-width: 48rem; margin: 0 auto; }
 .reader .inline-diagram img { margin-bottom: .4rem; }
+
+/* Chapter 2 figures fit the reading column and the available screen height. */
+@media screen{
+  .reader :is(#topic-2-1,#topic-2-2,#topic-2-3) :is(.book-plate,.inline-diagram) img{
+    width:auto;max-width:100%;height:auto;max-height:min(32rem,70vh);object-fit:contain;margin:0 auto
+  }
+}
+.reader :is(#topic-2-1,#topic-2-2,#topic-2-3) .inline-diagram figcaption b{color:var(--teal);font-weight:650}
 
 .reader .reading-aside{margin:1.5rem 0;border-top:1px solid var(--line)}
 .reader .reading-aside summary{padding:.75rem 0;color:var(--teal);cursor:pointer}

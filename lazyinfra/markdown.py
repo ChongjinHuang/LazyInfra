@@ -9,7 +9,7 @@ from mistune import BlockState
 from .catalog import site_links
 
 
-DIAGRAMS = re.compile(r"^:::(flow|bars|schedule|pipeline|ring|scale|curve) ([^\n]+)\n(.*?)^:::$", re.M | re.S)
+DIAGRAMS = re.compile(r"^:::(flow|bars|schedule|pipeline|ring|scale|curve|fold) ([^\n]+)\n(.*?)^:::$", re.M | re.S)
 INTERACTIVE_DIAGRAMS = {"pipeline", "ring", "scale", "curve"}
 
 INLINE_DIAGRAM = re.compile(
@@ -76,6 +76,9 @@ class MarkdownRenderer:
         caption = f"<figcaption>{self.diagram_label(title)}</figcaption>"
         raw_title = title
         title = escape(title)
+        if kind == "fold":
+            return (f'<details class="step-notes"><summary>{self.diagram_label(raw_title)}</summary>'
+                    f'{self.prose(raw.strip())}</details>')
         if kind == "flow":
             cells = []
             for step in raw.strip().split(" > "):

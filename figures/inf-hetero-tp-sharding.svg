@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 418" role="img" aria-labelledby="title desc">
+  <title id="title">异构 TP 分片重排：TP4 到 TP8 拆分与 TP4 到 TP16 复制对照</title>
+  <desc id="desc">使用相同的 8 个 GQA KV 头对照两种异构分片。左侧 TP4 到 TP8：每张 P 卡将 2 个 KV 头拆分直发给 2 张 D 卡，跨网总字节仍为 1.342 GB，但连接数翻倍、单包减半。右侧 TP4 到 TP16：目标 TP 大于 KV 头数，每个 KV 头需在 2 张 D 卡各存一份副本；若两份副本分别跨网直发，跨网字节翻倍至 2.684 GB；若先单播至目标节点再经机内 NVLink 广播，跨网仍保持 1.342 GB。</desc>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#3a6073"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#9a4a3a"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#225d4e"/>
+    </marker>
+  </defs>
+  <style>
+    text { font: 13px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17372f; }
+    .title { font-size: 16px; font-weight: 700; }
+    .head { font-size: 14px; font-weight: 700; }
+    .code { font-family: ui-monospace, Menlo, "PingFang SC", monospace; font-size: 12px; font-weight: 600; }
+    .small { font-size: 12px; fill: #4e6059; }
+    .center { text-anchor: middle; dominant-baseline: central; }
+    .accent { fill: #9a4a3a; font-weight: 700; }
+    .green { fill: #225d4e; font-weight: 700; }
+    .amber { fill: #8c5a1f; font-weight: 700; }
+    .blue { fill: #2f5568; font-weight: 700; }
+    .panel { fill: #ffffff; stroke: #c2d4ca; stroke-width: 1.3; }
+    .p-card { fill: #fcf1df; stroke: #c08c47; stroke-width: 1.3; }
+    .d-card { fill: #dfefe6; stroke: #5f9a81; stroke-width: 1.3; }
+    .h0 { fill: #f4d9ad; stroke: #b07d38; stroke-width: 1.1; }
+    .h1 { fill: #d5e6ef; stroke: #5f869c; stroke-width: 1.1; }
+    .edge-b { fill: none; stroke: #3a6073; stroke-width: 1.6; marker-end: url(#arr-b); }
+    .edge-r { fill: none; stroke: #9a4a3a; stroke-width: 1.7; marker-end: url(#arr-r); }
+    .edge-g { fill: none; stroke: #225d4e; stroke-width: 1.7; marker-end: url(#arr-g); }
+    .edge-g-dash { fill: none; stroke: #225d4e; stroke-width: 1.6; stroke-dasharray: 4 3; marker-end: url(#arr-g); }
+  </style>
+
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="878" height="416" rx="10" fill="#f4f8f3" stroke="#c7d6cc"/>
+  <text class="title" x="24" y="30">异构分片重排（h_kv = 8 个 KV 头）：TP4→TP8 拆分 vs TP4→TP16 复制</text>
+
+  <!-- Left Panel: TP4 -> TP8 (Split) -->
+  <rect class="panel" x="20" y="46" width="408" height="338" rx="8"/>
+  <text class="head blue" x="36" y="70">① P (TP=4) → D (TP=8)：按 KV 头拆发（无复制）</text>
+  <text class="small" x="36" y="90">每张 P 卡持 2 个 KV 头，分别拆发给 2 张 D 卡（每卡 1 头）</text>
+
+  <!-- P0 -->
+  <rect class="p-card" x="36" y="108" width="116" height="58" rx="6"/>
+  <text class="code amber center" x="94" y="124">P0 (卡 0)</text>
+  <rect class="h0" x="46" y="136" width="44" height="22" rx="4"/><text class="code center" x="68" y="147">H0</text>
+  <rect class="h1" x="98" y="136" width="44" height="22" rx="4"/><text class="code center" x="120" y="147">H1</text>
+
+  <!-- Arrows P0 -> D0, D1 -->
+  <path class="edge-b" d="M152 126 C188 126 196 122 232 122"/>
+  <path class="edge-b" d="M152 148 C188 148 196 156 232 156"/>
+  <text class="small blue center" x="192" y="114">拆发</text>
+
+  <!-- D0, D1 -->
+  <rect class="d-card" x="236" y="106" width="176" height="28" rx="5"/>
+  <text class="code green" x="248" y="124">D0</text>
+  <rect class="h0" x="280" y="110" width="44" height="20" rx="4"/><text class="code center" x="302" y="120">H0</text>
+  <text class="small" x="334" y="124">收 1/8 载荷</text>
+
+  <rect class="d-card" x="236" y="140" width="176" height="28" rx="5"/>
+  <text class="code green" x="248" y="158">D1</text>
+  <rect class="h1" x="280" y="144" width="44" height="20" rx="4"/><text class="code center" x="302" y="154">H1</text>
+  <text class="small" x="334" y="158">收 1/8 载荷</text>
+
+  <!-- P1 -->
+  <rect class="p-card" x="36" y="182" width="116" height="58" rx="6"/>
+  <text class="code amber center" x="94" y="198">P1 (卡 1)</text>
+  <rect class="h0" x="46" y="210" width="44" height="22" rx="4"/><text class="code center" x="68" y="221">H2</text>
+  <rect class="h1" x="98" y="210" width="44" height="22" rx="4"/><text class="code center" x="120" y="221">H3</text>
+
+  <path class="edge-b" d="M152 200 C188 200 196 196 232 196"/>
+  <path class="edge-b" d="M152 222 C188 222 196 230 232 230"/>
+
+  <!-- D2, D3 -->
+  <rect class="d-card" x="236" y="180" width="176" height="28" rx="5"/>
+  <text class="code green" x="248" y="198">D2</text>
+  <rect class="h0" x="280" y="184" width="44" height="20" rx="4"/><text class="code center" x="302" y="194">H2</text>
+  <text class="small" x="334" y="198">收 1/8 载荷</text>
+
+  <rect class="d-card" x="236" y="214" width="176" height="28" rx="5"/>
+  <text class="code green" x="248" y="232">D3</text>
+  <rect class="h1" x="280" y="218" width="44" height="20" rx="4"/><text class="code center" x="302" y="228">H3</text>
+  <text class="small" x="334" y="232">收 1/8 载荷</text>
+
+  <!-- P2, P3 compact summary -->
+  <rect x="36" y="254" width="376" height="28" rx="5" fill="#f4f8f3" stroke="#c7d6cc"/>
+  <text class="small center" x="224" y="268">P2 [H4, H5] → D4, D5 ｜ P3 [H6, H7] → D6, D7（同上 1→2 拆分）</text>
+
+  <!-- Left Summary Box -->
+  <rect x="36" y="294" width="376" height="76" rx="6" fill="#edf4f0" stroke="#9ec0b0"/>
+  <text class="code green" x="48" y="314">跨网总字节：1.342 GB（1×，无复制放大）</text>
+  <text class="small" x="48" y="336">• RDMA 连接数翻倍（4→8 条），单条报文长度减半</text>
+  <text class="small" x="48" y="356">• 若显存按 [tok, head, dim] 交错存放，发前需 GPU 重排</text>
+
+  <!-- Right Panel: TP4 -> TP16 (Replicate) -->
+  <rect class="panel" x="444" y="46" width="416" height="338" rx="8"/>
+  <text class="head accent" x="460" y="70">② P (TP=4) → D (TP=16)：TP_D &gt; h_kv 须复制副本</text>
+  <text class="small" x="460" y="90">每个 KV 头须同时落到 2 张 D 卡（仅以 H0 演示，H1–H7 同理）</text>
+
+  <!-- Sub-case A: Direct RDMA duplicate send -->
+  <rect x="460" y="104" width="384" height="114" rx="6" fill="#fdf5f3" stroke="#d9aba0"/>
+  <text class="code accent" x="472" y="122">方式 A：副本分别跨网直发（未做机内广播）</text>
+
+  <rect class="p-card" x="472" y="136" width="76" height="44" rx="5"/>
+  <text class="code amber center" x="510" y="150">P0</text>
+  <rect class="h0" x="488" y="159" width="44" height="17" rx="3"/><text class="code center" x="510" y="167">H0</text>
+
+  <path class="edge-r" d="M548 150 C596 150 610 144 658 144"/>
+  <path class="edge-r" d="M548 168 C596 168 610 176 658 176"/>
+  <text class="code accent center" x="603" y="136">RDMA ×2</text>
+
+  <rect class="d-card" x="662" y="132" width="168" height="24" rx="4"/>
+  <text class="code green center" x="746" y="144">D0 收 H0（副本 1）</text>
+  <rect class="d-card" x="662" y="164" width="168" height="24" rx="4"/>
+  <text class="code green center" x="746" y="176">D1 收 H0（副本 2）</text>
+
+  <text class="code accent" x="472" y="207">κ_rep = ⌈16/8⌉ = 2 → 跨网字节翻倍：2.684 GB</text>
+
+  <!-- Sub-case B: Unicast + Intra-node NVLink Broadcast -->
+  <rect x="460" y="228" width="384" height="142" rx="6" fill="#f1f8f4" stroke="#9ec0b0"/>
+  <text class="code green" x="472" y="246">方式 B：跨网单播 1 份 + 目标节点内 NVLink 广播</text>
+
+  <rect class="p-card" x="472" y="266" width="76" height="44" rx="5"/>
+  <text class="code amber center" x="510" y="280">P0</text>
+  <rect class="h0" x="488" y="289" width="44" height="17" rx="3"/><text class="code center" x="510" y="297">H0</text>
+
+  <!-- Single RDMA arrow to D0 -->
+  <path class="edge-g" d="M548 278 H658"/>
+  <text class="code green center" x="603" y="267">RDMA ×1</text>
+
+  <!-- Target node container -->
+  <rect x="654" y="256" width="180" height="82" rx="6" fill="#ffffff" stroke="#7fb29a" stroke-dasharray="4 3"/>
+  <text class="small green" x="662" y="270">目标节点内（NVLink）</text>
+  <rect class="d-card" x="664" y="276" width="160" height="22" rx="4"/>
+  <text class="code green center" x="744" y="287">D0 收 H0（主收）</text>
+  <path class="edge-g-dash" d="M744 298 V311"/>
+  <rect class="d-card" x="664" y="313" width="160" height="22" rx="4"/>
+  <text class="code green center" x="744" y="324">D1 经 NVLink 复制 H0</text>
+
+  <text class="code green" x="472" y="357">跨网仅传 1 份：保持 1.342 GB（1×，不翻倍）</text>
+
+  <!-- Footer Note -->
+  <text class="small" x="24" y="402">数值沿用 Llama-3 70B BF16（L_xfer = 4096，逻辑 KV = 1.342 GB）；跨网字节是否翻倍，取决于传输层是否把多副本复制下沉到目标节点内广播。</text>
+</svg>

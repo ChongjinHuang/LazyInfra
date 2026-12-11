@@ -47,7 +47,7 @@
 沿一条请求走完预填充和逐 token 输出，分清缓存、排队和通信各花多少时间，再用同一负载比较部署方式。
 
 - [第 15 章 · 生成流程与 KV Cache](chapters/generation.md)
-- [第 16 章 · 推理通信、路由与容量规划](chapters/inference-systems.md)
+- [第 16 章 · 推理通信、路由与容量规划](chapters/16-inference-systems.md)
 
 ## Part 6 · 训练范式篇（Training Paradigms）
 

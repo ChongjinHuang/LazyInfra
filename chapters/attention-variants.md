@@ -29,7 +29,7 @@
 
 #### 几个 Q 头一组怎么定？
 
-这不是硬性规定，而是模型设计时的超参数。唯一硬约束是 $n_{\text{kv}}$ 必须整除 $n_q$，每组大小就是 $r = n_q / n_{\text{kv}}$，通常按头编号连续分组（第 $h$ 个 Q 头读第 $\lfloor h / r \rfloor$ 组 KV）。实际选型主要权衡显存、效果和多卡切分：最常见是 **4 或 8 个 Q 一组**；大模型常把 $n_{\text{kv}}$ 设为 **8**，这样在 8 卡张量并行（TP = 8）下每卡刚好分 1 组 KV，无需跨卡重复缓存。例如 [Llama 3.1 8B](architectures.md#21-llama-dense-逐层解剖embeddinglinear-与-norm) 是 32 Q / 8 KV（4 个一组），Llama 3.1 70B 是 64 Q / 8 KV（8 个一组），[Qwen2.5-7B](qwen.md#qwen15qwen2-与-qwen25-的七十亿参数检查点怎样切头) 是 28 Q / 4 KV（7 个一组）。至于同组多个 Q 头共用一份 KV 时的前向对齐与反向梯度推导，见本节末尾问答「四个 Q heads 共用一份 KV，计算和梯度怎样处理？」。
+这不是硬性规定，而是模型设计时的超参数。唯一硬约束是 $n_{\text{kv}}$ 必须整除 $n_q$，每组大小就是 $r = n_q / n_{\text{kv}}$，通常按头编号连续分组（第 $h$ 个 Q 头读第 $\lfloor h / r \rfloor$ 组 KV）。实际选型主要权衡显存、效果和多卡切分：最常见是 **4 或 8 个 Q 一组**；大模型常把 $n_{\text{kv}}$ 设为 **8**，这样在 8 卡张量并行（TP = 8）下每卡刚好分 1 组 KV，无需跨卡重复缓存。例如 [Llama 3.1 8B](architectures.md#21-llama-dense-逐层解剖embeddinglinear-与-norm) 是 32 Q / 8 KV（4 个一组），Llama 3.1 70B 是 64 Q / 8 KV（8 个一组），[Qwen2.5-7B](qwen.md#qwen25-与-qwen3-的-gqa-切头kv-缓存与-tp-分片) 是 28 Q / 4 KV（7 个一组）。至于同组多个 Q 头共用一份 KV 时的前向对齐与反向梯度推导，见本节末尾问答「四个 Q heads 共用一份 KV，计算和梯度怎样处理？」。
 
 ### 缓存大小怎么算？
 

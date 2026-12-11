@@ -1,52 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 340" role="img" aria-label="四个位置的因果注意力分数与概率矩阵"><style>text{font-family:system-ui,sans-serif;fill:#18342d;text-anchor:middle;font-size:15px}.head{font-size:18px;font-weight:bold}</style><rect width="740" height="340" rx="12" fill="#f5faf7"/>
-<text class="head" x="175" y="33">遮罩后的分数</text>
-<text x="104" y="71">K0</text>
-<text x="56" y="110">Q0</text>
-<text x="152" y="71">K1</text>
-<text x="56" y="158">Q1</text>
-<text x="200" y="71">K2</text>
-<text x="56" y="206">Q2</text>
-<text x="248" y="71">K3</text>
-<text x="56" y="254">Q3</text>
-<rect x="80" y="80" width="46" height="46" rx="3" fill="#c9e8d3"/><text x="103" y="109">0</text>
-<rect x="128" y="80" width="46" height="46" rx="3" fill="#e1e6e3"/><text x="151" y="109">−∞</text>
-<rect x="176" y="80" width="46" height="46" rx="3" fill="#e1e6e3"/><text x="199" y="109">−∞</text>
-<rect x="224" y="80" width="46" height="46" rx="3" fill="#e1e6e3"/><text x="247" y="109">−∞</text>
-<rect x="80" y="128" width="46" height="46" rx="3" fill="#c9e8d3"/><text x="103" y="157">0</text>
-<rect x="128" y="128" width="46" height="46" rx="3" fill="#c9e8d3"/><text x="151" y="157">1</text>
-<rect x="176" y="128" width="46" height="46" rx="3" fill="#e1e6e3"/><text x="199" y="157">−∞</text>
-<rect x="224" y="128" width="46" height="46" rx="3" fill="#e1e6e3"/><text x="247" y="157">−∞</text>
-<rect x="80" y="176" width="46" height="46" rx="3" fill="#c9e8d3"/><text x="103" y="205">1</text>
-<rect x="128" y="176" width="46" height="46" rx="3" fill="#c9e8d3"/><text x="151" y="205">1</text>
-<rect x="176" y="176" width="46" height="46" rx="3" fill="#c9e8d3"/><text x="199" y="205">0</text>
-<rect x="224" y="176" width="46" height="46" rx="3" fill="#e1e6e3"/><text x="247" y="205">−∞</text>
-<rect x="80" y="224" width="46" height="46" rx="3" fill="#c9e8d3"/><text x="103" y="253">0</text>
-<rect x="128" y="224" width="46" height="46" rx="3" fill="#c9e8d3"/><text x="151" y="253">0</text>
-<rect x="176" y="224" width="46" height="46" rx="3" fill="#c9e8d3"/><text x="199" y="253">1</text>
-<rect x="224" y="224" width="46" height="46" rx="3" fill="#c9e8d3"/><text x="247" y="253">2</text>
-<text class="head" x="539" y="33">逐行 softmax</text>
-<text x="468" y="71">K0</text>
-<text x="420" y="110">Q0</text>
-<text x="516" y="71">K1</text>
-<text x="420" y="158">Q1</text>
-<text x="564" y="71">K2</text>
-<text x="420" y="206">Q2</text>
-<text x="612" y="71">K3</text>
-<text x="420" y="254">Q3</text>
-<rect x="444" y="80" width="46" height="46" rx="3" fill="rgb(126,188,136)"/><text x="467" y="109">1.00</text>
-<rect x="492" y="80" width="46" height="46" rx="3" fill="#e1e6e3"/><text x="515" y="109">0</text>
-<rect x="540" y="80" width="46" height="46" rx="3" fill="#e1e6e3"/><text x="563" y="109">0</text>
-<rect x="588" y="80" width="46" height="46" rx="3" fill="#e1e6e3"/><text x="611" y="109">0</text>
-<rect x="444" y="128" width="46" height="46" rx="3" fill="rgb(209,231,211)"/><text x="467" y="157">0.27</text>
-<rect x="492" y="128" width="46" height="46" rx="3" fill="rgb(156,204,163)"/><text x="515" y="157">0.73</text>
-<rect x="540" y="128" width="46" height="46" rx="3" fill="#e1e6e3"/><text x="563" y="157">0</text>
-<rect x="588" y="128" width="46" height="46" rx="3" fill="#e1e6e3"/><text x="611" y="157">0</text>
-<rect x="444" y="176" width="46" height="46" rx="3" fill="rgb(191,222,195)"/><text x="467" y="205">0.42</text>
-<rect x="492" y="176" width="46" height="46" rx="3" fill="rgb(191,222,195)"/><text x="515" y="205">0.42</text>
-<rect x="540" y="176" width="46" height="46" rx="3" fill="rgb(222,238,222)"/><text x="563" y="205">0.16</text>
-<rect x="588" y="176" width="46" height="46" rx="3" fill="#e1e6e3"/><text x="611" y="205">0</text>
-<rect x="444" y="224" width="46" height="46" rx="3" fill="rgb(230,243,230)"/><text x="467" y="253">0.08</text>
-<rect x="492" y="224" width="46" height="46" rx="3" fill="rgb(230,243,230)"/><text x="515" y="253">0.08</text>
-<rect x="540" y="224" width="46" height="46" rx="3" fill="rgb(214,234,215)"/><text x="563" y="253">0.22</text>
-<rect x="588" y="224" width="46" height="46" rx="3" fill="rgb(170,211,176)"/><text x="611" y="253">0.61</text>
-<text x="370" y="310">Q₂ 读取 V₀、V₁、V₂，权重约为 0.42、0.42、0.16。</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 340" role="img" aria-label="四个位置的因果注意力分数与概率矩阵">
+  <style>text{font-family:system-ui,sans-serif;fill:#18342d;text-anchor:middle;font-size:15px}.head{font-size:18px;font-weight:bold}</style>
+  <rect width="740" height="340" fill="#FFFFFF" />
+  <text class="head" x="175" y="33">遮罩后的分数</text>
+  <text x="104" y="71">K0</text>
+  <text x="56" y="110">Q0</text>
+  <text x="152" y="71">K1</text>
+  <text x="56" y="158">Q1</text>
+  <text x="200" y="71">K2</text>
+  <text x="56" y="206">Q2</text>
+  <text x="248" y="71">K3</text>
+  <text x="56" y="254">Q3</text>
+  <rect x="80" y="80" width="46" height="46" rx="3" fill="#c9e8d3" />
+  <text x="103" y="109">0</text>
+  <rect x="128" y="80" width="46" height="46" rx="3" fill="#e1e6e3" />
+  <text x="151" y="109">−∞</text>
+  <rect x="176" y="80" width="46" height="46" rx="3" fill="#e1e6e3" />
+  <text x="199" y="109">−∞</text>
+  <rect x="224" y="80" width="46" height="46" rx="3" fill="#e1e6e3" />
+  <text x="247" y="109">−∞</text>
+  <rect x="80" y="128" width="46" height="46" rx="3" fill="#c9e8d3" />
+  <text x="103" y="157">0</text>
+  <rect x="128" y="128" width="46" height="46" rx="3" fill="#c9e8d3" />
+  <text x="151" y="157">1</text>
+  <rect x="176" y="128" width="46" height="46" rx="3" fill="#e1e6e3" />
+  <text x="199" y="157">−∞</text>
+  <rect x="224" y="128" width="46" height="46" rx="3" fill="#e1e6e3" />
+  <text x="247" y="157">−∞</text>
+  <rect x="80" y="176" width="46" height="46" rx="3" fill="#c9e8d3" />
+  <text x="103" y="205">1</text>
+  <rect x="128" y="176" width="46" height="46" rx="3" fill="#c9e8d3" />
+  <text x="151" y="205">1</text>
+  <rect x="176" y="176" width="46" height="46" rx="3" fill="#c9e8d3" />
+  <text x="199" y="205">0</text>
+  <rect x="224" y="176" width="46" height="46" rx="3" fill="#e1e6e3" />
+  <text x="247" y="205">−∞</text>
+  <rect x="80" y="224" width="46" height="46" rx="3" fill="#c9e8d3" />
+  <text x="103" y="253">0</text>
+  <rect x="128" y="224" width="46" height="46" rx="3" fill="#c9e8d3" />
+  <text x="151" y="253">0</text>
+  <rect x="176" y="224" width="46" height="46" rx="3" fill="#c9e8d3" />
+  <text x="199" y="253">1</text>
+  <rect x="224" y="224" width="46" height="46" rx="3" fill="#c9e8d3" />
+  <text x="247" y="253">2</text>
+  <text class="head" x="539" y="33">逐行 softmax</text>
+  <text x="468" y="71">K0</text>
+  <text x="420" y="110">Q0</text>
+  <text x="516" y="71">K1</text>
+  <text x="420" y="158">Q1</text>
+  <text x="564" y="71">K2</text>
+  <text x="420" y="206">Q2</text>
+  <text x="612" y="71">K3</text>
+  <text x="420" y="254">Q3</text>
+  <rect x="444" y="80" width="46" height="46" rx="3" fill="rgb(126,188,136)" />
+  <text x="467" y="109">1.00</text>
+  <rect x="492" y="80" width="46" height="46" rx="3" fill="#e1e6e3" />
+  <text x="515" y="109">0</text>
+  <rect x="540" y="80" width="46" height="46" rx="3" fill="#e1e6e3" />
+  <text x="563" y="109">0</text>
+  <rect x="588" y="80" width="46" height="46" rx="3" fill="#e1e6e3" />
+  <text x="611" y="109">0</text>
+  <rect x="444" y="128" width="46" height="46" rx="3" fill="rgb(209,231,211)" />
+  <text x="467" y="157">0.27</text>
+  <rect x="492" y="128" width="46" height="46" rx="3" fill="rgb(156,204,163)" />
+  <text x="515" y="157">0.73</text>
+  <rect x="540" y="128" width="46" height="46" rx="3" fill="#e1e6e3" />
+  <text x="563" y="157">0</text>
+  <rect x="588" y="128" width="46" height="46" rx="3" fill="#e1e6e3" />
+  <text x="611" y="157">0</text>
+  <rect x="444" y="176" width="46" height="46" rx="3" fill="rgb(191,222,195)" />
+  <text x="467" y="205">0.42</text>
+  <rect x="492" y="176" width="46" height="46" rx="3" fill="rgb(191,222,195)" />
+  <text x="515" y="205">0.42</text>
+  <rect x="540" y="176" width="46" height="46" rx="3" fill="rgb(222,238,222)" />
+  <text x="563" y="205">0.16</text>
+  <rect x="588" y="176" width="46" height="46" rx="3" fill="#e1e6e3" />
+  <text x="611" y="205">0</text>
+  <rect x="444" y="224" width="46" height="46" rx="3" fill="rgb(230,243,230)" />
+  <text x="467" y="253">0.08</text>
+  <rect x="492" y="224" width="46" height="46" rx="3" fill="rgb(230,243,230)" />
+  <text x="515" y="253">0.08</text>
+  <rect x="540" y="224" width="46" height="46" rx="3" fill="rgb(214,234,215)" />
+  <text x="563" y="253">0.22</text>
+  <rect x="588" y="224" width="46" height="46" rx="3" fill="rgb(170,211,176)" />
+  <text x="611" y="253">0.61</text>
+  <text x="370" y="310">Q₂ 读取 V₀、V₁、V₂，权重约为 0.42、0.42、0.16。</text>
+</svg>
