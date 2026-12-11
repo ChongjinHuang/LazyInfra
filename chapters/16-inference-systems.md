@@ -548,7 +548,7 @@ $$\frac{\lambda}{N_P} \cdot \bar{B}_{\text{KV,actual}} \le 0.70 \cdot \text{BW}_
 
 ### Dispatch、专家计算与 Combine
 
-承接[第 3 章 MoE 架构](moe.md#31-从-dense-到-moe共享专家top-k-与活跃参数)与[第 9 章专家并行（EP）](expert-parallel.md#91-ep-与-etp-的切分逻辑)，假设模型在推理集群中开启专家并行（例如 $256$ 个路由专家均分到 $\text{EP} = 32$ 张 GPU 上，每卡托管 $8$ 个专家）。在单个 MoE 层的一次前向步中，某张卡本地持有 $N_{\text{tok}}$ 个待算 token 的隐藏向量 $X \in \mathbb{R}^{N_{\text{tok}} \times H}$，专家路由器为每个 token $t$ 选出 Top-$k$ 个目标专家集合 $\mathcal{E}(t)$ 及其归一化门控权重 $\{g_{t,j}\}_{j \in \mathcal{E}(t)}$，数据按以下三个步骤流转：
+承接[第 3 章的专家派发与合并](moe.md#把输入按专家排好再合回原位)与[第 9 章专家并行（EP）](expert-parallel.md#91-ep-与-etp-的切分逻辑)，假设模型在推理集群中开启专家并行（例如 $256$ 个路由专家均分到 $\text{EP} = 32$ 张 GPU 上，每卡托管 $8$ 个专家）。在单个 MoE 层的一次前向步中，某张卡本地持有 $N_{\text{tok}}$ 个待算 token 的隐藏向量 $X \in \mathbb{R}^{N_{\text{tok}} \times H}$，专家路由器为每个 token $t$ 选出 Top-$k$ 个目标专家集合 $\mathcal{E}(t)$ 及其归一化门控权重 $\{g_{t,j}\}_{j \in \mathcal{E}(t)}$，数据按以下三个步骤流转：
 
 1. **Dispatch（派发）**：将每个 token 的隐藏向量 $x_t \in \mathbb{R}^{H}$ 连同目标专家编号与源位置索引，经全互连/点对点通信发往对应专家所在的 EP rank。为了压低带宽开销，前沿 MoE 推理普遍在 Dispatch 前将激活量化为 **FP8**（$b_{\text{disp}} = 1\text{ B/元素}$）并随包携带分块缩放因子。
    - **去重不等于少算**：如果某条 token 选中的 $2$ 位专家恰好落在**同一个远端目标 rank**（或同一个远端节点）上，传输层可以识别重复目的地，**跨卡/跨节点只传 $1$ 份隐藏向量 $x_t$**（外加 $2$ 条轻量路由索引），到达目标卡后再展开为形状 $[2, H]$ 的输入分别送给这 $2$ 位专家。跨网络少传了 1 份字节，**绝不等于目标卡少做一次专家 GEMM**。
