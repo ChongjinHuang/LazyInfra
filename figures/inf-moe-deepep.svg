@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 432" role="img" aria-labelledby="title desc">
+  <title id="title">MoE 层内专家通信数据流与 DeepEP V1 高吞吐及低延迟双路径对照</title>
+  <desc id="desc">上半部分展示单个 MoE 层内的 dispatch、专家 Grouped GEMM 与 combine 三步数据流，并标注同目标 rank 或同节点去重仍需展开计算。下半部分左右对照 DeepEP V1 两条路径：左侧 Normal 高吞吐路径先统计布局，跨节点 RDMA 去重只传一份再由机内 NVLink 扇出，适合大批量 Prefill；右侧 Low-Latency 低延迟路径采用纯 RDMA 与 IBGDA 网卡直发、预分配缓冲和 Hook 重叠，适合小批量 Decode。</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#225d4e"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#a86d28"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#3a6073"/>
+    </marker>
+  </defs>
+  <style>
+    text { font: 13px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17372f; }
+    .title { font-size: 16px; font-weight: 700; }
+    .head { font-size: 14px; font-weight: 700; }
+    .code { font-family: ui-monospace, Menlo, "PingFang SC", monospace; font-size: 12px; font-weight: 600; }
+    .small { font-size: 12px; fill: #4e6059; }
+    .center { text-anchor: middle; dominant-baseline: central; }
+    .green { fill: #225d4e; font-weight: 700; }
+    .amber { fill: #8c5a1f; font-weight: 700; }
+    .blue { fill: #2f5568; font-weight: 700; }
+    .panel { fill: #ffffff; stroke: #c2d4ca; stroke-width: 1.4; }
+    .step-a { fill: #fcf1df; stroke: #c08c47; stroke-width: 1.4; }
+    .step-b { fill: #dfefe6; stroke: #5d947c; stroke-width: 1.4; }
+    .step-c { fill: #e7eff3; stroke: #7697aa; stroke-width: 1.4; }
+    .edge { fill: none; stroke: #225d4e; stroke-width: 1.8; marker-end: url(#arr); }
+    .edge-o { fill: none; stroke: #a86d28; stroke-width: 1.8; marker-end: url(#arr-o); }
+    .edge-b { fill: none; stroke: #3a6073; stroke-width: 1.8; marker-end: url(#arr-b); }
+  </style>
+
+  <rect x="1" y="1" width="878" height="430" rx="10" fill="#f4f8f3" stroke="#c7d6cc"/>
+  <text class="title" x="24" y="30">MoE 层内专家通信：dispatch → 专家计算 → combine 与 DeepEP V1 双路径权衡</text>
+
+  <!-- Top: Intra-layer 3-stage pipeline -->
+  <rect class="panel" x="20" y="46" width="840" height="114" rx="8"/>
+  <text class="head" x="36" y="69">每个 MoE 层、每个前向步均执行一次完整流程（60 层即每步 120 次跨卡通信）</text>
+
+  <rect class="step-c" x="36" y="84" width="144" height="62" rx="6"/>
+  <text class="code center" x="108" y="104">本卡输入 X:[N_tok, H]</text>
+  <text class="small center" x="108" y="126">专家路由器选 Top-k</text>
+
+  <path class="edge" d="M180 115 H214"/>
+
+  <rect class="step-a" x="216" y="84" width="166" height="62" rx="6"/>
+  <text class="head amber center" x="299" y="103">1. Dispatch 派发</text>
+  <text class="small center" x="299" y="126">发送隐藏向量(FP8) + 路由</text>
+
+  <path class="edge" d="M382 115 H416"/>
+
+  <rect class="step-b" x="418" y="84" width="184" height="62" rx="6"/>
+  <text class="head green center" x="510" y="103">2. 专家 Grouped GEMM</text>
+  <text class="small center" x="510" y="126">按目标专家展开计算（去重≠少算）</text>
+
+  <path class="edge" d="M602 115 H636"/>
+
+  <rect class="step-a" x="638" y="84" width="206" height="62" rx="6"/>
+  <text class="head amber center" x="741" y="103">3. Combine 回传合并</text>
+  <text class="small center" x="741" y="126">回传(BF16) 并按门控权重加权求和</text>
+
+  <!-- Bottom Left: DeepEP V1 High-Throughput (Normal) -->
+  <rect class="panel" x="20" y="176" width="412" height="238" rx="8"/>
+  <rect x="20" y="176" width="412" height="36" rx="8" fill="#fcf1df" stroke="#c08c47"/>
+  <text class="head amber center" x="226" y="194">DeepEP V1 · Normal 高吞吐路径（面向大批量 Prefill）</text>
+
+  <text class="small" x="36" y="232">瓶颈特征：载荷数十至数百 MB → 带宽项 B/β 主导，压缩跨机流量最关键</text>
+
+  <rect class="step-c" x="36" y="246" width="94" height="58" rx="6"/>
+  <text class="code center" x="83" y="266">统计布局</text>
+  <text class="small center" x="83" y="286">notify 元数据</text>
+  <path class="edge-o" d="M130 275 H156"/>
+
+  <rect class="step-a" x="158" y="246" width="118" height="58" rx="6"/>
+  <text class="code center" x="217" y="266">跨机 RDMA</text>
+  <text class="small center" x="217" y="286">同节点去重传 1 份</text>
+  <path class="edge-o" d="M276 275 H302"/>
+
+  <rect class="step-b" x="304" y="246" width="112" height="58" rx="6"/>
+  <text class="code center" x="360" y="266">机内 NVLink</text>
+  <text class="small center" x="360" y="286">高带宽扇出至目标卡</text>
+
+  <rect x="36" y="318" width="380" height="82" rx="6" fill="#f7faf7" stroke="#c7d6cc"/>
+  <text class="code" x="48" y="338">✓ 4 节点 EP=32、Top-8 下跨机 RDMA 流量直降 ~55%</text>
+  <text class="code" x="48" y="360">✓ 动态紧凑缓冲，显存占用可控</text>
+  <text class="small" x="48" y="383">✗ 多段同步 + 两跳接力 → 固定延迟 α 高，不适合小批量 Decode</text>
+
+  <!-- Bottom Right: DeepEP V1 Low-Latency -->
+  <rect class="panel" x="448" y="176" width="412" height="238" rx="8"/>
+  <rect x="448" y="176" width="412" height="36" rx="8" fill="#dfefe6" stroke="#5d947c"/>
+  <text class="head green center" x="654" y="194">DeepEP V1 · Low-Latency 低延迟路径（面向小批量 Decode）</text>
+
+  <text class="small" x="464" y="232">瓶颈特征：每卡载荷仅百 KB 至数 MB → 启动与同步固定项 α 主导</text>
+
+  <rect class="step-b" x="464" y="246" width="120" height="58" rx="6"/>
+  <text class="code center" x="524" y="266">GPU IBGDA 直发</text>
+  <text class="small center" x="524" y="286">Warp 写网卡门铃</text>
+  <path class="edge-b" d="M584 275 H610"/>
+
+  <rect class="step-c" x="612" y="246" width="112" height="58" rx="6"/>
+  <text class="code center" x="668" y="266">纯 RDMA 单跳</text>
+  <text class="small center" x="668" y="286">直写预分配接收槽</text>
+  <path class="edge-b" d="M724 275 H748"/>
+
+  <rect class="step-a" x="750" y="246" width="94" height="58" rx="6"/>
+  <text class="code center" x="797" y="266">Hook 重叠</text>
+  <text class="small center" x="797" y="286">双微批藏通信</text>
+
+  <rect x="464" y="318" width="380" height="82" rx="6" fill="#f7faf7" stroke="#c7d6cc"/>
+  <text class="code" x="476" y="338">✓ 绕过 CPU 代理与元数据握手，极力压低固定启动开销 α</text>
+  <text class="code" x="476" y="360">✓ 网络在途阶段不占计算 SM，配合双微批掩盖通信延迟</text>
+  <text class="small" x="476" y="383">✗ 需静态预留更大接收缓冲；大批量下跨机去重收益不及 Normal</text>
+</svg>

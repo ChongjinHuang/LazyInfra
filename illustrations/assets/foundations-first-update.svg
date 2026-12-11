@@ -1,53 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="850" viewBox="0 0 960 850" role="img" aria-labelledby="title desc">
-<title id="title">同一输入，做一次参数更新</title>
-<desc id="desc">初始w为0，两候选分数均为0。标签很的概率为0.5，交叉熵约0.6931。梯度为负0.5，学习率0.2，更新后w为0.1；重新前向得到目标概率约0.5250、损失约0.6444。</desc>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#256f66"/></marker></defs>
-<rect width="960" height="850" fill="#fbfcfa"/>
-<g font-family="PingFang SC, Microsoft YaHei, system-ui, sans-serif" fill="#203b37">
-<text x="40" y="51" font-size="34" font-weight="700" fill="#203b37" text-anchor="start">同一输入，做一次参数更新</text>
-<text x="40" y="91" font-size="23" font-weight="400" fill="#50665f" text-anchor="start">固定前缀：天气    标签：很    两个候选：很 / 冷    学习率：0.2</text>
-<text x="40" y="141" font-size="25" font-weight="600" fill="#203b37" text-anchor="start">① 前向：从参数算到损失</text>
-<rect x="40" y="160" width="260" height="145" rx="10" fill="#e7f2ec" stroke="#adc7bc"/>
-<text x="170.0" y="195" font-size="23" font-weight="600" fill="#203b37" text-anchor="middle">当前参数与分数</text>
-<text x="170.0" y="243" font-size="28" font-weight="600" fill="#203b37" text-anchor="middle">w = 0</text>
-<text x="170.0" y="281" font-size="21" font-weight="400" fill="#4a645d" text-anchor="middle">z(很) = 0，z(冷) = 0</text>
-<rect x="350" y="160" width="260" height="145" rx="10" fill="#e7f2ec" stroke="#adc7bc"/>
-<text x="480.0" y="195" font-size="23" font-weight="600" fill="#203b37" text-anchor="middle">Softmax</text>
-<text x="480.0" y="243" font-size="26" font-weight="600" fill="#203b37" text-anchor="middle">p(很) = 0.5000</text>
-<text x="480.0" y="281" font-size="21" font-weight="400" fill="#4a645d" text-anchor="middle">p(冷) = 0.5000</text>
-<rect x="660" y="160" width="260" height="145" rx="10" fill="#e7f2ec" stroke="#adc7bc"/>
-<text x="790.0" y="195" font-size="23" font-weight="600" fill="#203b37" text-anchor="middle">用标签「很」评分</text>
-<text x="790.0" y="243" font-size="28" font-weight="600" fill="#203b37" text-anchor="middle">L = 0.6931</text>
-<text x="790.0" y="281" font-size="21" font-weight="400" fill="#4a645d" text-anchor="middle">−ln(0.5)</text>
-<path d="M300 232 H348" fill="none" stroke="#256f66" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path d="M610 232 H658" fill="none" stroke="#256f66" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path d="M790 305 V337 H245 V388" fill="none" stroke="#256f66" stroke-width="2.5" marker-end="url(#arrow)"/>
-<text x="40" y="368" font-size="25" font-weight="600" fill="#203b37" text-anchor="start">② 反向与更新</text>
-<rect x="40" y="390" width="410" height="145" rx="10" fill="#e9eff8" stroke="#adc7bc"/>
-<text x="245.0" y="425" font-size="23" font-weight="600" fill="#203b37" text-anchor="middle">反向：计算参数的梯度</text>
-<text x="245.0" y="473" font-size="28" font-weight="600" fill="#203b37" text-anchor="middle">g = p − 1 = −0.5</text>
-<text x="245.0" y="511" font-size="21" font-weight="400" fill="#4a645d" text-anchor="middle">这一步得到梯度，参数仍为 0</text>
-<rect x="510" y="390" width="410" height="145" rx="10" fill="#fff0d7" stroke="#adc7bc"/>
-<text x="715.0" y="425" font-size="23" font-weight="600" fill="#203b37" text-anchor="middle">优化器：只更新一次</text>
-<text x="715.0" y="473" font-size="28" font-weight="600" fill="#203b37" text-anchor="middle">w ← 0 − 0.2 × (−0.5)</text>
-<text x="715.0" y="511" font-size="21" font-weight="400" fill="#4a645d" text-anchor="middle">新参数 w = 0.1</text>
-<path d="M450 462 H508" fill="none" stroke="#256f66" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path d="M715 535 V568 H20 V692 H38" fill="none" stroke="#256f66" stroke-width="2.5" marker-end="url(#arrow)"/>
-<text x="40" y="600" font-size="25" font-weight="600" fill="#203b37" text-anchor="start">③ 使用新参数，对同一输入重新前向</text>
-<rect x="40" y="620" width="260" height="145" rx="10" fill="#fff0d7" stroke="#adc7bc"/>
-<text x="170.0" y="655" font-size="23" font-weight="600" fill="#203b37" text-anchor="middle">更新后的分数</text>
-<text x="170.0" y="703" font-size="28" font-weight="600" fill="#203b37" text-anchor="middle">w = 0.1</text>
-<text x="170.0" y="741" font-size="21" font-weight="400" fill="#4a645d" text-anchor="middle">z(很) = 0.1，z(冷) = 0</text>
-<rect x="350" y="620" width="260" height="145" rx="10" fill="#e7f2ec" stroke="#adc7bc"/>
-<text x="480.0" y="655" font-size="23" font-weight="600" fill="#203b37" text-anchor="middle">新的目标概率</text>
-<text x="480.0" y="703" font-size="26" font-weight="600" fill="#203b37" text-anchor="middle">p(很) ≈ 0.5250</text>
-<text x="480.0" y="741" font-size="21" font-weight="400" fill="#4a645d" text-anchor="middle">p(冷) ≈ 0.4750</text>
-<rect x="660" y="620" width="260" height="145" rx="10" fill="#e7f2ec" stroke="#adc7bc"/>
-<text x="790.0" y="655" font-size="23" font-weight="600" fill="#203b37" text-anchor="middle">新的损失</text>
-<text x="790.0" y="703" font-size="28" font-weight="600" fill="#203b37" text-anchor="middle">L ≈ 0.6444</text>
-<text x="790.0" y="741" font-size="21" font-weight="400" fill="#4a645d" text-anchor="middle">低于更新前的 0.6931</text>
-<path d="M300 692 H348" fill="none" stroke="#256f66" stroke-width="2.5" marker-end="url(#arrow)"/>
-<path d="M610 692 H658" fill="none" stroke="#256f66" stroke-width="2.5" marker-end="url(#arrow)"/>
-<text x="40" y="811" font-size="23" font-weight="400" fill="#50665f" text-anchor="start">同一前缀、同一标签；变化来自参数。新概率与新损失由重新前向得到。</text>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="486" viewBox="0 0 1020 486" role="img" aria-labelledby="first-update-title first-update-desc">
+  <title id="first-update-title">一次标量 SGD 更新</title>
+  <desc id="first-update-desc">第一次前向的输入为 1，初始权重 w 为 0，正确标签「很」的预测概率为 0.5000，损失为 0.6931。反向算得梯度 −0.5，w 仍为 0。用学习率 0.2 更新后，w 为 0.1。用同一个输入 1 再次前向，得到概率 0.5250 和损失 0.6444。</desc>
+  <defs>
+    <marker id="first-update-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#256f66"/>
+    </marker>
+    <style>
+      text { font-family: PingFang SC, Microsoft YaHei, system-ui, sans-serif; fill: #203b37; text-anchor: middle }
+      .stage { font-size: 28px; font-weight: 700; text-anchor: start }
+      .label { font-size: 23px }
+      .value { font-size: 27px; font-weight: 700 }
+      .forward { fill: #e7f2ec; stroke: #adc7bc }
+      .backward { fill: #e9eff8; stroke: #b4c5dd }
+      .update { fill: #fff0d7; stroke: #d7b88a }
+      .arrow { fill: none; stroke: #256f66; stroke-width: 3; marker-end: url(#first-update-arrow) }
+    </style>
+  </defs>
+  <rect width="1020" height="486" fill="#ffffff"/>
+
+  <text class="stage" x="34" y="88">前向</text>
+  <rect class="forward" x="190" y="32" width="230" height="100" rx="10"/>
+  <text class="label" x="305" y="69">输入为 1</text>
+  <text class="value" x="305" y="108">初始权重 w = 0</text>
+  <rect class="forward" x="466" y="32" width="230" height="100" rx="10"/>
+  <text class="label" x="581" y="69">标签概率</text>
+  <text class="value" x="581" y="108">P(很) = 0.5000</text>
+  <rect class="forward" x="742" y="32" width="230" height="100" rx="10"/>
+  <text class="label" x="857" y="69">交叉熵</text>
+  <text class="value" x="857" y="108">L ≈ 0.6931</text>
+  <path class="arrow" d="M422 82 H462"/>
+  <path class="arrow" d="M698 82 H738"/>
+
+  <text class="stage" x="34" y="223">反向</text>
+  <text class="stage" x="34" y="260">与更新</text>
+  <rect class="backward" x="742" y="192" width="230" height="100" rx="10"/>
+  <text class="label" x="857" y="229">反向 · w 仍为 0</text>
+  <text class="value" x="857" y="268">g = p − 1 = −0.5</text>
+  <rect class="update" x="466" y="192" width="230" height="100" rx="10"/>
+  <text class="label" x="581" y="229">SGD</text>
+  <text class="value" x="581" y="268">0 − 0.2 × (−0.5)</text>
+  <rect class="update" x="190" y="192" width="230" height="100" rx="10"/>
+  <text class="label" x="305" y="229">新权重</text>
+  <text class="value" x="305" y="268">w = 0.1</text>
+  <path class="arrow" d="M857 135 V188"/>
+  <path class="arrow" d="M740 242 H700"/>
+  <path class="arrow" d="M464 242 H424"/>
+
+  <text class="stage" x="34" y="405">再次前向</text>
+  <rect class="forward" x="190" y="352" width="230" height="100" rx="10"/>
+  <text class="label" x="305" y="389">输入仍为 1</text>
+  <text class="value" x="305" y="428">新权重 w = 0.1</text>
+  <rect class="forward" x="466" y="352" width="230" height="100" rx="10"/>
+  <text class="label" x="581" y="389">标签概率</text>
+  <text class="value" x="581" y="428">P(很) ≈ 0.5250</text>
+  <rect class="forward" x="742" y="352" width="230" height="100" rx="10"/>
+  <text class="label" x="857" y="389">交叉熵</text>
+  <text class="value" x="857" y="428">L ≈ 0.6444</text>
+  <path class="arrow" d="M305 295 V348"/>
+  <path class="arrow" d="M422 402 H462"/>
+  <path class="arrow" d="M698 402 H738"/>
 </svg>

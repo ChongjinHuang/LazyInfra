@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1010" viewBox="0 0 1080 1010" role="img" aria-labelledby="title desc" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+<title id="title">范围相近，仍可能丢掉小更新</title><desc id="desc">比较FP32和BF16的位域，并按最近偶数舍入展示固定增量在BF16中消失、在FP32主权重中累积。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#7890AE"/></marker></defs>
+<rect x="0" y="0" width="1080" height="1010" rx="0" fill="#F6F8FC"/>
+<text x="44" y="62" font-size="34" fill="#14304E" font-weight="700" text-anchor="start">范围相近，仍可能丢掉小更新</text>
+<text x="44" y="106" font-size="24" fill="#52657C" font-weight="400" text-anchor="start">指数决定数量级，小数位决定同一区间里的刻度疏密</text>
+<text x="44" y="195" font-size="28" fill="#14304E" font-weight="700" text-anchor="start">FP32</text>
+<rect x="232" y="156" width="24" height="58" rx="0" fill="#BD661B"/>
+<text x="244.0" y="193" font-size="21" fill="#fff" font-weight="600" text-anchor="middle">S</text>
+<rect x="256" y="156" width="192" height="58" rx="0" fill="#0D8076"/>
+<text x="352.0" y="193" font-size="21" fill="#fff" font-weight="600" text-anchor="middle">8 位指数</text>
+<rect x="448" y="156" width="552" height="58" rx="0" fill="#2862D8"/>
+<text x="724.0" y="193" font-size="21" fill="#fff" font-weight="600" text-anchor="middle">23 位小数</text>
+<text x="44" y="283" font-size="28" fill="#14304E" font-weight="700" text-anchor="start">BF16</text>
+<rect x="232" y="244" width="24" height="58" rx="0" fill="#BD661B"/>
+<text x="244.0" y="281" font-size="21" fill="#fff" font-weight="600" text-anchor="middle">S</text>
+<rect x="256" y="244" width="192" height="58" rx="0" fill="#0D8076"/>
+<text x="352.0" y="281" font-size="21" fill="#fff" font-weight="600" text-anchor="middle">8 位指数</text>
+<rect x="448" y="244" width="168" height="58" rx="0" fill="#2862D8"/>
+<text x="532.0" y="281" font-size="21" fill="#fff" font-weight="600" text-anchor="middle">7 位小数</text>
+<text x="44" y="343" font-size="25" fill="#0D8076" font-weight="700" text-anchor="start">BF16 在 [1,2) 内：相邻间隔 0.0078125</text>
+<line x1="140" y1="405" x2="940" y2="405" stroke="#14304E" stroke-width="3"/>
+<line x1="140" y1="392" x2="140" y2="418" stroke="#14304E" stroke-width="3"/>
+<text x="140" y="452" font-size="23" fill="#14304E" font-weight="600" text-anchor="middle">1</text>
+<line x1="540" y1="392" x2="540" y2="418" stroke="#BD661B" stroke-width="3"/>
+<text x="540" y="452" font-size="23" fill="#BD661B" font-weight="600" text-anchor="middle">1.00390625</text>
+<line x1="940" y1="392" x2="940" y2="418" stroke="#14304E" stroke-width="3"/>
+<text x="940" y="452" font-size="23" fill="#14304E" font-weight="600" text-anchor="middle">1.0078125</text>
+<text x="540" y="378" font-size="22" fill="#BD661B" font-weight="600" text-anchor="middle">舍入中点</text>
+<rect x="44" y="493" width="992" height="408" rx="12" fill="#fff" stroke="#CCD8E7" stroke-width="1.5"/>
+<text x="68" y="538" font-size="26" fill="#14304E" font-weight="700" text-anchor="start">从 1 开始，每次 +0.001，连续更新四次</text>
+<text x="390" y="585" font-size="22" fill="#52657C" font-weight="500" text-anchor="middle">第 1 次</text>
+<text x="562" y="585" font-size="22" fill="#52657C" font-weight="500" text-anchor="middle">第 2 次</text>
+<text x="734" y="585" font-size="22" fill="#52657C" font-weight="500" text-anchor="middle">第 3 次</text>
+<text x="906" y="585" font-size="22" fill="#52657C" font-weight="500" text-anchor="middle">第 4 次</text>
+<line x1="68" y1="605" x2="1012" y2="605" stroke="#CCD8E7" stroke-width="2"/>
+<text x="68" y="650" font-size="23" fill="#BD661B" font-weight="600" text-anchor="start">每次直接写 BF16</text>
+<text x="390" y="650" font-size="22" fill="#BD661B" font-weight="600" text-anchor="middle">1</text>
+<text x="562" y="650" font-size="22" fill="#BD661B" font-weight="600" text-anchor="middle">1</text>
+<text x="734" y="650" font-size="22" fill="#BD661B" font-weight="600" text-anchor="middle">1</text>
+<text x="906" y="650" font-size="22" fill="#BD661B" font-weight="600" text-anchor="middle">1</text>
+<text x="68" y="735" font-size="23" fill="#2862D8" font-weight="600" text-anchor="start">FP32 主权重累计</text>
+<text x="390" y="735" font-size="22" fill="#2862D8" font-weight="600" text-anchor="middle">1.001</text>
+<text x="562" y="735" font-size="22" fill="#2862D8" font-weight="600" text-anchor="middle">1.002</text>
+<text x="734" y="735" font-size="22" fill="#2862D8" font-weight="600" text-anchor="middle">1.003</text>
+<text x="906" y="735" font-size="22" fill="#2862D8" font-weight="600" text-anchor="middle">1.004</text>
+<text x="68" y="820" font-size="23" fill="#0D8076" font-weight="600" text-anchor="start">对应 BF16 副本</text>
+<text x="390" y="820" font-size="22" fill="#0D8076" font-weight="600" text-anchor="middle">1</text>
+<text x="562" y="820" font-size="22" fill="#0D8076" font-weight="600" text-anchor="middle">1</text>
+<text x="734" y="820" font-size="22" fill="#0D8076" font-weight="600" text-anchor="middle">1</text>
+<text x="906" y="820" font-size="22" fill="#0D8076" font-weight="600" text-anchor="middle">1.0078125</text>
+<text x="68" y="870" font-size="23" fill="#0D8076" font-weight="400" text-anchor="start">第四次跨过中点后，BF16 副本才跳到下一格。</text>
+<text x="44" y="950" font-size="22" fill="#52657C" font-weight="400" text-anchor="start">这是固定增量的舍入教学例；真实优化器更新还取决于梯度与状态。</text>
+</svg>

@@ -16,18 +16,18 @@
 <rect x="40" y="489" width="275" height="147" rx="0" fill="#fff" stroke="#b9cdcc"/>
 <rect x="315" y="489" width="440" height="147" rx="0" fill="#fff" stroke="#b9cdcc"/>
 <rect x="755" y="489" width="405" height="147" rx="0" fill="#fff" stroke="#b9cdcc"/>
-<text x="60" y="173" font-size="25" font-weight="700">检查点与层</text>
+<text x="60" y="173" font-size="25" font-weight="700">层型与示例方案</text>
 <text x="335" y="173" font-size="25" font-weight="700">数据怎样移动</text>
 <text x="775" y="173" font-size="25" font-weight="700">应保持的计算</text>
-<text x="60" y="238" font-size="24" font-weight="700">Flash-Next · QSA</text>
+<text x="60" y="238" font-size="24" font-weight="700">QSA · 本例采用</text>
 <text x="60" y="279" font-size="24" font-weight="400">AllGather 主 KV</text>
 <text x="335" y="235" font-size="23" font-weight="400">本地 Q 读取聚合后的原始 KV</text>
-<text x="335" y="277" font-size="22" font-weight="400">索引器另读聚合的 detached</text>
-<text x="335" y="315" font-size="22" font-weight="400">hidden；选完整块，另补尾部</text>
+<text x="335" y="277" font-size="22" font-weight="400">选完整块，另补尾部</text>
+<text x="335" y="315" font-size="22" font-weight="400">索引输入与 detach 位置另查</text>
 <text x="775" y="235" font-size="23" font-weight="400">核对入选位置与文档 mask</text>
 <text x="775" y="277" font-size="23" font-weight="400">在入选集合内做 softmax</text>
 <text x="775" y="315" font-size="22" font-weight="400">远端 dKV 求和后归还所有者</text>
-<text x="60" y="383" font-size="24" font-weight="700">Flash-Next · GDN</text>
+<text x="60" y="383" font-size="24" font-weight="700">GDN · 本例采用</text>
 <text x="60" y="424" font-size="23" font-weight="400">All-to-All 按头交换</text>
 <text x="335" y="382" font-size="23" font-weight="400">可整分的头取得完整序列</text>
 <text x="335" y="424" font-size="23" font-weight="400">先交换，再做短卷积与递推</text>
@@ -35,14 +35,14 @@
 <text x="775" y="382" font-size="23" font-weight="400">核对卷积前缀与递推状态</text>
 <text x="775" y="424" font-size="23" font-weight="400">新文档清除历史</text>
 <text x="775" y="462" font-size="22" font-weight="400">此路径没有历史位置 softmax</text>
-<text x="60" y="530" font-size="24" font-weight="700">27B · 全量注意力</text>
-<text x="60" y="571" font-size="24" font-weight="400">TE P2P Ring</text>
+<text x="60" y="530" font-size="21" font-weight="700">全量注意力 · 本例采用</text>
+<text x="60" y="571" font-size="24" font-weight="400">P2P Ring</text>
 <text x="335" y="529" font-size="23" font-weight="400">保留本地 Q，KV 块逐轮到达</text>
 <text x="335" y="571" font-size="23" font-weight="400">合法块的统计换到同一尺度</text>
 <text x="335" y="609" font-size="22" font-weight="400">最后统一归一，反向归还 dKV</text>
 <text x="775" y="529" font-size="23" font-weight="400">核对全部合法历史位置</text>
 <text x="775" y="571" font-size="23" font-weight="400">整行 softmax 的分母一致</text>
 <text x="775" y="609" font-size="23" font-weight="400">完全不可见的块贡献为零</text>
-<text x="40" y="681" font-size="22" font-weight="400">固定代码：Bridge 64814a361；27B 启动脚本：Swift fd008278e。</text>
+<text x="40" y="681" font-size="22" font-weight="400">图示为通信教学方案；实际后端、索引输入与梯度分离点按适配代码核对。</text>
 </g>
 </svg>

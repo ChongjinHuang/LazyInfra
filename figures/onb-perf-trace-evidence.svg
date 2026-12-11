@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 442" role="img" aria-labelledby="title desc">
+  <title id="title">性能取证双案例：Domyn 1T MoE 关键路径压缩与 MegaScale 跨 Rank 到达偏斜</title>
+  <desc id="desc">上半部分复现 Domyn 1T MoE 在 JUPITER 集群上使用 PyTorch 与 TorchTitan 的图 3 优化对照：优化前 Muon 的 Newton-Schulz 正交化在 Grace CPU 上执行耗时 41.7 s，使 Hopper GPU 空等约 34 s，稳态吞吐 441 tok/s/GPU；迁移至 GPU 后优化器步降至 2.2 s，同阶段吞吐升至 597 tok/s/GPU（+35%）。下半部分复现 MegaScale §6.3 的跨 Rank 到达偏斜：Rank 3 出现硬件降频或慢算子延迟到达 AllReduce 同步点，迫使 Rank 0–2 长时间通信空等。</desc>
+  <style>
+    text { font: 12px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17372f; }
+    .title { font-size: 16px; font-weight: 700; }
+    .head { font-size: 13.5px; font-weight: 700; }
+    .code { font-family: ui-monospace, Menlo, "PingFang SC", monospace; font-size: 11px; font-weight: 600; }
+    .small { font-size: 11px; fill: #4e6059; }
+    .center { text-anchor: middle; dominant-baseline: central; }
+    .green { fill: #225d4e; font-weight: 700; }
+    .amber { fill: #8c5a1f; font-weight: 700; }
+    .accent { fill: #9a4a3a; font-weight: 700; }
+    .panel { fill: #ffffff; stroke: #c2d4ca; stroke-width: 1.4; }
+    .fwd { fill: #dfefe6; stroke: #5d947c; stroke-width: 1.2; }
+    .bwd { fill: #edf3f5; stroke: #7697aa; stroke-width: 1.2; }
+    .cpu { fill: #fbece8; stroke: #c9897b; stroke-width: 1.4; }
+    .idle { fill: #f3f4f3; stroke: #b8c2bc; stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .opt-g { fill: #fcf1df; stroke: #c08c47; stroke-width: 1.3; }
+    .wait { fill: #fbece8; stroke: #c9897b; stroke-width: 1.3; }
+    .slow { fill: #fcf1df; stroke: #c08c47; stroke-width: 1.4; }
+    .comm { fill: #cbe6d8; stroke: #225d4e; stroke-width: 1.3; }
+  </style>
+
+  <rect x="1" y="1" width="898" height="440" rx="10" fill="#f4f8f3" stroke="#c7d6cc"/>
+  <text class="title" x="24" y="29">性能取证：用 Trace 解释关键路径变化，用同窗口整步指标量化收益</text>
+
+  <!-- Top Panel: Domyn 1T MoE Fig 3 -->
+  <rect class="panel" x="20" y="44" width="860" height="196" rx="8"/>
+  <text class="head green" x="36" y="67">A. Domyn 1T MoE（JUPITER GH200 / TorchTitan 图 3 示意）—— 消除 34 s GPU 空等，同阶段吞吐 +35%</text>
+
+  <!-- Before -->
+  <text class="code accent" x="36" y="96">优化前（Newton-Schulz 在 Grace CPU 执行）→ 441 tok/s/GPU</text>
+  <text class="small" x="36" y="122">Hopper GPU</text>
+  <rect class="fwd" x="120" y="106" width="160" height="24" rx="4"/><text class="small center" x="200" y="118">Forward</text>
+  <rect class="bwd" x="282" y="106" width="210" height="24" rx="4"/><text class="small center" x="387" y="118">Backward + Offload</text>
+  <rect class="idle" x="494" y="106" width="320" height="24" rx="4"/><text class="small accent center" x="654" y="118">GPU 空等 ~34 s（阻塞在 CPU 正交化）</text>
+
+  <text class="small" x="36" y="152">Grace CPU</text>
+  <rect class="cpu" x="480" y="136" width="356" height="22" rx="4"/><text class="code accent center" x="658" y="147">Muon Newton-Schulz on CPU：41.7 s</text>
+
+  <!-- After -->
+  <text class="code green" x="36" y="182">优化后（参数仍 Offload，Newton-Schulz 迁回 GPU 执行）→ 597 tok/s/GPU (+35%)</text>
+  <text class="small" x="36" y="208">Hopper GPU</text>
+  <rect class="fwd" x="120" y="192" width="160" height="24" rx="4"/><text class="small center" x="200" y="204">Forward</text>
+  <rect class="bwd" x="282" y="192" width="210" height="24" rx="4"/><text class="small center" x="387" y="204">Backward + Offload</text>
+  <rect class="opt-g" x="494" y="192" width="44" height="24" rx="4"/><text class="code amber center" x="516" y="204">2.2s</text>
+  <text class="small green" x="546" y="201">← 优化器步 41.7 s → 2.2 s，立刻进入下一步</text>
+  <text class="small" x="546" y="216">   （叠加全套优化后在 GH200 上达 ~1,300 tok/s/GPU）</text>
+
+  <!-- Bottom Panel: MegaScale 6.3 Straggler Skew -->
+  <rect class="panel" x="20" y="252" width="860" height="172" rx="8"/>
+  <text class="head amber" x="36" y="275">B. MegaScale §6.3（万卡规模 Straggler 剖析）—— 集体通信“看起来很慢”往往源于单个 Rank 晚到</text>
+
+  <!-- Rank 0 -->
+  <text class="code" x="36" y="308">Rank 0</text>
+  <rect class="fwd" x="108" y="294" width="260" height="22" rx="4"/><text class="small center" x="238" y="305">本地 Forward + Backward (正常)</text>
+  <rect class="wait" x="370" y="294" width="276" height="22" rx="4"/><text class="small accent center" x="508" y="305">在 AllReduce 屏障前干等（伪通信耗时）</text>
+  <rect class="comm" x="648" y="294" width="110" height="22" rx="4"/><text class="small green center" x="703" y="305">真实传输</text>
+
+  <!-- Rank 1 -->
+  <text class="code" x="36" y="336">Rank 1</text>
+  <rect class="fwd" x="108" y="322" width="268" height="22" rx="4"/><text class="small center" x="242" y="333">本地 Forward + Backward (正常)</text>
+  <rect class="wait" x="378" y="322" width="268" height="22" rx="4"/><text class="small accent center" x="512" y="333">在 AllReduce 屏障前干等</text>
+  <rect class="comm" x="648" y="322" width="110" height="22" rx="4"/><text class="small green center" x="703" y="333">真实传输</text>
+
+  <!-- Rank 2 -->
+  <text class="code" x="36" y="364">Rank 2</text>
+  <rect class="fwd" x="108" y="350" width="264" height="22" rx="4"/><text class="small center" x="240" y="361">本地 Forward + Backward (正常)</text>
+  <rect class="wait" x="374" y="350" width="272" height="22" rx="4"/><text class="small accent center" x="510" y="361">在 AllReduce 屏障前干等</text>
+  <rect class="comm" x="648" y="350" width="110" height="22" rx="4"/><text class="small green center" x="703" y="361">真实传输</text>
+
+  <!-- Rank 3 (Straggler!) -->
+  <text class="code accent" x="36" y="392">Rank 3 ★</text>
+  <rect class="slow" x="108" y="378" width="538" height="22" rx="4"/><text class="small amber center" x="377" y="389">慢节点（GPU 降频 / 慢算子 / GC 停顿）→ 拖迟全组到达时间</text>
+  <rect class="comm" x="648" y="378" width="110" height="22" rx="4"/><text class="small green center" x="703" y="389">真实传输</text>
+
+  <!-- Arrival skew marker -->
+  <line x1="370" y1="286" x2="370" y2="408" stroke="#5d947c" stroke-width="1.3" stroke-dasharray="3 3"/>
+  <line x1="646" y1="286" x2="646" y2="408" stroke="#9a4a3a" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text class="small" x="768" y="328">排障结论：</text>
+  <text class="small" x="768" y="346">先对齐各 rank</text>
+  <text class="small" x="768" y="364">进入通信的时刻，</text>
+  <text class="small accent" x="768" y="382">再判断是网络</text>
+  <text class="small accent" x="768" y="398">还是慢节点。</text>
+</svg>

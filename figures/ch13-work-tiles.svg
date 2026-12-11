@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="900" viewBox="0 0 1080 900" role="img" aria-labelledby="title desc">
+  <title id="title">矩阵能分成 12 块，不代表有 12 个完整输出任务</title>
+  <desc id="desc">8行查询、6个键，2乘2分块。每个CTA拥有两条查询行并遍历三个KV块，因此4个CTA任务。split-KV则生成多个局部状态并增加合并。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#377BC4" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#258C83" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#B87418" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#304D63" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1080" height="900" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
+  <text x="40" y="57" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#18354D" text-anchor="start">矩阵能分成 12 块，不代表有 12 个完整输出任务</text>
+  <text x="40" y="100" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">单头：Q [8,4] × Kᵀ [4,6] → S [8,6]；每个 tile 为 2 × 2。</text>
+  <text x="75" y="152" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#18354D" text-anchor="start">分数矩阵 S</text>
+  <text x="490" y="152" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#18354D" text-anchor="start">按查询行持有状态</text>
+  <text x="145" y="197" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="middle">K0</text>
+  <text x="188" y="197" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="middle">K1</text>
+  <text x="231" y="197" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="middle">K2</text>
+  <text x="274" y="197" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="middle">K3</text>
+  <text x="317" y="197" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="middle">K4</text>
+  <text x="360" y="197" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="middle">K5</text>
+  <text x="88" y="233" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="end">Q0</text>
+  <rect x="124" y="209" width="43" height="36" rx="0" fill="#EDF4FC" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="167" y="209" width="43" height="36" rx="0" fill="#EDF4FC" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="210" y="209" width="43" height="36" rx="0" fill="#EDF4FC" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="253" y="209" width="43" height="36" rx="0" fill="#EDF4FC" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="296" y="209" width="43" height="36" rx="0" fill="#EDF4FC" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="339" y="209" width="43" height="36" rx="0" fill="#EDF4FC" stroke="#D2DEE6" stroke-width="1" />
+  <text x="88" y="269" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="end">Q1</text>
+  <rect x="124" y="245" width="43" height="36" rx="0" fill="#EDF4FC" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="167" y="245" width="43" height="36" rx="0" fill="#EDF4FC" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="210" y="245" width="43" height="36" rx="0" fill="#EDF4FC" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="253" y="245" width="43" height="36" rx="0" fill="#EDF4FC" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="296" y="245" width="43" height="36" rx="0" fill="#EDF4FC" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="339" y="245" width="43" height="36" rx="0" fill="#EDF4FC" stroke="#D2DEE6" stroke-width="1" />
+  <text x="88" y="305" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="end">Q2</text>
+  <rect x="124" y="281" width="43" height="36" rx="0" fill="#EAF7F4" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="167" y="281" width="43" height="36" rx="0" fill="#EAF7F4" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="210" y="281" width="43" height="36" rx="0" fill="#EAF7F4" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="253" y="281" width="43" height="36" rx="0" fill="#EAF7F4" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="296" y="281" width="43" height="36" rx="0" fill="#EAF7F4" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="339" y="281" width="43" height="36" rx="0" fill="#EAF7F4" stroke="#D2DEE6" stroke-width="1" />
+  <text x="88" y="341" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="end">Q3</text>
+  <rect x="124" y="317" width="43" height="36" rx="0" fill="#EAF7F4" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="167" y="317" width="43" height="36" rx="0" fill="#EAF7F4" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="210" y="317" width="43" height="36" rx="0" fill="#EAF7F4" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="253" y="317" width="43" height="36" rx="0" fill="#EAF7F4" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="296" y="317" width="43" height="36" rx="0" fill="#EAF7F4" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="339" y="317" width="43" height="36" rx="0" fill="#EAF7F4" stroke="#D2DEE6" stroke-width="1" />
+  <text x="88" y="377" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="end">Q4</text>
+  <rect x="124" y="353" width="43" height="36" rx="0" fill="#EFF0FC" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="167" y="353" width="43" height="36" rx="0" fill="#EFF0FC" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="210" y="353" width="43" height="36" rx="0" fill="#EFF0FC" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="253" y="353" width="43" height="36" rx="0" fill="#EFF0FC" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="296" y="353" width="43" height="36" rx="0" fill="#EFF0FC" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="339" y="353" width="43" height="36" rx="0" fill="#EFF0FC" stroke="#D2DEE6" stroke-width="1" />
+  <text x="88" y="413" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="end">Q5</text>
+  <rect x="124" y="389" width="43" height="36" rx="0" fill="#EFF0FC" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="167" y="389" width="43" height="36" rx="0" fill="#EFF0FC" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="210" y="389" width="43" height="36" rx="0" fill="#EFF0FC" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="253" y="389" width="43" height="36" rx="0" fill="#EFF0FC" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="296" y="389" width="43" height="36" rx="0" fill="#EFF0FC" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="339" y="389" width="43" height="36" rx="0" fill="#EFF0FC" stroke="#D2DEE6" stroke-width="1" />
+  <text x="88" y="449" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="end">Q6</text>
+  <rect x="124" y="425" width="43" height="36" rx="0" fill="#FFF4DF" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="167" y="425" width="43" height="36" rx="0" fill="#FFF4DF" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="210" y="425" width="43" height="36" rx="0" fill="#FFF4DF" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="253" y="425" width="43" height="36" rx="0" fill="#FFF4DF" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="296" y="425" width="43" height="36" rx="0" fill="#FFF4DF" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="339" y="425" width="43" height="36" rx="0" fill="#FFF4DF" stroke="#D2DEE6" stroke-width="1" />
+  <text x="88" y="485" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#304D63" text-anchor="end">Q7</text>
+  <rect x="124" y="461" width="43" height="36" rx="0" fill="#FFF4DF" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="167" y="461" width="43" height="36" rx="0" fill="#FFF4DF" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="210" y="461" width="43" height="36" rx="0" fill="#FFF4DF" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="253" y="461" width="43" height="36" rx="0" fill="#FFF4DF" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="296" y="461" width="43" height="36" rx="0" fill="#FFF4DF" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="339" y="461" width="43" height="36" rx="0" fill="#FFF4DF" stroke="#D2DEE6" stroke-width="1" />
+  <rect x="124" y="209" width="86" height="72" rx="0" fill="none" stroke="#377BC4" stroke-width="2" />
+  <rect x="210" y="209" width="86" height="72" rx="0" fill="none" stroke="#377BC4" stroke-width="2" />
+  <rect x="296" y="209" width="86" height="72" rx="0" fill="none" stroke="#377BC4" stroke-width="2" />
+  <path d="M395 245 L470 245" fill="none" stroke="#304D63" stroke-width="2" marker-end="url(#arrow-muted)" />
+  <rect x="490" y="212" width="550" height="64" rx="8" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="510" y="252" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#18354D" text-anchor="start">CTA 0：Q0、Q1，依次读 3 组 KV</text>
+  <rect x="124" y="281" width="86" height="72" rx="0" fill="none" stroke="#258C83" stroke-width="2" />
+  <rect x="210" y="281" width="86" height="72" rx="0" fill="none" stroke="#258C83" stroke-width="2" />
+  <rect x="296" y="281" width="86" height="72" rx="0" fill="none" stroke="#258C83" stroke-width="2" />
+  <path d="M395 317 L470 317" fill="none" stroke="#304D63" stroke-width="2" marker-end="url(#arrow-muted)" />
+  <rect x="490" y="284" width="550" height="64" rx="8" fill="#EAF7F4" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="510" y="324" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#18354D" text-anchor="start">CTA 1：Q2、Q3，依次读 3 组 KV</text>
+  <rect x="124" y="353" width="86" height="72" rx="0" fill="none" stroke="#377BC4" stroke-width="2" />
+  <rect x="210" y="353" width="86" height="72" rx="0" fill="none" stroke="#377BC4" stroke-width="2" />
+  <rect x="296" y="353" width="86" height="72" rx="0" fill="none" stroke="#377BC4" stroke-width="2" />
+  <path d="M395 389 L470 389" fill="none" stroke="#304D63" stroke-width="2" marker-end="url(#arrow-muted)" />
+  <rect x="490" y="356" width="550" height="64" rx="8" fill="#EFF0FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="510" y="396" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#18354D" text-anchor="start">CTA 2：Q4、Q5，依次读 3 组 KV</text>
+  <rect x="124" y="425" width="86" height="72" rx="0" fill="none" stroke="#258C83" stroke-width="2" />
+  <rect x="210" y="425" width="86" height="72" rx="0" fill="none" stroke="#258C83" stroke-width="2" />
+  <rect x="296" y="425" width="86" height="72" rx="0" fill="none" stroke="#258C83" stroke-width="2" />
+  <path d="M395 461 L470 461" fill="none" stroke="#304D63" stroke-width="2" marker-end="url(#arrow-muted)" />
+  <rect x="490" y="428" width="550" height="64" rx="8" fill="#FFF4DF" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="510" y="468" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#18354D" text-anchor="start">CTA 3：Q6、Q7，依次读 3 组 KV</text>
+  <text x="124" y="535" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="start">4 组 Q × 3 组 KV = 12 个 tile</text>
+  <text x="490" y="535" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#258C83" text-anchor="start">每行只保留一份 (m, ℓ, u) → 共 4 个任务</text>
+  <line x1="40" y1="566" x2="1040" y2="566" stroke="#CBD9E4" stroke-width="2" />
+  <text x="40" y="609" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#18354D" text-anchor="start">split-KV：同一组查询，也可把历史分给多个 CTA</text>
+  <rect x="60" y="640" width="280" height="94" rx="14" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="200" y="678" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#18354D" text-anchor="middle">历史分片 0</text>
+  <text x="200" y="711" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">局部 (m, ℓ, u)</text>
+  <path d="M200 734 L200 765 L540 765 L540 790" fill="none" stroke="#258C83" stroke-width="2" marker-end="url(#arrow-teal)" />
+  <rect x="400" y="640" width="280" height="94" rx="14" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="540" y="678" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#18354D" text-anchor="middle">历史分片 1</text>
+  <text x="540" y="711" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">局部 (m, ℓ, u)</text>
+  <path d="M540 734 L540 765 L540 765 L540 790" fill="none" stroke="#258C83" stroke-width="2" marker-end="url(#arrow-teal)" />
+  <rect x="740" y="640" width="280" height="94" rx="14" fill="#EDF4FC" stroke="#CBD9E4" stroke-width="1.5" />
+  <text x="880" y="678" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#18354D" text-anchor="middle">历史分片 2</text>
+  <text x="880" y="711" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#304D63" text-anchor="middle">局部 (m, ℓ, u)</text>
+  <path d="M880 734 L880 765 L540 765 L540 790" fill="none" stroke="#258C83" stroke-width="2" marker-end="url(#arrow-teal)" />
+  <rect x="260" y="795" width="560" height="66" rx="14" fill="#EAF7F4" stroke="#ABD1C9" stroke-width="1.5" />
+  <text x="540" y="837" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#258C83" text-anchor="middle">额外合并：先统一基准，再加分子与分母</text>
+</svg>

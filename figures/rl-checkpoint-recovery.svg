@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 236" role="img" aria-labelledby="t d">
+<title id="t">原子提交边界：按周期绑定存档与消费集合</title>
+<desc id="d">多步周期依次经过领走周期样本（如 step 13-14）、各分片写齐落盘、发布绑定完整存档与整周期行键集合的提交清单、幂等确认消费 ACK。提交前或少一分片断电则读 step 12 存档并重放 13+14 整个未提交集合；清单已提交但 ACK 丢失则读本次存档并跳过已提交集合。</desc>
+<style>
+  text{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;fill:#173d35;text-anchor:middle}
+  text.muted{fill:#47665e}
+  text.green{fill:#266859}
+  text.amber{fill:#7c4f13}
+  text.amber-sub{fill:#5e3d12}
+</style>
+<defs>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+    <path d="M0 0.5L6 3.5L0 6.5" fill="none" stroke="#266859" stroke-width="1.8"/>
+  </marker>
+</defs>
+<rect width="760" height="236" rx="8" fill="#f7faf6"/>
+
+<!-- Step 1 -->
+<rect x="24" y="28" width="150" height="68" rx="7" fill="#fff" stroke="#9bb4a9" stroke-width="1.4"/>
+<text x="99" y="54" font-size="13.5" font-weight="700">① 领取周期样本</text>
+<text class="muted" x="99" y="74" font-size="11">如 step 13–14</text>
+<text class="muted" x="99" y="89" font-size="10.5">提交前保持可重读</text>
+
+<line x1="174" y1="62" x2="198" y2="62" stroke="#266859" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+<!-- Step 2 -->
+<rect x="202" y="28" width="152" height="68" rx="7" fill="#fff" stroke="#9bb4a9" stroke-width="1.4"/>
+<text x="278" y="54" font-size="13.5" font-weight="700">② 写齐各分片存档</text>
+<text class="muted" x="278" y="74" font-size="11">权重、优化器与 RNG</text>
+<text class="muted" x="278" y="89" font-size="10.5">各分片齐备才提交</text>
+
+<line x1="354" y1="62" x2="378" y2="62" stroke="#266859" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+<!-- Step 3: Commit Point -->
+<rect x="382" y="24" width="166" height="76" rx="8" fill="#e2f0d6" stroke="#266859" stroke-width="2"/>
+<text class="green" x="465" y="51" font-size="13.5" font-weight="750">★ 发布提交清单</text>
+<text class="green" x="465" y="71" font-size="11" font-weight="600">绑定完整存档 +</text>
+<text class="green" x="465" y="87" font-size="11" font-weight="600">整周期 row_key 集合</text>
+
+<line x1="548" y1="62" x2="572" y2="62" stroke="#266859" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+<!-- Step 4 -->
+<rect x="576" y="28" width="160" height="68" rx="7" fill="#fff" stroke="#9bb4a9" stroke-width="1.4"/>
+<text x="656" y="54" font-size="13.5" font-weight="700">③ 幂等确认 (ACK)</text>
+<text class="muted" x="656" y="74" font-size="11">告知队列已消费</text>
+<text class="muted" x="656" y="89" font-size="10.5">未必立即物理删盘</text>
+
+<!-- Vertical boundary line shifted cleanly to x=418? Keep aligned to commit center x=465, wrap bottom boxes cleanly -->
+<line x1="465" y1="100" x2="465" y2="218" stroke="#266859" stroke-width="1.6" stroke-dasharray="5 4"/>
+
+<!-- Bottom Left: Crash before commit (x=24..448, w=424) -->
+<rect x="24" y="132" width="424" height="78" rx="7" fill="#f9ebd2" stroke="#c7954a" stroke-width="1.4"/>
+<text class="amber" x="236" y="158" font-size="13.5" font-weight="700">提交前 / 少一分片断电</text>
+<text class="amber-sub" x="236" y="179" font-size="12">读上一存档（step 12），重放整个未提交集合（13+14）</text>
+<text class="amber-sub" x="236" y="198" font-size="11">绝不漏训（计算可重做，模型只保留一次有效更新）</text>
+
+<!-- Bottom Right: Crash after commit (x=482..736, w=254) -->
+<rect x="482" y="132" width="254" height="78" rx="7" fill="#e2f0d6" stroke="#266859" stroke-width="1.4"/>
+<text class="green" x="609" y="158" font-size="13.5" font-weight="700">清单已提交 · ACK 丢失</text>
+<text x="609" y="179" font-size="12">读本次存档，幂等跳过已提交集合</text>
+<text class="green" x="609" y="198" font-size="11">绝不重训（按 row_key 去重）</text>
+</svg>
