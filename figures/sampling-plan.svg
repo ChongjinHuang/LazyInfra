@@ -1,54 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" role="img" aria-labelledby="title desc">
-<title id="title">采样恢复、语料重复与配方对照</title><desc id="desc">上方恢复采样数据规则和进度，接上下一批；下方左侧对照二十万可用 token 与六十万训练 token，平均使用三遍；右侧固定模型起点和训练预算，分别比较领域与通用损失。</desc>
-<rect width="1000" height="640" fill="#FFFFFF"/>
-<text x="28" y="37" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="27" fill="#263B49" text-anchor="start" font-weight="600">恢复采样</text>
-<rect x="28" y="68" width="280" height="134" rx="6" fill="#FFFFFF" stroke="#DCE3E7" stroke-width="1.4"/>
-<text x="168" y="106" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="24" fill="#376DA5" text-anchor="middle" font-weight="600">数据规则</text>
-<text x="168" y="143" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#74818B" text-anchor="middle" font-weight="400">版本 · 分词器</text>
-<text x="168" y="171" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#74818B" text-anchor="middle" font-weight="400">去重 · 过滤</text>
-<rect x="360" y="68" width="280" height="134" rx="6" fill="#FFFFFF" stroke="#DCE3E7" stroke-width="1.4"/>
-<text x="500" y="106" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="24" fill="#8761AD" text-anchor="middle" font-weight="600">采样进度</text>
-<text x="500" y="143" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#74818B" text-anchor="middle" font-weight="400">随机状态 · 位置 · 轮次</text>
-<text x="500" y="171" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#74818B" text-anchor="middle" font-weight="400">配方阶段 · 剩余片段</text>
-<rect x="692" y="68" width="280" height="134" rx="6" fill="#FFFFFF" stroke="#DCE3E7" stroke-width="1.4"/>
-<text x="832" y="106" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="24" fill="#18847C" text-anchor="middle" font-weight="600">继续采样</text>
-<text x="832" y="143" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#74818B" text-anchor="middle" font-weight="400">接上原有顺序</text>
-<path d="M316 135 L350 135" stroke="#74818B" stroke-width="1.3" fill="none"/>
-<path d="M344 132 L350 135 L344 138" fill="none" stroke="#74818B" stroke-width="1.3"/>
-<path d="M648 135 L682 135" stroke="#74818B" stroke-width="1.3" fill="none"/>
-<path d="M676 132 L682 135 L676 138" fill="none" stroke="#74818B" stroke-width="1.3"/>
-<path d="M28 246 L972 246" stroke="#DCE3E7" stroke-width="1.3" fill="none"/>
-<text x="28" y="291" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="26" fill="#263B49" text-anchor="start" font-weight="600">重复程度</text>
-<text x="548" y="291" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="26" fill="#263B49" text-anchor="start" font-weight="600">配方比较</text>
-<text x="28" y="333" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#74818B" text-anchor="start" font-weight="400">可用：20 万 token</text>
-<rect x="28" y="349" width="122" height="48" rx="6" fill="#F1F4F7" stroke="#DCE3E7" stroke-width="1.4"/>
-<text x="89" y="380" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="22" fill="#263B49" text-anchor="middle" font-weight="400">20 万</text>
-<text x="28" y="439" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#74818B" text-anchor="start" font-weight="400">训练：60 万 token</text>
-<rect x="28" y="455" width="122" height="48" rx="6" fill="#FFF7ED" stroke="#BA702E" stroke-width="1.4"/>
-<text x="89" y="486" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="22" fill="#BA702E" text-anchor="middle" font-weight="400">20 万</text>
-<rect x="164" y="455" width="122" height="48" rx="6" fill="#FFF7ED" stroke="#BA702E" stroke-width="1.4"/>
-<text x="225" y="486" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="22" fill="#BA702E" text-anchor="middle" font-weight="400">20 万</text>
-<rect x="300" y="455" width="122" height="48" rx="6" fill="#FFF7ED" stroke="#BA702E" stroke-width="1.4"/>
-<text x="361" y="486" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="22" fill="#BA702E" text-anchor="middle" font-weight="400">20 万</text>
-<text x="224" y="562" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="34" fill="#BA702E" text-anchor="middle" font-weight="600">平均 3 遍</text>
-<text x="224" y="598" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="19" fill="#74818B" text-anchor="middle" font-weight="400">60 ÷ 20 = 3</text>
-<text x="548" y="331" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#74818B" text-anchor="start" font-weight="400">相同起点 · 相同训练预算</text>
-<text x="548" y="372" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#BA702E" text-anchor="start" font-weight="400">领域</text>
-<text x="621" y="372" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" fill="#18847C" text-anchor="start" font-weight="400">通用</text>
-<text x="548" y="424" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="24" fill="#263B49" text-anchor="start" font-weight="400">A</text>
-<rect x="592" y="394" width="228.0" height="44" rx="0" fill="#F5D9BA" stroke="none" stroke-width="1.4"/>
-<rect x="820.0" y="394" width="152.0" height="44" rx="0" fill="#C7E7DF" stroke="none" stroke-width="1.4"/>
-<text x="706.0" y="423" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#BA702E" text-anchor="middle" font-weight="400">60%</text>
-<text x="896.0" y="423" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="20" fill="#18847C" text-anchor="middle" font-weight="400">40%</text>
-<text x="548" y="496" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="24" fill="#263B49" text-anchor="start" font-weight="400">B</text>
-<rect x="592" y="466" width="304.0" height="44" rx="0" fill="#F5D9BA" stroke="none" stroke-width="1.4"/>
-<rect x="896.0" y="466" width="75.99999999999999" height="44" rx="0" fill="#C7E7DF" stroke="none" stroke-width="1.4"/>
-<text x="744.0" y="495" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" fill="#BA702E" text-anchor="middle" font-weight="400">80%</text>
-<text x="934.0" y="495" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="20" fill="#18847C" text-anchor="middle" font-weight="400">20%</text>
-<path d="M782 522 L782 547" stroke="#74818B" stroke-width="1.3" fill="none"/>
-<path d="M779 541 L782 547 L785 541" fill="none" stroke="#74818B" stroke-width="1.3"/>
-<rect x="592" y="559" width="178" height="48" rx="6" fill="#FFFFFF" stroke="#DCE3E7" stroke-width="1.4"/>
-<text x="681" y="591" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="22" fill="#BA702E" text-anchor="middle" font-weight="400">领域损失</text>
-<rect x="794" y="559" width="178" height="48" rx="6" fill="#FFFFFF" stroke="#DCE3E7" stroke-width="1.4"/>
-<text x="883" y="591" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="22" fill="#18847C" text-anchor="middle" font-weight="400">通用损失</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="630" viewBox="0 0 1000 630" role="img" aria-labelledby="title desc">
+<title id="title">采样恢复、语料重复与配方比较</title><desc id="desc">保存数据规则和采样状态后接续下一批；20万可用token提供60万训练token，平均3遍；配方A/B在相同条件下评估领域和通用损失。</desc>
+<rect width="1000" height="630" fill="#FFFFFF"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L8 5L1 9" fill="none" stroke="context-stroke" stroke-width="1.4"/></marker>
+<symbol id="docs" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H32L39 15V40H13Z"/><path d="M32 8V15H39M8 14V44H30M19 22H32M19 28H32M19 34H27"/></g></symbol>
+<symbol id="file" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H29L38 13V44H10Z"/><path d="M29 4V13H38M17 21H30M17 28H30M17 35H25"/></g></symbol>
+<symbol id="grid" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="13" height="13" rx="3"/><rect x="27" y="7" width="13" height="13" rx="3"/><rect x="7" y="27" width="13" height="13" rx="3"/><rect x="27" y="27" width="13" height="13" rx="3"/></g></symbol>
+<symbol id="chip" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="10" width="28" height="28" rx="5"/><rect x="18" y="18" width="12" height="12" rx="2"/><path d="M17 4V10M24 4V10M31 4V10M17 38V44M24 38V44M31 38V44M4 17H10M4 24H10M4 31H10M38 17H44M38 24H44M38 31H44"/></g></symbol>
+<symbol id="chart" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6V41H43M15 32V25M24 32V19M33 32V12M12 17L23 10L29 14L40 5"/></g></symbol>
+<symbol id="disk" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="36" height="34" rx="5"/><path d="M6 29H42"/><circle cx="24" cy="18" r="6"/><path d="M24 18L30 12M13 35H16M21 35H24"/></g></symbol>
+<symbol id="buffer" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="13" width="38" height="24" rx="4"/><path d="M11 19H17V30H11ZM23 19H29V30H23ZM35 19H37M35 25H37M11 8V13M19 8V13M29 8V13M37 8V13M11 37V42M19 37V42M29 37V42M37 37V42"/></g></symbol>
+<symbol id="check" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 24L19 34L39 13"/></g></symbol>
+<symbol id="clock" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M24 13V24L32 29"/></g></symbol>
+<symbol id="folder" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13V9H19L24 15H43V39H5ZM5 15H43"/></g></symbol>
+<symbol id="lock" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="21" width="30" height="22" rx="4"/><path d="M15 21V13A9 9 0 0 1 33 13V21M24 29V35"/></g></symbol>
+<symbol id="unlock" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="21" width="30" height="22" rx="4"/><path d="M15 21V13A9 9 0 0 1 32 9M24 29V35"/></g></symbol>
+<symbol id="book" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 12C17 7 9 7 4 10V37C10 34 18 35 24 40C30 35 38 34 44 37V10C39 7 31 7 24 12V40M10 16L18 17M10 23L18 24M30 17L38 16M30 24L38 23"/></g></symbol>
+<symbol id="plus" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="29" height="31" rx="4"/><path d="M12 16H24M12 23H21M12 30H19M36 25V41M28 33H44"/></g></symbol>
+<symbol id="expand" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9H32M5 16H24M5 23H35M5 30H27M5 37H32M39 9V39M35 13L39 9L43 13M35 35L39 39L43 35"/></g></symbol>
+<symbol id="shuffle" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12H13C23 12 25 36 35 36H43M37 30L43 36L37 42M5 36H13C17 36 19 32 22 25M27 16C30 12 32 12 36 12H43M37 6L43 12L37 18"/></g></symbol>
+<symbol id="restore" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18A17 17 0 1 1 7 30M8 7V18H19M24 14V24L31 29"/></g></symbol>
+<symbol id="filter" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7H43L29 25V39L19 43V25Z"/></g></symbol>
+<symbol id="sliders" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12H17M27 12H43M5 25H29M39 25H43M5 38H10M20 38H43"/><circle cx="22" cy="12" r="5"/><circle cx="34" cy="25" r="5"/><circle cx="15" cy="38" r="5"/></g></symbol>
+<symbol id="copy" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="16" width="24" height="27" rx="3"/><path d="M31 10V5H7V32H11"/></g></symbol>
+<symbol id="database" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10V36C7 44 41 44 41 36V10M7 23C7 31 41 31 41 23"/></g></symbol>
+</defs>
+<text x="28" y="38" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="25" font-weight="600" fill="#24394B" text-anchor="start">恢复采样</text>
+<use href="#filter" x="151" y="65" width="58" height="58" color="#3C78A4"/>
+<text x="180" y="160" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" font-weight="600" fill="#3C78A4" text-anchor="middle">数据规则</text>
+<text x="180" y="195" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" font-weight="400" fill="#657787" text-anchor="middle">版本 · 分词器</text>
+<text x="180" y="224" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" font-weight="400" fill="#657787" text-anchor="middle">去重 · 过滤</text>
+<use href="#shuffle" x="476" y="65" width="58" height="58" color="#8066A4"/>
+<text x="505" y="160" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" font-weight="600" fill="#8066A4" text-anchor="middle">采样进度</text>
+<text x="505" y="195" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" font-weight="400" fill="#657787" text-anchor="middle">随机状态 · 位置 · 轮次</text>
+<text x="505" y="224" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" font-weight="400" fill="#657787" text-anchor="middle">配方阶段 · 剩余片段</text>
+<use href="#docs" x="801" y="65" width="58" height="58" color="#168A80"/>
+<text x="830" y="160" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" font-weight="600" fill="#168A80" text-anchor="middle">继续采样</text>
+<text x="830" y="195" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" font-weight="400" fill="#657787" text-anchor="middle">接上原有顺序</text>
+<path d="M242 95L438 95" fill="none" stroke="#657787" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M567 95L765 95" fill="none" stroke="#657787" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M28 263L972 263" fill="none" stroke="#DEE5EA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M492 291L492 596" fill="none" stroke="#DEE5EA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="307" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="24" font-weight="600" fill="#24394B" text-anchor="start">语料重复</text>
+<text x="528" y="307" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="24" font-weight="600" fill="#24394B" text-anchor="start">配方比较</text>
+<use href="#database" x="42" y="343" width="50" height="50" color="#3C78A4"/>
+<text x="108" y="365" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="21" font-weight="500" fill="#3C78A4" text-anchor="start">可用 20 万 token</text>
+<path d="M383 353C438 351 446 425 408 442" fill="none" stroke="#BC773D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="280" y="407" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="24" font-weight="600" fill="#BC773D" text-anchor="middle">平均使用 3 遍</text>
+<use href="#docs" x="54" y="424" width="48" height="48" color="#BC773D"/>
+<text x="78" y="504" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="22" font-weight="400" fill="#BC773D" text-anchor="middle">20 万</text>
+<use href="#docs" x="184" y="424" width="48" height="48" color="#BC773D"/>
+<text x="208" y="504" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="22" font-weight="400" fill="#BC773D" text-anchor="middle">20 万</text>
+<use href="#docs" x="314" y="424" width="48" height="48" color="#BC773D"/>
+<text x="338" y="504" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="22" font-weight="400" fill="#BC773D" text-anchor="middle">20 万</text>
+<text x="210" y="550" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="23" font-weight="500" fill="#24394B" text-anchor="middle">训练 60 万 token</text>
+<text x="210" y="583" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" font-weight="400" fill="#657787" text-anchor="middle">60 ÷ 20 = 3</text>
+<use href="#lock" x="530" y="326" width="25" height="25" color="#657787"/>
+<text x="568" y="346" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" font-weight="400" fill="#657787" text-anchor="start">相同起点 · 相同训练预算</text>
+<text x="676" y="391" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" font-weight="400" fill="#BC773D" text-anchor="middle">领域</text>
+<text x="855" y="391" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="18" font-weight="400" fill="#168A80" text-anchor="middle">通用</text>
+<text x="553" y="443" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="22" font-weight="600" fill="#24394B" text-anchor="middle">A</text>
+<rect x="583" y="414" width="216.0" height="42" rx="0" fill="#F4DFC8" stroke="none" stroke-width="1.4"/>
+<rect x="799.0" y="414" width="144.0" height="42" rx="0" fill="#CBEAE3" stroke="none" stroke-width="1.4"/>
+<text x="691.0" y="442" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="21" font-weight="400" fill="#BC773D" text-anchor="middle">60%</text>
+<text x="871.0" y="442" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="20" font-weight="400" fill="#168A80" text-anchor="middle">40%</text>
+<text x="553" y="507" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="22" font-weight="600" fill="#24394B" text-anchor="middle">B</text>
+<rect x="583" y="478" width="288.0" height="42" rx="0" fill="#F4DFC8" stroke="none" stroke-width="1.4"/>
+<rect x="871.0" y="478" width="71.99999999999999" height="42" rx="0" fill="#CBEAE3" stroke="none" stroke-width="1.4"/>
+<text x="727.0" y="506" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="21" font-weight="400" fill="#BC773D" text-anchor="middle">80%</text>
+<text x="907.0" y="506" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="20" font-weight="400" fill="#168A80" text-anchor="middle">20%</text>
+<path d="M666 533L666 555" fill="none" stroke="#BC773D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M859 533L859 555" fill="none" stroke="#168A80" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<use href="#chart" x="607" y="567" width="28" height="28" color="#BC773D"/>
+<text x="695" y="588" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="20" font-weight="400" fill="#BC773D" text-anchor="middle">领域损失</text>
+<use href="#chart" x="802" y="567" width="28" height="28" color="#168A80"/>
+<text x="889" y="588" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif" font-size="20" font-weight="400" fill="#168A80" text-anchor="middle">通用损失</text>
 </svg>
